@@ -423,8 +423,10 @@ var dongReg = {};
 REGIONS.forEach(function(r){ r.dongs.forEach(function(d){ dongReg[d] = r.id; }); });
 
 /* ---------- 네이버 브랜드 커넥트 제휴 추천 배너 ----------
-   AFFILIATE_CARDS 에 항목을 추가하면 방학 특강 목록의 6·14·22번째 자리(카드 8장마다)에
-   1개씩 돌아가며 노출된다. (slot + 날짜) % 개수 로 순환하므로 카드가 늘어도 자동 순환.
+   AFFILIATE_CARDS 에 항목을 추가하면
+   - 방학 특강 목록의 6·14·22번째 자리(카드 8장마다)
+   - 학원·교습소 목록의 12·26·40번째 자리(카드 14장마다)
+   에 1개씩 돌아가며 노출된다. (slot + 날짜) % 개수 로 순환하므로 카드가 늘어도 자동 순환.
    img 는 같은 폴더의 상품 대표 사진 파일(상대경로). */
 var AFFILIATE_CARDS = [
   {title:'🏛️ 국립중앙박물관 초등 한국사 체험 겨울방학 특강', desc:'방학 나들이 · 초등 한국사 체험 추천', url:'https://naver.me/xF4Dnayh', img:'aff_1.jpg'},
@@ -436,8 +438,10 @@ var AFFILIATE_CARDS = [
   {title:'🐯 [프라이빗] 고려대학교 학생과 함께하는 고려대 투어 & 멘토링', desc:'프라이빗 · 고려대 투어 & 멘토링', url:'https://naver.me/G8fAvY2b', img:'aff_7.jpg'}
 ];
 var AFFILIATE_NOTE = '네이버 브랜드 커넥트 활동의 일환으로 소정의 수수료를 제공받을 수 있습니다.';
-var AFFILIATE_AFTER = 4;    /* 0-based 카드 인덱스: 5번째 카드 뒤 → 6번째 자리 */
-var AFFILIATE_EVERY = 8;    /* 카드 8장마다 1개: 6·14·22…번째 자리 */
+var AFFILIATE_AFTER = 4;    /* 0-based 카드 인덱스: 5번째 카드 뒤 → 6번째 자리 (방학 특강 탭) */
+var AFFILIATE_EVERY = 8;    /* 카드 8장마다 1개: 6·14·22…번째 자리 (방학 특강 탭) */
+var AFFILIATE_ACAD_AFTER = 11;   /* 학원·교습소 탭: 12번째 카드 뒤(인덱스 11) */
+var AFFILIATE_ACAD_EVERY = 14;   /* 학원 카드 14장마다 1개: 12·26·40…번째 자리 */
 
 /* ---------- 접수 상태: 날짜 기반 자동 판정 ---------- */
 var STATE = {
@@ -741,7 +745,7 @@ function render(){
     for (var i = 0; i < ACAD.length; i++) if (academyMatch(ACAD[i], tk)) matched.push({type:'a', idx:i});
     var total = matched.length;
     var shown = matched.slice(0, (state.page + 1) * PAGE);
-    listEl.innerHTML = shown.map(function(x){ return acadCard(ACAD[x.idx]); }).join('');
+    listEl.innerHTML = acadListHtml(shown.map(function(x){ return ACAD[x.idx]; }));
     meta = '<span><b>' + total.toLocaleString() + '</b>곳</span>';
     if (tk.length || state.age){
       var lcnt = 0;
@@ -898,7 +902,7 @@ function naverSearchHref(a){
   return 'https://search.naver.com/search.naver?query=' + encodeURIComponent('분당 ' + a.n + ' ' + a.d + ' 블로그 인스타');
 }
 
-/* ---------- 방학 특강 목록 사이 제휴 추천 배너 ---------- */
+/* ---------- 목록 사이 제휴 추천 배너 (방학 특강 8장마다 · 학원 14장마다) ---------- */
 function affiliateCardAt(slot, dayMs){
   var n = AFFILIATE_CARDS.length;
   if (!n) return null;
@@ -927,6 +931,19 @@ function lecListHtml(items){
   for (var i = 0; i < items.length; i++){
     out.push(lecCard(items[i]));
     if (AFFILIATE_CARDS.length && i >= AFFILIATE_AFTER && (i - AFFILIATE_AFTER) % AFFILIATE_EVERY === 0){
+      out.push(affiliateCardHtml(affiliateCardAt(slot), slot));
+      slot++;
+    }
+  }
+  return out.join('');
+}
+function acadListHtml(items){
+  var out = [];
+  var slot = 0;
+  for (var i = 0; i < items.length; i++){
+    out.push(acadCard(items[i]));
+    /* 결과가 12곳 미만이면 배너 자리가 없어 자연스럽게 생략된다 */
+    if (AFFILIATE_CARDS.length && i >= AFFILIATE_ACAD_AFTER && (i - AFFILIATE_ACAD_AFTER) % AFFILIATE_ACAD_EVERY === 0){
       out.push(affiliateCardHtml(affiliateCardAt(slot), slot));
       slot++;
     }
