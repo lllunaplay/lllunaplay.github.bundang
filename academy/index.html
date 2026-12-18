@@ -337,7 +337,7 @@ a.linkish{display:inline-block;padding:3px 2px;color:var(--stamp);font-weight:70
     </div>
     <div class="chiprow agechips" id="agechips" role="group" aria-label="나이·학년 선택"></div>
     <p class="agehint">나이대는 학원명·교습과정·교습과목 기준 분류 · 고등·성인/자격증 전용은 ‘전체’에서만 표시</p>
-    <div class="chiprow" id="kind2chips" role="group" aria-label="구분: 전체·학원·교습소·체육시설"></div>
+    <div class="chiprow" id="kind2chips" role="group" aria-label="구분: 전체·학원·교습소·체육시설·스터디카페"></div>
     <div class="chiprow" id="dongchips" role="group" aria-label="동네 선택"></div>
     <div class="chiprow" id="catchips" role="group" aria-label="과목·분야 선택"></div>
     <div class="chiprow" id="kindchips" role="group" aria-label="특강 기관 구분"></div>
@@ -611,7 +611,7 @@ function acadCard(a){
     '<div class="itop"><h3 class="ititle">' + esc(a.n) + '</h3>' +
     '<button class="fav" type="button" data-fav="a:' + a.i + '" aria-pressed="' + (f ? 'true' : 'false') + '" aria-label="' + esc(a.n) + ' 찜하기">' + (f ? '★' : '☆') + '</button></div>' +
     '<div class="imeta"><span class="dot" style="background:var(--cat-' + catIdx(a.c) + ')"></span><span>' + esc(a.c) + '</span><span class="sep">·</span><span>' + esc(a.d) + '</span><span class="sep">·</span><span>' + esc(a.ty) + '</span>' +
-    ((a.ty === '체육시설' || a.ty === '스터디카페') && a.k ? '<span class="tag">' + esc(a.k) + '</span>' : '') +
+    ((a.ty === '체육시설' || a.ty === '스터디카페') && a.k && a.k !== a.ty ? '<span class="tag">' + esc(a.k) + '</span>' : '') +
     (a.lbl ? '<span class="tag">' + esc(a.lbl) + '</span>' : '') +
     (a.sh ? '<span class="tag shuttle">🚌 셔틀 운행</span>' : '') +
     (lecs.length ? '<span class="tag">방학 특강 ' + lecs.length + '</span>' : '') + '</div>' +
@@ -808,7 +808,7 @@ function openAcadSheet(idx){
   var html = '' +
     '<div class="sh-top"><h2 id="shtitle">' + esc(a.n) + '</h2><button class="sh-close" type="button" data-act="close">닫기</button></div>' +
     '<div class="sh-meta"><span class="dot" style="background:var(--cat-' + ci + ')"></span><span>' + esc(a.c) + '</span><span class="sep">·</span><span>' + esc(a.d) + '</span><span class="sep">·</span><span>' + esc(a.ty) + '</span>' +
-    ((a.ty === '체육시설' || a.ty === '스터디카페') && a.k ? '<span class="tag">' + esc(a.k) + '</span>' : '') +
+    ((a.ty === '체육시설' || a.ty === '스터디카페') && a.k && a.k !== a.ty ? '<span class="tag">' + esc(a.k) + '</span>' : '') +
     (a.sh ? '<span class="tag shuttle">🚌 셔틀 운행</span>' : '') + '</div>' +
     '<div class="sh-rows">' +
       '<div class="sh-row"><div class="lb">주소</div><div class="vl">' + esc('성남시 분당구 ' + a.a) + '</div></div>' +
