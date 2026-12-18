@@ -291,12 +291,17 @@ a.linkish{display:inline-block;padding:3px 2px;color:var(--stamp);font-weight:70
 .chan-none b{color:var(--text);font-weight:700}
 /* affiliate banner (방학 특강 목록 사이 추천 배너) */
 .aff-wrap{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
-.aff-card{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:15px 17px 14px;border-radius:var(--r-card);border:1px solid var(--line);background:linear-gradient(135deg,var(--fill-2),var(--card));box-shadow:var(--shadow-soft);transition:transform .12s ease-out}
+.aff-card{display:flex;flex-direction:row;align-items:flex-start;gap:12px;min-height:44px;padding:12px 14px 12px 12px;border-radius:var(--r-card);border:1px solid var(--line);background:linear-gradient(135deg,var(--fill-2),var(--card));box-shadow:var(--shadow-soft);transition:transform .12s ease-out}
 .aff-card:active{transform:scale(.985)}
-.aff-kicker{align-self:flex-start;display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;background:var(--stamp-bg);font-size:11px;font-weight:800;color:var(--stamp)}
-.aff-title{font-family:var(--font-title);font-size:18px;line-height:1.3;color:var(--text);text-wrap:balance}
+.aff-thumb{flex:0 0 auto;width:76px;height:76px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.aff-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.aff-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.aff-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.aff-kicker{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;background:var(--stamp-bg);font-size:11px;font-weight:800;color:var(--stamp)}
+.aff-badge{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);font-size:10.5px;font-weight:800;color:var(--quiet)}
+.aff-title{font-family:var(--font-title);font-size:16px;line-height:1.3;color:var(--text);text-wrap:balance}
 .aff-desc{font-size:12.5px;line-height:1.45;color:var(--quiet)}
-.aff-cta{align-self:flex-start;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--key)}
+.aff-cta{align-self:flex-start;margin-top:2px;font-size:12.5px;font-weight:800;color:var(--key)}
 .aff-note{padding:0 3px;font-size:10.5px;line-height:1.45;color:var(--quiet)}
 
 /* footer note */
@@ -419,15 +424,16 @@ REGIONS.forEach(function(r){ r.dongs.forEach(function(d){ dongReg[d] = r.id; });
 
 /* ---------- 네이버 브랜드 커넥트 제휴 추천 배너 ----------
    AFFILIATE_CARDS 에 항목을 추가하면 방학 특강 목록의 6·14·22번째 자리(카드 8장마다)에
-   1개씩 돌아가며 노출된다. (slot + 날짜) % 개수 로 순환하므로 카드가 늘어도 자동 순환. */
+   1개씩 돌아가며 노출된다. (slot + 날짜) % 개수 로 순환하므로 카드가 늘어도 자동 순환.
+   img 는 같은 폴더의 상품 대표 사진 파일(상대경로). */
 var AFFILIATE_CARDS = [
-  {title:'🏛️ 국립중앙박물관 초등 한국사 체험 겨울방학 특강', desc:'방학 나들이 · 초등 한국사 체험 추천', url:'https://naver.me/xF4Dnayh'},
-  {title:'🏛️ [얼리버드] 국립중앙박물관 초등 한국사 체험', desc:'얼리버드 · 국립중앙박물관 초등 한국사 체험', url:'https://naver.me/xaTSLwhM'},
-  {title:'🏺 [얼리버드] 국립중앙박물관 그리스로마 세계사 초등 역사 도슨트', desc:'그리스로마 세계사 · 초등 역사 도슨트', url:'https://naver.me/Fz8aDdT8'},
-  {title:'🚀 [얼리버드] 겨울방학 국립과천과학관 주말 특강 어린이 체험학습', desc:'주말 특강 · 어린이 과학관 체험학습', url:'https://naver.me/GB3wORo5'},
-  {title:'🎓 서울대생 멘토와 함께하는 소수정예 서울대 캠퍼스 투어', desc:'소수정예 · 서울대생 멘토 캠퍼스 투어', url:'https://naver.me/FJO8Mter'},
-  {title:'🌲 [숲파티포레] 겨울 숲 체험', desc:'숲파티포레 · 겨울 숲 체험', url:'https://naver.me/FoXKpCvq'},
-  {title:'🐯 [프라이빗] 고려대학교 학생과 함께하는 고려대 투어 & 멘토링', desc:'프라이빗 · 고려대 투어 & 멘토링', url:'https://naver.me/G8fAvY2b'}
+  {title:'🏛️ 국립중앙박물관 초등 한국사 체험 겨울방학 특강', desc:'방학 나들이 · 초등 한국사 체험 추천', url:'https://naver.me/xF4Dnayh', img:'aff_1.jpg'},
+  {title:'🏛️ [얼리버드] 국립중앙박물관 초등 한국사 체험', desc:'얼리버드 · 국립중앙박물관 초등 한국사 체험', url:'https://naver.me/xaTSLwhM', img:'aff_2.jpg'},
+  {title:'🏺 [얼리버드] 국립중앙박물관 그리스로마 세계사 초등 역사 도슨트', desc:'그리스로마 세계사 · 초등 역사 도슨트', url:'https://naver.me/Fz8aDdT8', img:'aff_3.jpg'},
+  {title:'🚀 [얼리버드] 겨울방학 국립과천과학관 주말 특강 어린이 체험학습', desc:'주말 특강 · 어린이 과학관 체험학습', url:'https://naver.me/GB3wORo5', img:'aff_4.jpg'},
+  {title:'🎓 서울대생 멘토와 함께하는 소수정예 서울대 캠퍼스 투어', desc:'소수정예 · 서울대생 멘토 캠퍼스 투어', url:'https://naver.me/FJO8Mter', img:'aff_5.jpg'},
+  {title:'🌲 [숲파티포레] 겨울 숲 체험', desc:'숲파티포레 · 겨울 숲 체험', url:'https://naver.me/FoXKpCvq', img:'aff_6.jpg'},
+  {title:'🐯 [프라이빗] 고려대학교 학생과 함께하는 고려대 투어 & 멘토링', desc:'프라이빗 · 고려대 투어 & 멘토링', url:'https://naver.me/G8fAvY2b', img:'aff_7.jpg'}
 ];
 var AFFILIATE_NOTE = '네이버 브랜드 커넥트 활동의 일환으로 소정의 수수료를 제공받을 수 있습니다.';
 var AFFILIATE_AFTER = 4;    /* 0-based 카드 인덱스: 5번째 카드 뒤 → 6번째 자리 */
@@ -901,12 +907,16 @@ function affiliateCardAt(slot, dayMs){
 }
 function affiliateCardHtml(c, slot){
   if (!c) return '';
+  var thumb = c.img ? '<span class="aff-thumb"><img src="' + esc(c.img) + '" alt="' + esc(c.title) + '" width="76" height="76" loading="lazy"></span>' : '';
   return '<div class="aff-wrap" data-aff-slot="' + slot + '">' +
     '<a class="aff-card" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
-      '<span class="aff-kicker">' + esc(c.kicker || '추천') + '</span>' +
-      '<span class="aff-title">' + esc(c.title) + '</span>' +
-      (c.desc ? '<span class="aff-desc">' + esc(c.desc) + '</span>' : '') +
-      '<span class="aff-cta">' + esc(c.cta || '자세히 보기 →') + '</span>' +
+      thumb +
+      '<span class="aff-body">' +
+        '<span class="aff-meta"><span class="aff-kicker">' + esc(c.kicker || '추천') + '</span><span class="aff-badge">제휴 링크</span></span>' +
+        '<span class="aff-title">' + esc(c.title) + '</span>' +
+        (c.desc ? '<span class="aff-desc">' + esc(c.desc) + '</span>' : '') +
+        '<span class="aff-cta">' + esc(c.cta || '자세히 보기 →') + '</span>' +
+      '</span>' +
     '</a>' +
     '<p class="aff-note">' + esc(AFFILIATE_NOTE) + '</p>' +
   '</div>';
