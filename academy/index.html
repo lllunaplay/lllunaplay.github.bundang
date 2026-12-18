@@ -820,7 +820,8 @@ function chanLinks(a){ return (a && a.links) ? a.links.filter(function(l){ retur
 function chanLabel(l){ return (CHAN_ICON[l[0]] || '🔗') + ' ' + l[0] + (l[2] ? ' (대표)' : ''); }
 function chanHtml(a){
   var ls = chanLinks(a);
-  if (!ls.length) return '<p class="chan-none">아직 등록된 공식 홈페이지·블로그·인스타그램이 없습니다. 아래 <b>🔍 네이버에서 블로그·인스타 찾기</b>로 바로 검색해 보세요.</p>';
+  if (!ls.length) return '<p class="chan-none">아직 등록된 공식 홈페이지·블로그·인스타그램이 없습니다. 아래 <b>🔍 네이버에서 블로그·인스타 찾기</b>로 바로 검색해 보세요.</p>' +
+    '<div class="chan-list" style="margin-top:8px"><a class="chan-btn" href="' + esc(naverSearchHref(a)) + '" target="_blank" rel="noopener">🔍 네이버에서 블로그·인스타 찾기</a></div>';
   var h = '<div class="chan-list">';
   for (var i = 0; i < ls.length; i++){
     var l = ls[i];
