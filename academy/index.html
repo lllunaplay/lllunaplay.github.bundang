@@ -72,6 +72,8 @@ input{font:inherit;color:inherit}
 
 /* header */
 .head{padding:20px 0 10px}
+.homeback{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:0 12px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:var(--shadow-soft);font-family:var(--font-title);font-size:14px;line-height:1;color:var(--quiet);transition:transform .15s ease,border-color .15s ease}
+.homeback:active{transform:scale(.97)}
 .head h1{font-family:var(--font-title);font-size:32px;font-weight:400;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 .head .meta{margin-top:6px;font-size:12.5px;color:var(--quiet)}
 .visit{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:3px 11px;border-radius:999px;background:var(--visit-bg);font-size:11.5px;line-height:1.5;color:var(--visit-fg);white-space:nowrap}
@@ -311,6 +313,7 @@ a.linkish{display:inline-block;padding:3px 2px;color:var(--stamp);font-weight:70
 <body>
 <div class="wrap">
   <header class="head">
+    <a class="homeback" id="homeBack" href="../" hidden>← 돈 많은 친정엄마 홈</a>
     <h1>분당구 학원·특강 지도</h1>
     <p class="meta" id="headmeta"></p>
     <p class="visit" id="visitStat" hidden>오늘 <b id="vToday">–</b><span class="sep">·</span>누적 <b id="vTotal">–</b></p>
@@ -1249,6 +1252,14 @@ document.addEventListener('keydown', function(e){
    - 오늘 키: 한국 시간(Asia/Seoul) 기준 dYYYYMMDD
    같은 세션에서는 하루에 한 번만 /hit 로 올리고, 새로고침은 /get 으로 읽기만 한다.
    실패하거나 피클 미니앱 내부에서 열면 조용히 숨긴다. */
+/* 공개 웹(GitHub Pages)에서만 통합 홈으로 돌아가는 링크를 보여 준다. */
+function initHomeBack(){
+  if (typeof location === 'undefined' || location.hostname.indexOf('github.io') === -1) return;
+  var hb = $('homeBack');
+  if (hb) hb.hidden = false;
+}
+initHomeBack();
+
 var ACADEMY_VISIT_NS = 'bundangmom-academy';
 var VISIT_API = 'https://abacus.jasoncameron.dev';
 function visitDateKey(){
