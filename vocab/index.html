@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>8세고시 초2 영단어 30</title>
+<style>
+  :root {
+    --bg: #FFF8EE;
+    --surface: #FFFFFF;
+    --fill: #FFF1E0;
+    --fill-2: #F7E6D2;
+    --ink: #2B221C;
+    --ink-2: #6B5B4E;
+    --ink-3: #7D6D5F;
+    --line: #EFDFCC;
+    --brand: #C2410C;
+    --brand-soft: #FFE7D4;
+    --brand-ink: #9A3412;
+    --on-brand: #FFFFFF;
+    --mint-bg: #D5F2EE;
+    --mint-ink: #0B5A6B;
+    --coral-bg: #FFE3D5;
+    --coral-ink: #9A3412;
+    --good: #166534;
+    --good-bg: #DCFCE7;
+    --bad: #B91C1C;
+    --bad-bg: #FEE2E2;
+    --star: #92400E;
+    --star-bg: #FEF3C7;
+    --radius: 20px;
+    --shadow-float: 0 8px 28px rgba(60, 35, 10, 0.16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B1512;
+      --surface: #261E18;
+      --fill: #32271F;
+      --fill-2: #3C2E24;
+      --ink: #F8EFE5;
+      --ink-2: #CBBAA9;
+      --ink-3: #A39485;
+      --line: #3E3128;
+      --brand: #FB923C;
+      --brand-soft: #4A2A17;
+      --brand-ink: #FDBA74;
+      --on-brand: #1B1512;
+      --mint-bg: #12383D;
+      --mint-ink: #93EAE0;
+      --coral-bg: #4A2317;
+      --coral-ink: #FFB48E;
+      --good: #86EFAC;
+      --good-bg: #14331F;
+      --bad: #FCA5A5;
+      --bad-bg: #3B1616;
+      --star: #FCD34D;
+      --star-bg: #3E2F0E;
+      --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px; line-height: 1.48;
+    overflow-x: hidden;
+    word-break: keep-all; overflow-wrap: break-word;
+    -webkit-text-size-adjust: 100%;
+  }
+  button { font-family: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .app {
+    display: flex; flex-direction: column; min-width: 0;
+    max-width: 760px; margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 상단 ─────────────────────────────── */
+  .top { display: flex; flex-direction: column; gap: 10px; }
+  .title-row { display: flex; flex-direction: column; gap: 2px; }
+  .app-title {
+    margin: 0; font-family: Jua, Pretendard, sans-serif; font-weight: 400;
+    font-size: 25px; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink);
+    text-wrap: balance;
+  }
+  .app-sub { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+  .day-strip-wrap { min-width: 0; }
+  .day-strip {
+    display: flex; gap: 8px; min-width: 0;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding: 3px 2px 6px; margin: 0 -2px;
+    scrollbar-width: none;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .day-chip {
+    flex: 0 0 auto; min-height: 44px; min-width: 68px;
+    padding: 0 14px; border: none; border-radius: 999px;
+    background: var(--fill); color: var(--ink);
+    font-size: 14px; font-weight: 700; white-space: nowrap;
+    cursor: pointer; transition: transform .12s ease-out, background .15s ease-out;
+  }
+  .day-chip:active { transform: scale(.96); }
+  .day-chip.done { background: var(--good-bg); color: var(--good); }
+  .day-chip.active { background: var(--brand); color: var(--on-brand); }
+
+  .prog-row { display: flex; flex-direction: column; gap: 6px; }
+  .prog-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; color: var(--ink-2); }
+  .prog-label b { color: var(--ink); font-weight: 700; }
+  .bar { height: 10px; border-radius: 999px; background: var(--fill-2); overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--brand); transition: width .25s ease-out; }
+
+  /* ── 탭 ─────────────────────────────── */
+  .tabs {
+    display: flex; gap: 4px; padding: 5px; margin: 14px 0 16px;
+    background: var(--fill); border-radius: 16px;
+  }
+  .tab {
+    flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px;
+    border: none; border-radius: 12px; background: transparent;
+    color: var(--ink-2); font-size: 14px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: transform .12s ease-out, background .15s ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab.active { background: var(--brand); color: var(--on-brand); }
+
+  .panel { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+  /* ── 학습 탭 공통 ─────────────────────── */
+  .learn-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .seg { display: inline-flex; background: var(--fill); border-radius: 12px; padding: 3px; gap: 3px; }
+  .seg-btn {
+    min-height: 44px; min-width: 64px; padding: 0 16px; border: none; border-radius: 10px;
+    background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: transform .12s ease-out, background .15s ease-out;
+  }
+  .seg-btn:active { transform: scale(.96); }
+  .seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .day-summary { font-size: 13px; color: var(--ink-2); text-align: right; }
+
+  /* ── 카드 보기 ─────────────────────── */
+  .card-view-inner { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .word-card {
+    background: var(--surface); border-radius: 24px; padding: 20px 20px 20px;
+    display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  }
+  .wc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pos-badge {
+    display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px;
+    border-radius: 999px; background: var(--fill); color: var(--ink-2);
+    font-size: 12.5px; font-weight: 700; letter-spacing: .01em;
+  }
+  .pos-badge.small { min-height: 22px; padding: 1px 8px; font-size: 11.5px; }
+  .counter { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  .wc-word-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+  .wc-word {
+    margin: 0; font-family: Jua, Pretendard, sans-serif; font-weight: 400;
+    font-size: clamp(36px, 11vw, 48px); line-height: 1.08; letter-spacing: 0.005em;
+    color: var(--ink); overflow-wrap: anywhere; min-width: 0;
+  }
+  .speak-btn {
+    flex: 0 0 auto; width: 52px; height: 52px; border: none; border-radius: 50%;
+    background: var(--brand-soft); color: var(--brand-ink);
+    font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+    transition: transform .12s ease-out;
+  }
+  .speak-btn:active { transform: scale(.92); }
+  .speak-btn.speaking { animation: pulse .45s ease-out; }
+  @keyframes pulse { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+  .meaning-btn {
+    align-self: flex-start; min-height: 44px; padding: 0 14px; border: none; border-radius: 999px;
+    background: var(--fill); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: transform .12s ease-out;
+  }
+  .meaning-btn:active { transform: scale(.96); }
+  .wc-meaning {
+    font-family: Pretendard, sans-serif; font-size: 17px; font-weight: 600;
+    line-height: 1.5; color: var(--ink); min-height: 28px;
+    padding: 2px 2px 0;
+  }
+  .wc-meaning.concealed {
+    font-family: Pretendard, sans-serif; font-size: 14px; font-weight: 600; color: var(--ink-2);
+    background: var(--fill); border: 1.5px dashed var(--line); border-radius: 12px;
+    padding: 11px 12px; text-align: center; cursor: pointer;
+  }
+  .wc-example {
+    background: var(--fill); border-radius: 14px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .ex-en { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+
+  .wc-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .group-title {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13.5px; font-weight: 800; color: var(--ink);
+  }
+  .group-title::before { content: ""; width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+  .syn-title::before { background: #2AA79B; }
+  .ant-title::before { background: #F27B4B; }
+  .gt-sub { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .chip {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 52px; padding: 8px 5px; border: none; border-radius: 14px;
+    cursor: pointer; text-align: center; min-width: 0;
+    transition: transform .12s ease-out;
+  }
+  .chip:active { transform: scale(.95); }
+  .chip.pop { animation: chipPop .18s ease-out; }
+  @keyframes chipPop { 0% { transform: scale(1); } 50% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  .chip.syn { background: var(--mint-bg); color: var(--mint-ink); }
+  .chip.ant { background: var(--coral-bg); color: var(--coral-ink); }
+  .chip-w { font-size: 14px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+
+  .wc-actions { display: flex; gap: 10px; margin-top: 2px; }
+  .mark-btn {
+    flex: 1 1 0; min-width: 0; min-height: 50px; border: none; border-radius: 14px;
+    background: var(--fill); color: var(--ink); font-size: 15px; font-weight: 800; cursor: pointer;
+    transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out;
+  }
+  .mark-btn:active { transform: scale(.97); }
+  .mark-btn.learned.on { background: var(--good-bg); color: var(--good); }
+  .mark-btn.star.on { background: var(--star-bg); color: var(--star); }
+
+  .card-nav { display: flex; gap: 10px; }
+  .nav-btn {
+    flex: 1 1 0; min-height: 52px; border: none; border-radius: 16px;
+    background: var(--fill); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+    transition: transform .12s ease-out, opacity .15s ease-out;
+  }
+  .nav-btn:active { transform: scale(.97); }
+  .nav-btn.primary { background: var(--brand); color: var(--on-brand); }
+  .nav-btn:disabled { opacity: .4; cursor: default; }
+
+  /* ── 목록 보기 ─────────────────────── */
+  .list-grid { display: grid; grid-template-columns: 1fr; gap: 12px; min-width: 0; }
+  .list-row {
+    background: var(--surface); border-radius: 18px; padding: 14px 14px 14px 16px;
+    display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  }
+  .list-row.learned { background: var(--good-bg); }
+  .lr-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .lr-num { font-size: 12px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; width: 20px; flex: 0 0 auto; text-align: right; }
+  .lr-word { font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+  .lr-starred { font-size: 14px; color: var(--star); }
+  .lr-spacer { flex: 1 1 auto; }
+  .icon-btn {
+    flex: 0 0 auto; width: 44px; height: 44px; border: none; border-radius: 12px;
+    background: var(--fill); color: var(--ink-2); font-size: 17px; line-height: 1; cursor: pointer;
+    display: grid; place-items: center; transition: transform .12s ease-out, background .15s ease-out;
+  }
+  .icon-btn:active { transform: scale(.94); }
+  .list-row.learned .icon-btn { background: rgba(255,255,255,.55); }
+  .list-row.learned .list-check { background: var(--good); color: #FFFFFF; }
+  .list-star.on { background: var(--star-bg); color: var(--star); }
+  .lr-meaning { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.4; padding-left: 28px; }
+  .lr-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-left: 28px; }
+  .mini-label { font-size: 11.5px; font-weight: 800; color: var(--ink-2); margin-right: 1px; }
+  .mini-chip {
+    display: inline-flex; align-items: baseline; gap: 3px; padding: 3px 8px; border-radius: 999px;
+    font-size: 12.5px; line-height: 1.3; max-width: 100%;
+  }
+  .mini-chip b { font-weight: 700; }
+  .mini-chip.syn { background: var(--mint-bg); color: var(--mint-ink); }
+  .mini-chip.ant { background: var(--coral-bg); color: var(--coral-ink); }
+  .list-row.learned .mini-chip.syn { background: #fff; }
+
+  /* ── 퀴즈 ─────────────────────── */
+  .panel-title { margin: 0; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.25; color: var(--ink); }
+  .quiz-box {
+    background: var(--surface); border-radius: 24px; padding: 20px 18px;
+    display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 640px; width: 100%; align-self: center;
+  }
+  .quiz-desc { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+  .best-line { font-size: 13px; font-weight: 700; color: var(--brand-ink); background: var(--brand-soft); border-radius: 12px; padding: 9px 12px; }
+  .quiz-start-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .big-btn {
+    min-height: 54px; width: 100%; padding: 10px 16px; border: none; border-radius: 16px;
+    background: var(--fill); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+    transition: transform .12s ease-out;
+  }
+  .big-btn:active { transform: scale(.97); }
+  .big-btn.primary { background: var(--brand); color: var(--on-brand); }
+
+  .quiz-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; color: var(--ink-2); font-weight: 700; }
+  .q-bar { height: 8px; border-radius: 999px; background: var(--fill-2); overflow: hidden; }
+  .q-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--brand); transition: width .25s ease-out; }
+  .q-type {
+    align-self: flex-start; padding: 5px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 800; background: var(--fill); color: var(--ink-2);
+  }
+  .q-type.meaning { background: var(--brand-soft); color: var(--brand-ink); }
+  .q-type.synonym { background: var(--mint-bg); color: var(--mint-ink); }
+  .q-type.antonym { background: var(--coral-bg); color: var(--coral-ink); }
+  .q-prompt { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .q-word {
+    margin: 0; font-family: Jua, Pretendard, sans-serif; font-weight: 400;
+    font-size: clamp(36px, 10vw, 46px); line-height: 1.1; color: var(--ink); overflow-wrap: anywhere;
+  }
+  .q-pos {
+    font-family: Pretendard, sans-serif; font-size: 13px; font-weight: 700; color: var(--ink-2);
+    background: var(--fill); border-radius: 999px; padding: 4px 9px; vertical-align: middle;
+  }
+  .q-hint { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+  .q-opts { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 2px; }
+  .q-opt {
+    display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px;
+    border: none; border-radius: 14px; background: var(--fill); color: var(--ink);
+    font-size: 15.5px; font-weight: 700; text-align: left; cursor: pointer; min-width: 0;
+    transition: transform .12s ease-out, background .15s ease-out;
+  }
+  .q-opt:active { transform: scale(.98); }
+  .q-opt:disabled { cursor: default; opacity: 1; }
+  .opt-key {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--surface);
+    display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--ink-2);
+  }
+  .opt-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+  .opt-main { overflow-wrap: anywhere; line-height: 1.35; }
+  .opt-m { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  .opt-mark { flex: 0 0 auto; font-size: 18px; font-weight: 800; }
+  .q-opt.correct { background: var(--good-bg); color: var(--good); }
+  .q-opt.correct .opt-key { background: rgba(255,255,255,.65); color: var(--good); }
+  .q-opt.correct .opt-m { color: var(--good); }
+  .q-opt.wrong { background: var(--bad-bg); color: var(--bad); }
+  .q-opt.wrong .opt-key { background: rgba(255,255,255,.65); color: var(--bad); }
+  .q-opt.wrong .opt-m { color: var(--bad); }
+
+  .q-feedback { border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.5; }
+  .q-feedback.good { background: var(--good-bg); color: var(--good); }
+  .q-feedback.bad { background: var(--bad-bg); color: var(--bad); }
+  .q-feedback b { font-size: 15px; }
+  .fb-note { font-size: 12.5px; font-weight: 700; }
+
+  .result-box { align-items: center; text-align: center; gap: 10px; padding-top: 26px; }
+  .result-stamp {
+    display: inline-block; padding: 10px 20px; border: 3px double var(--brand);
+    border-radius: 14px; background: var(--brand-soft); color: var(--brand-ink);
+    font-family: Jua, Pretendard, sans-serif; font-size: 24px; line-height: 1.2;
+    animation: stampSlam .38s cubic-bezier(.2, 1.4, .4, 1) both;
+  }
+  @keyframes stampSlam {
+    0% { transform: scale(2.1) rotate(-18deg); opacity: 0; }
+    65% { transform: scale(.94) rotate(-6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+  }
+  .result-score { font-family: Jua, Pretendard, sans-serif; font-size: 58px; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .result-total { font-size: 26px; color: var(--ink-2); margin-left: 4px; }
+  .result-msg { margin: 0; font-size: 15px; color: var(--ink); font-weight: 600; }
+  .result-wrong { width: 100%; background: var(--fill); border-radius: 14px; padding: 12px 14px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+  .wrong-title { font-size: 13px; font-weight: 800; color: var(--ink-2); }
+  .wrong-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wrong-chip { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 10px; border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 700; color: var(--ink); }
+  .wrong-chip i { font-style: normal; font-weight: 500; font-size: 12px; color: var(--ink-2); }
+  .result-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 4px; }
+
+  /* ── 복습함 & 스탬프 ─────────────────────── */
+  .rev-head-row { display: flex; flex-direction: column; gap: 4px; }
+  .rev-title-line { display: flex; align-items: center; gap: 8px; }
+  .count-pill {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 26px;
+    padding: 0 9px; border-radius: 999px; background: var(--star-bg); color: var(--star);
+    font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .rev-desc { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+  .rev-grid { display: grid; grid-template-columns: 1fr; gap: 12px; min-width: 0; }
+  .empty-box {
+    background: var(--surface); border-radius: 20px; padding: 26px 18px; text-align: center;
+    font-size: 14px; color: var(--ink-2); line-height: 1.65;
+  }
+  .empty-box b { color: var(--ink); }
+  .rev-card {
+    background: var(--surface); border-radius: 20px; padding: 14px 16px 16px;
+    display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  }
+  .rev-top { display: flex; align-items: center; gap: 8px; }
+  .day-tag {
+    min-height: 44px; padding: 0 12px; border: none; border-radius: 999px;
+    background: var(--fill); color: var(--ink-2); font-size: 12.5px; font-weight: 800; cursor: pointer;
+    transition: transform .12s ease-out;
+  }
+  .day-tag:active { transform: scale(.95); }
+  .speak-mini {
+    margin-left: auto; width: 44px; height: 44px; border: none; border-radius: 50%;
+    background: var(--brand-soft); color: var(--brand-ink); font-size: 18px; cursor: pointer;
+    display: grid; place-items: center; transition: transform .12s ease-out;
+  }
+  .speak-mini:active { transform: scale(.92); }
+  .rev-word { font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--ink); overflow-wrap: anywhere; }
+  .rev-meaning { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .rev-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .rev-ex { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+  .rev-done {
+    align-self: flex-start; min-height: 44px; padding: 0 16px; margin-top: 2px;
+    border: none; border-radius: 12px; background: var(--good-bg); color: var(--good);
+    font-size: 14px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out;
+  }
+  .rev-done:active { transform: scale(.96); }
+
+  .stamp-section { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .stamp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 8px; margin-top: 8px; }
+  .stamp {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0;
+    padding: 8px 2px 6px; border: none; background: transparent; cursor: pointer;
+    border-radius: 16px; transition: transform .12s ease-out;
+  }
+  .stamp:active { transform: scale(.95); }
+  .stamp-circle {
+    width: 100%; max-width: 62px; aspect-ratio: 1 / 1; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 2px dashed var(--ink-3); color: var(--ink-3); background: transparent; gap: 0;
+  }
+  .stamp-num { font-size: 17px; font-weight: 800; line-height: 1; }
+  .stamp.done .stamp-circle {
+    border: 3px solid var(--brand); background: var(--brand-soft); color: var(--brand-ink);
+    transform: rotate(-7deg);
+  }
+  .stamp-star { font-size: 17px; line-height: 1; }
+  .stamp-mini { font-size: 9.5px; font-weight: 800; line-height: 1.1; }
+  .stamp-label { font-size: 12px; font-weight: 800; color: var(--ink); }
+  .stamp-sub { font-size: 10.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .stamp.done .stamp-sub { color: var(--brand-ink); font-weight: 700; }
+  .stamp.current .stamp-label { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .all-done {
+    margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: var(--brand-soft);
+    color: var(--brand-ink); font-weight: 800; font-size: 15px; text-align: center;
+  }
+
+  /* ── 토스트 ─────────────────────────────── */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-size: 13.5px; font-weight: 700;
+    text-align: center; z-index: 50; box-shadow: var(--shadow-float);
+    transition: opacity .2s ease-out, transform .2s ease-out;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── 넓은 화면 ─────────────────────────────── */
+  @media (min-width: 760px) {
+    .app { max-width: 920px; padding-left: 28px; padding-right: 28px; }
+    .app-title { font-size: 29px; }
+    .day-strip { flex-wrap: wrap; overflow: visible; }
+    .list-grid { grid-template-columns: 1fr 1fr; }
+    .rev-grid { grid-template-columns: 1fr 1fr; }
+    .q-opts { grid-template-columns: 1fr 1fr; }
+    .stamp-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .quiz-start-btns, .result-actions { flex-direction: row; }
+    .quiz-start-btns .big-btn, .result-actions .big-btn { flex: 1 1 0; }
+  }
+  @media (max-width: 340px) {
+    .chips { gap: 5px; }
+    .chip-w { font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="title-row">
+      <h1 class="app-title">8세고시 초2 영단어 30</h1>
+      <p class="app-sub">미국 초2 심화~초3·4 · 하루 30단어 · 영영 뜻풀이</p>
+    </div>
+    <div class="day-strip-wrap">
+      <div class="day-strip" id="dayStrip" aria-label="Day 선택"></div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-label">
+        <span><b id="progDay">Day 1</b> · <span id="progText">외운 단어 0 / 30</span></span>
+        <span id="progPct">0%</span>
+      </div>
+      <div class="bar" id="progBar" role="progressbar" aria-label="오늘 외운 단어" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+        <div class="bar-fill" id="progFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="학습 메뉴">
+    <button class="tab active" data-tab="learn" role="tab" aria-selected="true" type="button">오늘의 단어</button>
+    <button class="tab" data-tab="quiz" role="tab" aria-selected="false" type="button">퀴즈</button>
+    <button class="tab" data-tab="review" role="tab" aria-selected="false" type="button">복습함 · 스탬프</button>
+  </nav>
+
+  <main>
+    <!-- ── 오늘의 단어 ── -->
+    <section id="tab-learn" class="panel" role="tabpanel" aria-label="오늘의 단어">
+      <div class="learn-head">
+        <div class="seg" role="group" aria-label="보기 방식">
+          <button class="seg-btn active" id="viewCard" type="button" aria-pressed="true">카드 보기</button>
+          <button class="seg-btn" id="viewList" type="button" aria-pressed="false">목록 보기</button>
+        </div>
+        <span class="day-summary" id="daySummary">Day 1 · 0/30 외웠어요</span>
+      </div>
+
+      <div id="cardView" class="card-view-inner">
+        <article class="word-card" id="wordCard">
+          <div class="wc-top">
+            <span class="pos-badge" id="cPos">adj.</span>
+            <span class="counter" id="cCounter">1 / 30</span>
+          </div>
+          <div class="wc-word-row">
+            <h2 class="wc-word" id="cWord">curious</h2>
+            <button class="speak-btn" id="cSpeak" type="button" aria-label="발음 듣기">🔊</button>
+          </div>
+          <button class="meaning-btn" id="cMeaningBtn" type="button" aria-pressed="true">뜻 가리기</button>
+          <div class="wc-meaning" id="cMeaning"></div>
+          <div class="wc-example">
+            <p class="ex-en" id="cExEn"></p>
+          </div>
+          <div class="wc-group">
+            <div class="group-title syn-title">유의어 <span class="gt-sub">비슷한 말 · 눌러서 발음 듣기</span></div>
+            <div class="chips" id="cSyn"></div>
+          </div>
+          <div class="wc-group">
+            <div class="group-title ant-title">반대어 <span class="gt-sub">반대말 · 눌러서 발음 듣기</span></div>
+            <div class="chips" id="cAnt"></div>
+          </div>
+          <div class="wc-actions">
+            <button class="mark-btn learned" id="cLearned" type="button" aria-pressed="false">외웠어요 ✓</button>
+            <button class="mark-btn star" id="cStar" type="button" aria-pressed="false">헷갈려요 ★</button>
+          </div>
+        </article>
+        <div class="card-nav">
+          <button class="nav-btn" id="prevBtn" type="button">← 이전</button>
+          <button class="nav-btn primary" id="nextBtn" type="button">다음 →</button>
+        </div>
+      </div>
+
+      <div id="listView" hidden>
+        <div class="list-grid" id="listGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── 퀴즈 ── -->
+    <section id="tab-quiz" class="panel" role="tabpanel" aria-label="퀴즈" hidden>
+      <div id="quizStart" class="quiz-box">
+        <h2 class="panel-title">오늘의 30단어 확인 테스트</h2>
+        <p class="quiz-desc" id="quizDayDesc"></p>
+        <div class="best-line" id="quizBest"></div>
+        <div class="quiz-start-btns">
+          <button class="big-btn primary" id="start10" type="button">10문제 풀기</button>
+          <button class="big-btn" id="start30" type="button">30문제 전체 풀기</button>
+        </div>
+      </div>
+
+      <div id="quizPlay" class="quiz-box" hidden>
+        <div class="quiz-top">
+          <span id="qNum">문제 1 / 10</span>
+          <span id="qScore">맞힌 개수 0</span>
+        </div>
+        <div class="q-bar"><div class="q-fill" id="qFill"></div></div>
+        <span class="q-type" id="qType">영어 뜻 고르기</span>
+        <p class="q-prompt" id="qPrompt"></p>
+        <h2 class="q-word" id="qWord"></h2>
+        <p class="q-hint" id="qHint"></p>
+        <div class="q-opts" id="qOpts"></div>
+        <div class="q-feedback" id="qFeedback" hidden></div>
+        <button class="big-btn primary" id="qNext" type="button" hidden>다음 문제 →</button>
+      </div>
+
+      <div id="quizResult" class="quiz-box result-box" hidden>
+        <div class="result-stamp" id="resStamp">참 잘했어요!</div>
+        <div class="result-score"><span id="resScore">0</span><span class="result-total" id="resTotal">/ 10</span></div>
+        <p class="result-msg" id="resMsg"></p>
+        <div class="result-wrong" id="resWrong"></div>
+        <div class="result-actions">
+          <button class="big-btn primary" id="retrySame" type="button">다시 풀기</button>
+          <button class="big-btn" id="retry10" type="button">10문제 더 풀기</button>
+          <button class="big-btn" id="resHome" type="button">다른 문제 풀기</button>
+          <button class="big-btn" id="resGoReview" type="button">복습함 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 복습함 & 스탬프 ── -->
+    <section id="tab-review" class="panel" role="tabpanel" aria-label="복습함과 스탬프 보드" hidden>
+      <div class="rev-head-row">
+        <div class="rev-title-line">
+          <h2 class="panel-title">복습함</h2>
+          <span class="count-pill" id="starCount" aria-label="헷갈리는 단어 수">0</span>
+        </div>
+        <p class="rev-desc">헷갈려요 ★로 표시한 단어와 퀴즈에서 틀린 단어를 모아 두었어요. 다 외우면 <b>복습 완료 ✓</b>를 눌러 지워요.</p>
+      </div>
+      <div id="revList" class="rev-grid"></div>
+
+      <section class="stamp-section" aria-label="스탬프 보드">
+        <h2 class="panel-title">스탬프 보드</h2>
+        <p class="rev-desc">한 Day의 30단어를 모두 '외웠어요'로 체크하면 스탬프가 찍혀요. 스탬프를 누르면 그 Day로 넘어가요.</p>
+        <div id="stampGrid" class="stamp-grid"></div>
+        <div id="allDone" class="all-done" hidden>🎉 10일 완성! 300단어를 모두 외웠어요!</div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const VOCAB = [[{"word":"curious","pos":"adj.","meaning":"eager to know or learn something","example":{"en":"The curious child asked why the sky changes color."},"synonyms":["inquisitive","interested","questioning"],"antonyms":["uninterested","indifferent","bored"]},{"word":"generous","pos":"adj.","meaning":"willing to give or share more than usual","example":{"en":"My generous friend shared her lunch with the new student."},"synonyms":["giving","charitable","unselfish"],"antonyms":["selfish","stingy","greedy"]},{"word":"anxious","pos":"adj.","meaning":"worried or nervous about something that might happen","example":{"en":"She felt anxious before her first piano recital."},"synonyms":["worried","uneasy","nervous"],"antonyms":["calm","relaxed","confident"]},{"word":"reluctant","pos":"adj.","meaning":"not wanting to do something","example":{"en":"He was reluctant to speak in front of the class."},"synonyms":["unwilling","hesitant","disinclined"],"antonyms":["willing","eager","ready"]},{"word":"stubborn","pos":"adj.","meaning":"refusing to change your mind or way of doing things","example":{"en":"The stubborn boy would not admit his mistake."},"synonyms":["headstrong","obstinate","rigid"],"antonyms":["flexible","yielding","agreeable"]},{"word":"cautious","pos":"adj.","meaning":"careful to avoid danger or mistakes","example":{"en":"Be cautious when you cross the busy street."},"synonyms":["careful","wary","prudent"],"antonyms":["careless","reckless","rash"]},{"word":"confident","pos":"adj.","meaning":"feeling sure about your own abilities","example":{"en":"After practicing, she felt confident during the speech."},"synonyms":["assured","self-assured","poised"],"antonyms":["shy","uncertain","doubtful"]},{"word":"modest","pos":"adj.","meaning":"not talking proudly about your own skills or success","example":{"en":"He stayed modest even after winning the contest."},"synonyms":["humble","unpretentious","reserved"],"antonyms":["boastful","arrogant","proud"]},{"word":"envious","pos":"adj.","meaning":"wishing you had what someone else has","example":{"en":"The envious boy wished he had his friend's new bike."},"synonyms":["jealous","covetous","resentful"],"antonyms":["content","satisfied","pleased"]},{"word":"grateful","pos":"adj.","meaning":"feeling thankful for something someone has done","example":{"en":"I am grateful to my teacher for her kind help."},"synonyms":["thankful","appreciative","indebted"],"antonyms":["ungrateful","unthankful","thankless"]},{"word":"sincere","pos":"adj.","meaning":"honest and meaning what you say","example":{"en":"Her sincere apology made her friend feel better."},"synonyms":["honest","genuine","heartfelt"],"antonyms":["insincere","dishonest","fake"]},{"word":"patient","pos":"adj.","meaning":"able to wait calmly without getting upset","example":{"en":"The patient girl waited quietly for her turn."},"synonyms":["calm","tolerant","composed"],"antonyms":["impatient","restless","hasty"]},{"word":"impatient","pos":"adj.","meaning":"not able to wait calmly for something","example":{"en":"The impatient boy tapped his foot while waiting in line."},"synonyms":["restless","hasty","eager"],"antonyms":["patient","calm","tolerant"]},{"word":"sensitive","pos":"adj.","meaning":"easily affected by other people's words or feelings","example":{"en":"She is sensitive to loud noises and covers her ears."},"synonyms":["perceptive","responsive","emotional"],"antonyms":["insensitive","uncaring","indifferent"]},{"word":"bold","pos":"adj.","meaning":"brave and willing to take risks","example":{"en":"The bold explorer walked into the dark cave."},"synonyms":["brave","daring","courageous"],"antonyms":["timid","fearful","cowardly"]},{"word":"timid","pos":"adj.","meaning":"shy and easily frightened","example":{"en":"The timid kitten hid behind the sofa."},"synonyms":["shy","fearful","bashful"],"antonyms":["bold","brave","confident"]},{"word":"furious","pos":"adj.","meaning":"extremely angry","example":{"en":"The furious customer complained about the broken toy."},"synonyms":["enraged","livid","fuming"],"antonyms":["calm","pleased","delighted"]},{"word":"delighted","pos":"adj.","meaning":"very happy and pleased","example":{"en":"The children were delighted to see the snow."},"synonyms":["thrilled","pleased","joyful"],"antonyms":["sad","disappointed","unhappy"]},{"word":"miserable","pos":"adj.","meaning":"very unhappy or uncomfortable","example":{"en":"He felt miserable after losing his favorite cap."},"synonyms":["unhappy","gloomy","wretched"],"antonyms":["happy","cheerful","joyful"]},{"word":"ashamed","pos":"adj.","meaning":"feeling bad or embarrassed about something you did","example":{"en":"She felt ashamed after telling a lie."},"synonyms":["embarrassed","guilty","sorry"],"antonyms":["proud","shameless","unashamed"]},{"word":"ambitious","pos":"adj.","meaning":"having a strong wish to achieve something","example":{"en":"The ambitious student wanted to win the science fair."},"synonyms":["determined","driven","aspiring"],"antonyms":["lazy","unmotivated","content"]},{"word":"courteous","pos":"adj.","meaning":"polite and respectful to other people","example":{"en":"The courteous boy held the door for his teacher."},"synonyms":["polite","respectful","civil"],"antonyms":["rude","impolite","discourteous"]},{"word":"arrogant","pos":"adj.","meaning":"behaving as if you are better than others","example":{"en":"The arrogant player bragged about his skills."},"synonyms":["boastful","conceited","haughty"],"antonyms":["humble","modest","courteous"]},{"word":"humble","pos":"adj.","meaning":"not proud and not thinking you are better than others","example":{"en":"The humble winner thanked everyone who helped her."},"synonyms":["modest","simple","unassuming"],"antonyms":["arrogant","boastful","proud"]},{"word":"optimistic","pos":"adj.","meaning":"expecting good things to happen","example":{"en":"She stayed optimistic even when the plan failed."},"synonyms":["hopeful","positive","cheerful"],"antonyms":["pessimistic","gloomy","negative"]},{"word":"pessimistic","pos":"adj.","meaning":"expecting bad things to happen","example":{"en":"The pessimistic boy thought it would rain all week."},"synonyms":["gloomy","negative","doubtful"],"antonyms":["optimistic","hopeful","positive"]},{"word":"suspicious","pos":"adj.","meaning":"thinking that someone may be doing something wrong","example":{"en":"The suspicious guard watched the man near the gate."},"synonyms":["doubtful","distrustful","wary"],"antonyms":["trusting","confident","certain"]},{"word":"compassionate","pos":"adj.","meaning":"showing kindness to people who are suffering","example":{"en":"The compassionate nurse comforted the crying child."},"synonyms":["caring","kind","sympathetic"],"antonyms":["cruel","heartless","uncaring"]},{"word":"determined","pos":"adj.","meaning":"strongly decided to do something and not giving up","example":{"en":"The determined runner kept going to the finish line."},"synonyms":["resolute","persistent","firm"],"antonyms":["hesitant","weak","unsure"]},{"word":"content","pos":"adj.","meaning":"happy and satisfied with what you have","example":{"en":"The old dog seemed content sleeping by the fire."},"synonyms":["satisfied","pleased","happy"],"antonyms":["unsatisfied","unhappy","discontent"]}],[{"word":"observe","pos":"v.","meaning":"to watch something carefully to learn about it","example":{"en":"We used a magnifying glass to observe the tiny ants."},"synonyms":["watch","examine","study"],"antonyms":["ignore","overlook","neglect"]},{"word":"examine","pos":"v.","meaning":"to look at something closely and carefully","example":{"en":"The doctor examined my throat and listened to my breathing."},"synonyms":["inspect","study","check"],"antonyms":["ignore","overlook","neglect"]},{"word":"analyze","pos":"v.","meaning":"to study something in parts to understand it","example":{"en":"We analyzed the story to find its main idea."},"synonyms":["study","examine","investigate"],"antonyms":["ignore","neglect","overlook"]},{"word":"compare","pos":"v.","meaning":"to look at two things to see how they are alike or different","example":{"en":"Let's compare the two drawings and find the differences."},"synonyms":["contrast","match","relate"],"antonyms":["separate","ignore","disconnect"]},{"word":"predict","pos":"v.","meaning":"to say what you think will happen next","example":{"en":"Can you predict the ending of this story?"},"synonyms":["forecast","foresee","expect"],"antonyms":["doubt","recall","ignore"]},{"word":"conclude","pos":"v.","meaning":"to decide what is true after thinking about the facts","example":{"en":"From the clues, the detective concluded who took the cake."},"synonyms":["decide","determine","infer"],"antonyms":["begin","doubt","hesitate"]},{"word":"discover","pos":"v.","meaning":"to find or learn something for the first time","example":{"en":"Scientists discovered a new kind of fish near the reef."},"synonyms":["find","uncover","detect"],"antonyms":["hide","cover","lose"]},{"word":"investigate","pos":"v.","meaning":"to try to find out the truth about something","example":{"en":"The police investigated the missing bicycle case."},"synonyms":["examine","probe","explore"],"antonyms":["ignore","overlook","neglect"]},{"word":"comprehend","pos":"v.","meaning":"to understand something completely","example":{"en":"The young reader could comprehend the simple poem."},"synonyms":["understand","grasp","fathom"],"antonyms":["misunderstand","confuse","misread"]},{"word":"concentrate","pos":"v.","meaning":"to give all your attention to one thing","example":{"en":"It is hard to concentrate when the room is noisy."},"synonyms":["focus","attend","fixate"],"antonyms":["distract","ignore","wander"]},{"word":"consider","pos":"v.","meaning":"to think about something carefully before deciding","example":{"en":"Please consider both choices before you answer."},"synonyms":["ponder","contemplate","weigh"],"antonyms":["ignore","dismiss","disregard"]},{"word":"imagine","pos":"v.","meaning":"to form a picture or idea in your mind","example":{"en":"Imagine a castle floating above the clouds."},"synonyms":["picture","envision","dream"],"antonyms":["forget","overlook","doubt"]},{"word":"inquire","pos":"v.","meaning":"to ask for information about something","example":{"en":"She inquired about the price of the red bicycle."},"synonyms":["ask","question","query"],"antonyms":["answer","reply","respond"]},{"word":"recognize","pos":"v.","meaning":"to know someone or something because you have seen it before","example":{"en":"I recognized my old teacher at the supermarket."},"synonyms":["identify","know","spot"],"antonyms":["forget","overlook","confuse"]},{"word":"recall","pos":"v.","meaning":"to remember something from the past","example":{"en":"Can you recall the name of the book we read?"},"synonyms":["remember","recollect","retrieve"],"antonyms":["forget","overlook","neglect"]},{"word":"deduce","pos":"v.","meaning":"to reach an answer by thinking logically","example":{"en":"He deduced from the muddy footprints where the dog had run."},"synonyms":["infer","conclude","reason"],"antonyms":["guess","doubt","misunderstand"]},{"word":"reflect","pos":"v.","meaning":"to think quietly and deeply about something","example":{"en":"After the test, she reflected on the mistakes she made."},"synonyms":["ponder","consider","review"],"antonyms":["ignore","dismiss","disregard"]},{"word":"explore","pos":"v.","meaning":"to travel through a place or study something to learn about it","example":{"en":"The children explored the forest behind the cabin."},"synonyms":["investigate","discover","survey"],"antonyms":["ignore","avoid","overlook"]},{"word":"estimate","pos":"v.","meaning":"to guess the number or size of something without counting exactly","example":{"en":"We estimated that about fifty birds were on the lake."},"synonyms":["guess","approximate","judge"],"antonyms":["measure","confirm","know"]},{"word":"evaluate","pos":"v.","meaning":"to judge the value or quality of something","example":{"en":"The teacher evaluated our science projects fairly."},"synonyms":["judge","assess","rate"],"antonyms":["ignore","overlook","neglect"]},{"word":"interpret","pos":"v.","meaning":"to explain the meaning of something","example":{"en":"The guide interpreted the ancient symbols for the visitors."},"synonyms":["explain","translate","clarify"],"antonyms":["confuse","obscure","misread"]},{"word":"distinguish","pos":"v.","meaning":"to tell the difference between two things","example":{"en":"Can you distinguish the twins by their voices?"},"synonyms":["differentiate","separate","identify"],"antonyms":["confuse","mix","overlook"]},{"word":"illustrate","pos":"v.","meaning":"to make something clear by using pictures or examples","example":{"en":"The author illustrated the book with colorful drawings."},"synonyms":["show","demonstrate","depict"],"antonyms":["hide","obscure","conceal"]},{"word":"demonstrate","pos":"v.","meaning":"to show clearly how something works","example":{"en":"The coach demonstrated how to kick the ball."},"synonyms":["show","display","explain"],"antonyms":["hide","conceal","confuse"]},{"word":"summarize","pos":"v.","meaning":"to state the main points of something briefly","example":{"en":"Please summarize the chapter in three sentences."},"synonyms":["recap","outline","condense"],"antonyms":["expand","elaborate","lengthen"]},{"word":"verify","pos":"v.","meaning":"to check that something is true or correct","example":{"en":"We verified the answer by working the problem again."},"synonyms":["confirm","check","validate"],"antonyms":["disprove","doubt","ignore"]},{"word":"assume","pos":"v.","meaning":"to believe something is true without being sure","example":{"en":"I assumed the store would open at nine."},"synonyms":["suppose","presume","guess"],"antonyms":["prove","verify","confirm"]},{"word":"doubt","pos":"v.","meaning":"to feel unsure about something","example":{"en":"She doubted that the tiny seed would grow so fast."},"synonyms":["question","distrust","suspect"],"antonyms":["trust","believe","confirm"]},{"word":"wonder","pos":"v.","meaning":"to want to know something or feel curious about it","example":{"en":"I wonder how far away the stars are."},"synonyms":["question","ponder","speculate"],"antonyms":["ignore","accept","know"]},{"word":"memorize","pos":"v.","meaning":"to learn something so that you can remember it perfectly","example":{"en":"He memorized the poem in just ten minutes."},"synonyms":["learn","study","retain"],"antonyms":["forget","neglect","overlook"]}],[{"word":"accomplish","pos":"v.","meaning":"to succeed in finishing something you planned to do","example":{"en":"She accomplished her goal of reading ten books."},"synonyms":["achieve","complete","fulfill"],"antonyms":["fail","abandon","neglect"]},{"word":"achieve","pos":"v.","meaning":"to succeed in doing something after effort","example":{"en":"The team achieved a perfect score in the contest."},"synonyms":["accomplish","attain","reach"],"antonyms":["fail","lose","miss"]},{"word":"persuade","pos":"v.","meaning":"to make someone believe or do something by giving good reasons","example":{"en":"He persuaded his parents to let him keep the puppy."},"synonyms":["convince","urge","sway"],"antonyms":["discourage","dissuade","deter"]},{"word":"hesitate","pos":"v.","meaning":"to pause before doing something because you are not sure","example":{"en":"She hesitated before jumping into the cold water."},"synonyms":["pause","waver","falter"],"antonyms":["decide","proceed","continue"]},{"word":"emerge","pos":"v.","meaning":"to come out from somewhere or appear","example":{"en":"A small rabbit emerged from behind the bushes."},"synonyms":["appear","surface","arise"],"antonyms":["vanish","disappear","hide"]},{"word":"conceal","pos":"v.","meaning":"to hide something so it cannot be seen","example":{"en":"The cat concealed the toy under the blanket."},"synonyms":["hide","cover","mask"],"antonyms":["reveal","expose","show"]},{"word":"attempt","pos":"v.","meaning":"to try to do something","example":{"en":"The boy attempted to climb the tall tree."},"synonyms":["try","strive","endeavor"],"antonyms":["quit","abandon","ignore"]},{"word":"construct","pos":"v.","meaning":"to build something by joining parts together","example":{"en":"They constructed a model bridge from wooden sticks."},"synonyms":["build","create","assemble"],"antonyms":["destroy","demolish","ruin"]},{"word":"destroy","pos":"v.","meaning":"to damage something so badly that it cannot be used","example":{"en":"The storm destroyed several old trees in the park."},"synonyms":["ruin","wreck","demolish"],"antonyms":["build","create","repair"]},{"word":"prepare","pos":"v.","meaning":"to get something ready for use or an event","example":{"en":"Mom prepared a warm snack for the visitors."},"synonyms":["arrange","ready","organize"],"antonyms":["neglect","ignore","abandon"]},{"word":"arrange","pos":"v.","meaning":"to put things in a neat or planned order","example":{"en":"She arranged the books by size on the shelf."},"synonyms":["organize","order","sort"],"antonyms":["scatter","disturb","disorganize"]},{"word":"adjust","pos":"v.","meaning":"to change something a little so it works better","example":{"en":"He adjusted his chair so he could see the board."},"synonyms":["alter","tune","modify"],"antonyms":["neglect","ignore","disorder"]},{"word":"deliver","pos":"v.","meaning":"to take something to the place where it belongs","example":{"en":"The mail carrier delivers packages every morning."},"synonyms":["bring","carry","transport"],"antonyms":["keep","hold","receive"]},{"word":"escape","pos":"v.","meaning":"to get away from a place or danger","example":{"en":"The little bird escaped from the open cage."},"synonyms":["flee","run","evade"],"antonyms":["stay","remain","capture"]},{"word":"expand","pos":"v.","meaning":"to become larger in size or amount","example":{"en":"The balloon expanded as we filled it with air."},"synonyms":["grow","enlarge","stretch"],"antonyms":["shrink","contract","reduce"]},{"word":"exchange","pos":"v.","meaning":"to give one thing and receive another in return","example":{"en":"We exchanged books with our classmates."},"synonyms":["swap","trade","switch"],"antonyms":["keep","hold","retain"]},{"word":"gather","pos":"v.","meaning":"to bring together or come together in one place","example":{"en":"The family gathered around the table for dinner."},"synonyms":["collect","assemble","congregate"],"antonyms":["scatter","disperse","spread"]},{"word":"organize","pos":"v.","meaning":"to arrange things in a careful and neat way","example":{"en":"She organized her desk before starting homework."},"synonyms":["arrange","plan","sort"],"antonyms":["clutter","scatter","disorganize"]},{"word":"produce","pos":"v.","meaning":"to make or create something","example":{"en":"The factory produces paper from recycled materials."},"synonyms":["make","create","generate"],"antonyms":["destroy","consume","waste"]},{"word":"repair","pos":"v.","meaning":"to fix something that is broken or damaged","example":{"en":"Dad repaired the flat tire on my bike."},"synonyms":["fix","mend","restore"],"antonyms":["break","damage","ruin"]},{"word":"replace","pos":"v.","meaning":"to put a new thing in the place of an old one","example":{"en":"We replaced the old light bulb with a brighter one."},"synonyms":["substitute","renew","swap"],"antonyms":["keep","retain","hold"]},{"word":"restore","pos":"v.","meaning":"to bring something back to its original condition","example":{"en":"The workers restored the old painting to its bright colors."},"synonyms":["repair","renew","rebuild"],"antonyms":["damage","ruin","destroy"]},{"word":"proceed","pos":"v.","meaning":"to continue or move forward after a stop","example":{"en":"After the light turned green, the cars proceeded forward."},"synonyms":["continue","advance","progress"],"antonyms":["stop","halt","retreat"]},{"word":"pursue","pos":"v.","meaning":"to follow someone or try hard to achieve something","example":{"en":"The dog pursued the ball across the yard."},"synonyms":["chase","follow","seek"],"antonyms":["abandon","flee","retreat"]},{"word":"retreat","pos":"v.","meaning":"to move back or away from a dangerous place","example":{"en":"The hikers retreated down the hill when the storm began."},"synonyms":["withdraw","recede","recoil"],"antonyms":["advance","attack","proceed"]},{"word":"interrupt","pos":"v.","meaning":"to stop someone while they are speaking or doing something","example":{"en":"Please do not interrupt when others are talking."},"synonyms":["disturb","disrupt","break"],"antonyms":["continue","finish","complete"]},{"word":"participate","pos":"v.","meaning":"to take part in an activity or event","example":{"en":"Every student participated in the sports day race."},"synonyms":["join","engage","partake"],"antonyms":["withdraw","abstain","skip"]},{"word":"contribute","pos":"v.","meaning":"to give something to help a group or a cause","example":{"en":"Each student contributed a book to the class library."},"synonyms":["donate","give","provide"],"antonyms":["take","withhold","receive"]},{"word":"volunteer","pos":"v.","meaning":"to offer to do something without being forced or paid","example":{"en":"She volunteered to help clean the classroom."},"synonyms":["offer","enlist","propose"],"antonyms":["refuse","decline","avoid"]},{"word":"sacrifice","pos":"v.","meaning":"to give up something important for the sake of something else","example":{"en":"The player sacrificed his turn so the team could score."},"synonyms":["surrender","forfeit","relinquish"],"antonyms":["keep","retain","gain"]}],[{"word":"enormous","pos":"adj.","meaning":"extremely large in size or amount","example":{"en":"The enormous dinosaur skeleton filled the whole hall."},"synonyms":["huge","massive","gigantic"],"antonyms":["tiny","small","miniature"]},{"word":"scarce","pos":"adj.","meaning":"not available in large amounts and hard to find","example":{"en":"Fresh water became scarce during the long drought."},"synonyms":["rare","limited","sparse"],"antonyms":["abundant","plentiful","ample"]},{"word":"abundant","pos":"adj.","meaning":"existing in large amounts and more than enough","example":{"en":"Apples were abundant in the orchard that autumn."},"synonyms":["plentiful","ample","copious"],"antonyms":["scarce","sparse","meager"]},{"word":"fragile","pos":"adj.","meaning":"easily broken or damaged","example":{"en":"Carry the fragile glass vase with both hands."},"synonyms":["delicate","breakable","frail"],"antonyms":["sturdy","tough","strong"]},{"word":"delicate","pos":"adj.","meaning":"easily damaged or broken and needing careful handling","example":{"en":"The delicate butterfly wings can tear easily."},"synonyms":["fragile","frail","fine"],"antonyms":["sturdy","tough","rough"]},{"word":"vivid","pos":"adj.","meaning":"very bright and clear in color or detail","example":{"en":"The painting showed a vivid rainbow over the sea."},"synonyms":["bright","colorful","lively"],"antonyms":["dull","faded","pale"]},{"word":"swift","pos":"adj.","meaning":"moving or happening very quickly","example":{"en":"The swift deer jumped over the fence in a flash."},"synonyms":["quick","rapid","fast"],"antonyms":["slow","sluggish","gradual"]},{"word":"flexible","pos":"adj.","meaning":"able to bend easily without breaking","example":{"en":"The flexible hose can reach every corner of the garden."},"synonyms":["bendable","elastic","pliable"],"antonyms":["stiff","rigid","firm"]},{"word":"massive","pos":"adj.","meaning":"very large and heavy","example":{"en":"A massive boulder blocked the path to the beach."},"synonyms":["huge","enormous","bulky"],"antonyms":["tiny","small","light"]},{"word":"miniature","pos":"adj.","meaning":"much smaller than the usual size","example":{"en":"He built a miniature train that runs on a small track."},"synonyms":["tiny","small","compact"],"antonyms":["huge","giant","enormous"]},{"word":"plentiful","pos":"adj.","meaning":"available in large amounts","example":{"en":"Berries were plentiful along the forest trail."},"synonyms":["abundant","ample","rich"],"antonyms":["scarce","rare","sparse"]},{"word":"excessive","pos":"adj.","meaning":"much more than is needed or reasonable","example":{"en":"Too much candy is excessive for a small snack."},"synonyms":["extreme","extra","unnecessary"],"antonyms":["moderate","limited","slight"]},{"word":"sufficient","pos":"adj.","meaning":"enough for what is needed","example":{"en":"We packed sufficient food for the two-day trip."},"synonyms":["enough","adequate","ample"],"antonyms":["insufficient","lacking","short"]},{"word":"minimal","pos":"adj.","meaning":"as small as possible","example":{"en":"The new tent takes up minimal space in the bag."},"synonyms":["least","slight","small"],"antonyms":["maximum","excessive","great"]},{"word":"immense","pos":"adj.","meaning":"extremely large in size or degree","example":{"en":"The blue whale is an immense animal."},"synonyms":["vast","enormous","huge"],"antonyms":["tiny","minute","small"]},{"word":"gigantic","pos":"adj.","meaning":"larger than usual and very big","example":{"en":"A gigantic wave crashed against the rocks."},"synonyms":["giant","huge","enormous"],"antonyms":["tiny","miniature","small"]},{"word":"slender","pos":"adj.","meaning":"thin and graceful in shape","example":{"en":"The slender willow branches swayed in the wind."},"synonyms":["thin","slim","narrow"],"antonyms":["wide","thick","broad"]},{"word":"sturdy","pos":"adj.","meaning":"strong and not easily broken or bent","example":{"en":"The sturdy wooden table survived the move."},"synonyms":["strong","tough","solid"],"antonyms":["fragile","weak","flimsy"]},{"word":"dense","pos":"adj.","meaning":"closely packed together and thick","example":{"en":"The dense fog made it hard to see the road."},"synonyms":["thick","packed","crowded"],"antonyms":["thin","sparse","open"]},{"word":"sparse","pos":"adj.","meaning":"thinly spread and not many in number","example":{"en":"Only sparse grass grew on the rocky hilltop."},"synonyms":["thin","scattered","meager"],"antonyms":["dense","thick","abundant"]},{"word":"steep","pos":"adj.","meaning":"rising or falling at a sharp angle","example":{"en":"The hikers climbed a steep path up the mountain."},"synonyms":["sharp","sheer","abrupt"],"antonyms":["flat","gentle","gradual"]},{"word":"shallow","pos":"adj.","meaning":"not deep","example":{"en":"The shallow pool is safe for small children."},"synonyms":["superficial","slight","low"],"antonyms":["deep","bottomless","profound"]},{"word":"vast","pos":"adj.","meaning":"extremely large in area or range","example":{"en":"The vast desert stretched to the horizon."},"synonyms":["huge","expansive","immense"],"antonyms":["narrow","tiny","limited"]},{"word":"fierce","pos":"adj.","meaning":"violent and dangerous or very strong","example":{"en":"The fierce wind blew the umbrella inside out."},"synonyms":["wild","violent","ferocious"],"antonyms":["gentle","mild","calm"]},{"word":"mild","pos":"adj.","meaning":"not strong or severe and gentle","example":{"en":"We enjoyed a mild winter with very little snow."},"synonyms":["gentle","moderate","soft"],"antonyms":["severe","fierce","harsh"]},{"word":"severe","pos":"adj.","meaning":"very bad or serious and harsh","example":{"en":"The severe storm caused the school to close early."},"synonyms":["harsh","serious","extreme"],"antonyms":["mild","gentle","slight"]},{"word":"moderate","pos":"adj.","meaning":"not extreme or very large or small","example":{"en":"We walked at a moderate pace so everyone could keep up."},"synonyms":["average","mild","modest"],"antonyms":["extreme","excessive","intense"]},{"word":"intense","pos":"adj.","meaning":"very strong or extreme","example":{"en":"The intense heat of the sun made the sand hot."},"synonyms":["strong","fierce","extreme"],"antonyms":["mild","weak","gentle"]},{"word":"faint","pos":"adj.","meaning":"weak and not easy to see, hear, or smell","example":{"en":"We heard a faint sound from the attic."},"synonyms":["weak","slight","dim"],"antonyms":["strong","loud","bright"]},{"word":"rugged","pos":"adj.","meaning":"rough and uneven, not smooth","example":{"en":"The rugged trail twisted through the mountains."},"synonyms":["rough","rocky","uneven"],"antonyms":["smooth","even","flat"]}],[{"word":"migrate","pos":"v.","meaning":"to travel from one area to another when the seasons change","example":{"en":"The geese migrate south every winter."},"synonyms":["travel","journey","relocate"],"antonyms":["stay","remain","settle"]},{"word":"hibernate","pos":"v.","meaning":"to sleep through the winter in a deep resting state","example":{"en":"The bear hibernates in a cozy cave all winter."},"synonyms":["slumber","sleep","rest"],"antonyms":["wake","stir","roam"]},{"word":"sprout","pos":"v.","meaning":"to begin to grow and push out new shoots","example":{"en":"Green leaves sprouted from the soil after the rain."},"synonyms":["grow","bud","germinate"],"antonyms":["wither","wilt","die"]},{"word":"blossom","pos":"v.","meaning":"to produce flowers and open up","example":{"en":"The cherry trees blossom in early spring."},"synonyms":["bloom","flower","bud"],"antonyms":["wither","wilt","fade"]},{"word":"wither","pos":"v.","meaning":"to dry up and die because of lack of water or age","example":{"en":"The flowers withered in the hot sun."},"synonyms":["wilt","droop","dry"],"antonyms":["bloom","flourish","thrive"]},{"word":"flourish","pos":"v.","meaning":"to grow well and be very healthy","example":{"en":"The tomato plants flourished in the sunny garden."},"synonyms":["thrive","prosper","bloom"],"antonyms":["wither","wilt","fail"]},{"word":"thrive","pos":"v.","meaning":"to grow strongly and stay healthy","example":{"en":"The puppies thrived with plenty of food and care."},"synonyms":["flourish","prosper","blossom"],"antonyms":["wither","weaken","fail"]},{"word":"survive","pos":"v.","meaning":"to continue to live after a dangerous event","example":{"en":"The small plant survived the long cold winter."},"synonyms":["endure","outlast","live"],"antonyms":["die","perish","vanish"]},{"word":"adapt","pos":"v.","meaning":"to change in order to fit new conditions","example":{"en":"Polar bears adapted to the freezing climate."},"synonyms":["adjust","modify","evolve"],"antonyms":["resist","ignore","refuse"]},{"word":"erode","pos":"v.","meaning":"to slowly wear away soil or rock by wind or water","example":{"en":"The river eroded the bank over many years."},"synonyms":["wear","wash","corrode"],"antonyms":["build","strengthen","restore"]},{"word":"erupt","pos":"v.","meaning":"to burst out suddenly, like a volcano","example":{"en":"The volcano erupted and sent smoke into the sky."},"synonyms":["burst","explode","spew"],"antonyms":["calm","subside","stop"]},{"word":"decay","pos":"v.","meaning":"to slowly break down and become rotten","example":{"en":"The fallen leaves decayed and became part of the soil."},"synonyms":["rot","decompose","spoil"],"antonyms":["grow","flourish","strengthen"]},{"word":"melt","pos":"v.","meaning":"to change from solid to liquid because of heat","example":{"en":"The snowman melted when the sun came out."},"synonyms":["thaw","dissolve","liquefy"],"antonyms":["freeze","harden","solidify"]},{"word":"freeze","pos":"v.","meaning":"to become solid because of very cold temperatures","example":{"en":"The water will freeze quickly on very cold nights."},"synonyms":["chill","ice","harden"],"antonyms":["melt","thaw","warm"]},{"word":"scorch","pos":"v.","meaning":"to burn the surface of something with strong heat","example":{"en":"The summer sun scorched the grass by the road."},"synonyms":["burn","char","singe"],"antonyms":["cool","chill","freeze"]},{"word":"soak","pos":"v.","meaning":"to make something very wet by putting it in liquid","example":{"en":"She soaked the dirty clothes in soapy water."},"synonyms":["drench","saturate","wet"],"antonyms":["dry","drain","dehydrate"]},{"word":"rustle","pos":"v.","meaning":"to make a soft sound like dry leaves moving","example":{"en":"Leaves rustled in the autumn wind."},"synonyms":["whisper","swish","crackle"],"antonyms":["hush","quiet","silence"]},{"word":"howl","pos":"v.","meaning":"to make a long, loud crying sound","example":{"en":"The wind howled around the corners of the house."},"synonyms":["wail","roar","cry"],"antonyms":["whisper","murmur","hush"]},{"word":"soar","pos":"v.","meaning":"to fly high in the sky without much effort","example":{"en":"The eagle soared above the mountain peaks."},"synonyms":["glide","fly","rise"],"antonyms":["drop","sink","fall"]},{"word":"glide","pos":"v.","meaning":"to move smoothly and quietly along a surface or in the air","example":{"en":"The swan glided across the calm lake."},"synonyms":["slide","float","drift"],"antonyms":["stumble","crash","stop"]},{"word":"graze","pos":"v.","meaning":"to eat grass or other small plants","example":{"en":"The sheep grazed peacefully on the hillside."},"synonyms":["feed","pasture","browse"],"antonyms":["fast","starve","abstain"]},{"word":"swarm","pos":"v.","meaning":"to move in a large, crowded group","example":{"en":"Bees swarmed around the apple tree in bloom."},"synonyms":["crowd","throng","gather"],"antonyms":["scatter","disperse","separate"]},{"word":"stalk","pos":"v.","meaning":"to follow an animal quietly in order to catch it","example":{"en":"The fox stalked the rabbit through the tall grass."},"synonyms":["hunt","track","follow"],"antonyms":["flee","retreat","abandon"]},{"word":"burrow","pos":"v.","meaning":"to dig a hole or tunnel in the ground","example":{"en":"The rabbit burrowed a deep hole beneath the tree."},"synonyms":["dig","tunnel","excavate"],"antonyms":["fill","cover","seal"]},{"word":"shiver","pos":"v.","meaning":"to shake slightly because of cold or fear","example":{"en":"He shivered in the icy wind without his coat."},"synonyms":["tremble","shudder","quake"],"antonyms":["warm","relax","steady"]},{"word":"tremble","pos":"v.","meaning":"to shake with small, quick movements","example":{"en":"Her hands trembled as she opened the letter."},"synonyms":["shake","shiver","quiver"],"antonyms":["steady","calm","still"]},{"word":"swirl","pos":"v.","meaning":"to move in a twisting, turning pattern","example":{"en":"The golden leaves swirled down from the tree."},"synonyms":["spin","twist","whirl"],"antonyms":["settle","still","rest"]},{"word":"glisten","pos":"v.","meaning":"to shine with small flashes of light","example":{"en":"Dew glistened on the grass in the morning."},"synonyms":["sparkle","shimmer","gleam"],"antonyms":["dull","darken","fade"]},{"word":"wilt","pos":"v.","meaning":"to become limp and droopy, often from lack of water","example":{"en":"The lettuce wilted in the warm kitchen."},"synonyms":["droop","wither","sag"],"antonyms":["bloom","flourish","grow"]},{"word":"peril","pos":"n.","meaning":"serious danger or risk","example":{"en":"The sailors faced great peril during the storm."},"synonyms":["danger","risk","hazard"],"antonyms":["safety","security","protection"]}],[{"word":"dash","pos":"v.","meaning":"to run quickly for a short time","example":{"en":"He dashed across the playground to catch the ball."},"synonyms":["sprint","rush","dart"],"antonyms":["stroll","linger","crawl"]},{"word":"sprint","pos":"v.","meaning":"to run as fast as you can for a short distance","example":{"en":"She sprinted to the bus stop before the doors closed."},"synonyms":["dash","race","rush"],"antonyms":["stroll","walk","linger"]},{"word":"stroll","pos":"v.","meaning":"to walk in a slow, relaxed way","example":{"en":"We strolled along the beach at sunset."},"synonyms":["wander","amble","saunter"],"antonyms":["sprint","rush","dash"]},{"word":"wander","pos":"v.","meaning":"to walk around without a clear direction","example":{"en":"The puppy wandered around the yard looking for its ball."},"synonyms":["roam","drift","ramble"],"antonyms":["stay","settle","focus"]},{"word":"leap","pos":"v.","meaning":"to jump high or a long way","example":{"en":"The dolphin leaped out of the water."},"synonyms":["jump","bound","spring"],"antonyms":["crawl","step","sink"]},{"word":"plunge","pos":"v.","meaning":"to move or fall suddenly downward into something","example":{"en":"The boy plunged into the cool pool on a hot day."},"synonyms":["dive","sink","plummet"],"antonyms":["rise","float","surface"]},{"word":"hover","pos":"v.","meaning":"to stay in the air in one place without moving much","example":{"en":"A hummingbird hovered above the red flower."},"synonyms":["float","linger","hang"],"antonyms":["land","descend","settle"]},{"word":"drift","pos":"v.","meaning":"to move slowly on water or in the air","example":{"en":"The paper boat drifted down the stream."},"synonyms":["float","glide","wander"],"antonyms":["anchor","stay","fasten"]},{"word":"sway","pos":"v.","meaning":"to move gently from side to side","example":{"en":"The tall trees swayed in the gentle wind."},"synonyms":["swing","rock","wobble"],"antonyms":["steady","freeze","stay"]},{"word":"rotate","pos":"v.","meaning":"to turn around a center point","example":{"en":"The earth rotates once every twenty-four hours."},"synonyms":["spin","turn","revolve"],"antonyms":["stop","pause","stay"]},{"word":"spiral","pos":"v.","meaning":"to move in a winding curve around a center","example":{"en":"The kite spiraled down toward the field."},"synonyms":["coil","twist","wind"],"antonyms":["straighten","level","uncoil"]},{"word":"ascend","pos":"v.","meaning":"to go up or climb upward","example":{"en":"The hikers ascended the mountain before noon."},"synonyms":["climb","rise","mount"],"antonyms":["descend","drop","fall"]},{"word":"descend","pos":"v.","meaning":"to go down or move downward","example":{"en":"The elevator descended slowly to the ground floor."},"synonyms":["drop","lower","sink"],"antonyms":["ascend","climb","rise"]},{"word":"approach","pos":"v.","meaning":"to come near or move closer to something","example":{"en":"A bus approached the stop as we arrived."},"synonyms":["near","advance","come"],"antonyms":["leave","depart","retreat"]},{"word":"depart","pos":"v.","meaning":"to leave a place, especially to start a trip","example":{"en":"The train departs from platform two at noon."},"synonyms":["leave","exit","go"],"antonyms":["arrive","approach","stay"]},{"word":"scatter","pos":"v.","meaning":"to throw or spread things in many directions","example":{"en":"The wind scattered the seeds across the field."},"synonyms":["spread","disperse","sprinkle"],"antonyms":["gather","collect","assemble"]},{"word":"surround","pos":"v.","meaning":"to be all around someone or something","example":{"en":"Tall trees surround the small pond."},"synonyms":["encircle","enclose","ring"],"antonyms":["free","release","open"]},{"word":"beneath","pos":"adv.","meaning":"in a lower position or place","example":{"en":"The stars shone above and the dark water lay beneath."},"synonyms":["below","under","underneath"],"antonyms":["above","over","overhead"]},{"word":"adjacent","pos":"adj.","meaning":"next to or very near something","example":{"en":"Our school is adjacent to the public library."},"synonyms":["neighboring","nearby","adjoining"],"antonyms":["distant","remote","separate"]},{"word":"opposite","pos":"adj.","meaning":"completely different or facing the other way","example":{"en":"The bank is on the opposite side of the street."},"synonyms":["contrary","reverse","facing"],"antonyms":["same","similar","identical"]},{"word":"parallel","pos":"adj.","meaning":"side by side and always the same distance apart","example":{"en":"The two roads run parallel to each other."},"synonyms":["aligned","matching","corresponding"],"antonyms":["crossed","angled","divergent"]},{"word":"vertical","pos":"adj.","meaning":"going straight up and down","example":{"en":"Draw a vertical line from the top to the bottom."},"synonyms":["upright","straight","erect"],"antonyms":["horizontal","flat","sideways"]},{"word":"horizontal","pos":"adj.","meaning":"flat and going from side to side","example":{"en":"The shelf has a horizontal board across the middle."},"synonyms":["level","flat","sideways"],"antonyms":["vertical","upright","erect"]},{"word":"interior","pos":"n.","meaning":"the inside part of something","example":{"en":"The interior of the car was clean and warm."},"synonyms":["inside","center","core"],"antonyms":["exterior","outside","surface"]},{"word":"exterior","pos":"n.","meaning":"the outside part of something","example":{"en":"The exterior of the house was painted blue."},"synonyms":["outside","surface","shell"],"antonyms":["interior","inside","center"]},{"word":"distant","pos":"adj.","meaning":"far away in space or time","example":{"en":"We could see a distant island from the boat."},"synonyms":["far","remote","faraway"],"antonyms":["near","close","nearby"]},{"word":"remote","pos":"adj.","meaning":"far away from other places","example":{"en":"The family lived in a remote village in the hills."},"synonyms":["distant","isolated","faraway"],"antonyms":["nearby","close","central"]},{"word":"vanish","pos":"v.","meaning":"to disappear suddenly","example":{"en":"The rabbit vanished into its hole when we got close."},"synonyms":["disappear","fade","melt"],"antonyms":["appear","emerge","arrive"]},{"word":"flutter","pos":"v.","meaning":"to move quickly with light, flapping motions","example":{"en":"The flag fluttered in the breeze."},"synonyms":["flap","wave","quiver"],"antonyms":["rest","hang","settle"]},{"word":"stumble","pos":"v.","meaning":"to trip or lose your balance while walking","example":{"en":"She stumbled on a rock but did not fall."},"synonyms":["trip","slip","stagger"],"antonyms":["steady","balance","glide"]}],[{"word":"declare","pos":"v.","meaning":"to say something firmly and clearly","example":{"en":"The captain declared that the game would begin."},"synonyms":["announce","proclaim","state"],"antonyms":["hide","conceal","whisper"]},{"word":"announce","pos":"v.","meaning":"to tell people about something officially","example":{"en":"The principal announced the winner of the contest."},"synonyms":["declare","reveal","report"],"antonyms":["hide","conceal","suppress"]},{"word":"describe","pos":"v.","meaning":"to tell someone what something looks or feels like","example":{"en":"Describe the mountain you saw in your dream."},"synonyms":["explain","depict","detail"],"antonyms":["ignore","hide","omit"]},{"word":"discuss","pos":"v.","meaning":"to talk about a subject with other people","example":{"en":"We discussed the story in small groups."},"synonyms":["talk","debate","confer"],"antonyms":["ignore","silence","hush"]},{"word":"argue","pos":"v.","meaning":"to disagree with someone in words","example":{"en":"The brothers argued about whose turn it was."},"synonyms":["quarrel","debate","dispute"],"antonyms":["agree","consent","cooperate"]},{"word":"whisper","pos":"v.","meaning":"to speak very softly","example":{"en":"She whispered the secret in her friend's ear."},"synonyms":["murmur","mutter","breathe"],"antonyms":["shout","yell","roar"]},{"word":"mutter","pos":"v.","meaning":"to speak quietly and unclearly, often when annoyed","example":{"en":"He muttered something under his breath."},"synonyms":["murmur","mumble","grumble"],"antonyms":["shout","yell","proclaim"]},{"word":"mention","pos":"v.","meaning":"to say something briefly without giving many details","example":{"en":"She mentioned that she had visited the museum."},"synonyms":["note","cite","remark"],"antonyms":["omit","hide","ignore"]},{"word":"suggest","pos":"v.","meaning":"to offer an idea for someone to consider","example":{"en":"I suggest we bring umbrellas in case it rains."},"synonyms":["propose","offer","recommend"],"antonyms":["forbid","order","demand"]},{"word":"request","pos":"v.","meaning":"to ask for something politely or formally","example":{"en":"The teacher requested a quiet classroom during the test."},"synonyms":["ask","solicit","seek"],"antonyms":["refuse","deny","offer"]},{"word":"apologize","pos":"v.","meaning":"to say sorry for something you did wrong","example":{"en":"He apologized to his sister for taking her pencil."},"synonyms":["atone","repent","acknowledge"],"antonyms":["offend","blame","deny"]},{"word":"compliment","pos":"v.","meaning":"to say something nice about someone","example":{"en":"The coach complimented her on her strong kick."},"synonyms":["praise","flatter","applaud"],"antonyms":["criticize","insult","blame"]},{"word":"complain","pos":"v.","meaning":"to say that you are unhappy about something","example":{"en":"The customers complained about the slow service."},"synonyms":["grumble","protest","fuss"],"antonyms":["praise","approve","accept"]},{"word":"encourage","pos":"v.","meaning":"to give someone confidence or support to do something","example":{"en":"My parents encouraged me to try the piano."},"synonyms":["support","inspire","urge"],"antonyms":["discourage","depress","deter"]},{"word":"warn","pos":"v.","meaning":"to tell someone about a possible danger or problem","example":{"en":"The sign warns drivers about the sharp turn."},"synonyms":["caution","alert","advise"],"antonyms":["ignore","hide","mislead"]},{"word":"convince","pos":"v.","meaning":"to make someone believe that something is true","example":{"en":"She convinced her dad that she had finished her homework."},"synonyms":["persuade","assure","sway"],"antonyms":["discourage","dissuade","doubt"]},{"word":"express","pos":"v.","meaning":"to show a feeling or idea with words or actions","example":{"en":"He expressed his thanks with a big smile."},"synonyms":["show","convey","state"],"antonyms":["hide","suppress","conceal"]},{"word":"translate","pos":"v.","meaning":"to change words from one language into another","example":{"en":"Can you translate this short poem into English?"},"synonyms":["interpret","convert","render"],"antonyms":["confuse","obscure","misread"]},{"word":"pronounce","pos":"v.","meaning":"to say the sound of a word correctly","example":{"en":"Our teacher showed us how to pronounce the new word."},"synonyms":["articulate","enunciate","voice"],"antonyms":["mumble","slur","whisper"]},{"word":"emphasize","pos":"v.","meaning":"to give special importance or attention to something","example":{"en":"The teacher emphasized the importance of reading every day."},"synonyms":["stress","highlight","accent"],"antonyms":["ignore","downplay","neglect"]},{"word":"exaggerate","pos":"v.","meaning":"to make something seem bigger or more important than it is","example":{"en":"He exaggerated the size of the fish he caught."},"synonyms":["overstate","inflate","magnify"],"antonyms":["minimize","understate","reduce"]},{"word":"narrate","pos":"v.","meaning":"to tell a story or describe events","example":{"en":"The author narrated the story of a brave little mouse."},"synonyms":["tell","recount","relate"],"antonyms":["conceal","hide","silence"]},{"word":"recite","pos":"v.","meaning":"to say something aloud from memory","example":{"en":"She recited the poem in front of the whole class."},"synonyms":["repeat","declaim","perform"],"antonyms":["forget","omit","misread"]},{"word":"chatter","pos":"v.","meaning":"to talk quickly and continuously about small things","example":{"en":"The children chattered happily on the field trip bus."},"synonyms":["babble","gab","prattle"],"antonyms":["hush","silence","quiet"]},{"word":"fluent","pos":"adj.","meaning":"able to speak a language easily and smoothly","example":{"en":"She became fluent in English after living abroad."},"synonyms":["smooth","articulate","effortless"],"antonyms":["halting","broken","awkward"]},{"word":"concise","pos":"adj.","meaning":"short and clear, with no extra words","example":{"en":"His answer was concise and easy to understand."},"synonyms":["brief","short","succinct"],"antonyms":["wordy","lengthy","verbose"]},{"word":"vague","pos":"adj.","meaning":"not clear or exact in meaning","example":{"en":"The directions were vague, so we got lost."},"synonyms":["unclear","fuzzy","uncertain"],"antonyms":["clear","exact","precise"]},{"word":"precise","pos":"adj.","meaning":"exact and accurate in every detail","example":{"en":"The recipe gives precise amounts of flour and sugar."},"synonyms":["exact","accurate","specific"],"antonyms":["vague","rough","inaccurate"]},{"word":"eloquent","pos":"adj.","meaning":"speaking or writing in a clear and effective way","example":{"en":"The young speaker gave an eloquent speech about kindness."},"synonyms":["articulate","fluent","expressive"],"antonyms":["speechless","clumsy","dull"]},{"word":"persuasive","pos":"adj.","meaning":"able to make others believe or do something","example":{"en":"Her persuasive speech convinced the class to recycle more."},"synonyms":["convincing","compelling","influential"],"antonyms":["unconvincing","weak","doubtful"]}],[{"word":"authority","pos":"n.","meaning":"the power to make decisions or tell others what to do","example":{"en":"The principal has the authority to change school rules."},"synonyms":["power","control","command"],"antonyms":["weakness","powerlessness","obedience"]},{"word":"citizen","pos":"n.","meaning":"a person who legally belongs to a country or city","example":{"en":"Every citizen can vote in the city election."},"synonyms":["resident","national","member"],"antonyms":["foreigner","outsider","alien"]},{"word":"responsibility","pos":"n.","meaning":"a duty to take care of something or someone","example":{"en":"Feeding the fish is my responsibility at home."},"synonyms":["duty","obligation","task"],"antonyms":["carelessness","neglect","irresponsibility"]},{"word":"permission","pos":"n.","meaning":"the act of allowing someone to do something","example":{"en":"She asked permission to borrow her brother's book."},"synonyms":["approval","consent","authorization"],"antonyms":["refusal","ban","denial"]},{"word":"cooperation","pos":"n.","meaning":"the act of working together for a shared goal","example":{"en":"The project was finished quickly through cooperation."},"synonyms":["teamwork","collaboration","partnership"],"antonyms":["competition","conflict","rivalry"]},{"word":"competition","pos":"n.","meaning":"a contest to see who is best","example":{"en":"She won first prize in the art competition."},"synonyms":["contest","rivalry","match"],"antonyms":["cooperation","partnership","teamwork"]},{"word":"justice","pos":"n.","meaning":"fair treatment for everyone according to the law","example":{"en":"The judge worked hard to bring justice to the victims."},"synonyms":["fairness","equity","righteousness"],"antonyms":["injustice","unfairness","cruelty"]},{"word":"freedom","pos":"n.","meaning":"the right to do or say what you want","example":{"en":"The birds enjoyed their freedom after leaving the cage."},"synonyms":["liberty","independence","choice"],"antonyms":["captivity","slavery","control"]},{"word":"equality","pos":"n.","meaning":"the state of being treated the same as everyone else","example":{"en":"The class discussed equality and respect for all people."},"synonyms":["fairness","sameness","balance"],"antonyms":["inequality","unfairness","bias"]},{"word":"tradition","pos":"n.","meaning":"a custom or belief passed down for a long time","example":{"en":"Eating rice cake soup on New Year's Day is a Korean tradition."},"synonyms":["custom","convention","heritage"],"antonyms":["change","novelty","innovation"]},{"word":"obey","pos":"v.","meaning":"to do what a rule or person in charge tells you to do","example":{"en":"All drivers must obey the speed limit."},"synonyms":["follow","comply","heed"],"antonyms":["disobey","defy","ignore"]},{"word":"forbid","pos":"v.","meaning":"to order someone not to do something","example":{"en":"The library forbids food and drinks near the books."},"synonyms":["ban","prohibit","bar"],"antonyms":["allow","permit","approve"]},{"word":"permit","pos":"v.","meaning":"to allow something to happen","example":{"en":"The teacher permitted us to work in pairs."},"synonyms":["allow","let","authorize"],"antonyms":["forbid","ban","prohibit"]},{"word":"require","pos":"v.","meaning":"to need something or order it officially","example":{"en":"The trip requires a signed permission form."},"synonyms":["need","demand","necessitate"],"antonyms":["waive","excuse","overlook"]},{"word":"protect","pos":"v.","meaning":"to keep someone or something safe from harm","example":{"en":"Sunscreen protects your skin from harmful rays."},"synonyms":["guard","defend","shield"],"antonyms":["harm","attack","endanger"]},{"word":"provide","pos":"v.","meaning":"to give someone something they need","example":{"en":"The school provides free breakfast for every student."},"synonyms":["supply","furnish","give"],"antonyms":["deny","take","deprive"]},{"word":"defend","pos":"v.","meaning":"to protect someone or something from attack","example":{"en":"The goalkeeper defended the goal bravely."},"synonyms":["guard","protect","shield"],"antonyms":["attack","invade","harm"]},{"word":"invade","pos":"v.","meaning":"to enter a place with force and take control","example":{"en":"The army invaded the neighboring land."},"synonyms":["attack","raid","occupy"],"antonyms":["defend","withdraw","retreat"]},{"word":"negotiate","pos":"v.","meaning":"to discuss something in order to reach an agreement","example":{"en":"The two teams negotiated where to build the park."},"synonyms":["bargain","discuss","mediate"],"antonyms":["refuse","quarrel","fight"]},{"word":"establish","pos":"v.","meaning":"to start or set up something that will last","example":{"en":"The library was established more than fifty years ago."},"synonyms":["found","create","institute"],"antonyms":["destroy","abolish","ruin"]},{"word":"govern","pos":"v.","meaning":"to make rules and decisions for a country or group","example":{"en":"Elected leaders govern the city for four years."},"synonyms":["rule","direct","manage"],"antonyms":["follow","obey","submit"]},{"word":"elect","pos":"v.","meaning":"to choose someone for a position by voting","example":{"en":"The class elected a new room leader."},"synonyms":["choose","vote","appoint"],"antonyms":["reject","remove","recall"]},{"word":"pledge","pos":"v.","meaning":"to make a serious promise to do something","example":{"en":"She pledged to keep the library books clean."},"synonyms":["promise","vow","swear"],"antonyms":["break","betray","renounce"]},{"word":"betray","pos":"v.","meaning":"to be disloyal to someone who trusts you","example":{"en":"He betrayed his friend by sharing her secret."},"synonyms":["deceive","desert","abandon"],"antonyms":["defend","protect","support"]},{"word":"forgive","pos":"v.","meaning":"to stop being angry at someone for a mistake","example":{"en":"She decided to forgive her brother for breaking her crayons."},"synonyms":["pardon","excuse","absolve"],"antonyms":["blame","punish","resent"]},{"word":"accuse","pos":"v.","meaning":"to say that someone has done something wrong","example":{"en":"The teacher accused him of taking the wrong bag."},"synonyms":["blame","charge","denounce"],"antonyms":["defend","praise","excuse"]},{"word":"punish","pos":"v.","meaning":"to make someone suffer for breaking a rule","example":{"en":"The referee punished the player with a time out."},"synonyms":["discipline","penalize","chastise"],"antonyms":["reward","pardon","forgive"]},{"word":"reward","pos":"v.","meaning":"to give something good for good behavior or effort","example":{"en":"The coach rewarded the team with ice cream."},"synonyms":["praise","compensate","honor"],"antonyms":["punish","penalize","blame"]},{"word":"lawful","pos":"adj.","meaning":"allowed or required by the law","example":{"en":"Parking in this lot is lawful during the day."},"synonyms":["legal","valid","permitted"],"antonyms":["illegal","unlawful","forbidden"]},{"word":"loyal","pos":"adj.","meaning":"always supporting someone or something you believe in","example":{"en":"The loyal dog waited every day for its owner."},"synonyms":["faithful","devoted","true"],"antonyms":["disloyal","unfaithful","treacherous"]}],[{"word":"ancient","pos":"adj.","meaning":"very old, from a long time ago","example":{"en":"We saw ancient pottery in the museum."},"synonyms":["old","antique","aged"],"antonyms":["modern","new","recent"]},{"word":"modern","pos":"adj.","meaning":"of the present time or using new ideas or methods","example":{"en":"The modern kitchen has a shiny new oven."},"synonyms":["current","contemporary","new"],"antonyms":["ancient","old","old-fashioned"]},{"word":"frequent","pos":"adj.","meaning":"happening often","example":{"en":"Frequent rain kept the garden green all summer."},"synonyms":["repeated","regular","common"],"antonyms":["rare","occasional","infrequent"]},{"word":"occasional","pos":"adj.","meaning":"happening from time to time but not often","example":{"en":"We heard occasional bird calls in the quiet woods."},"synonyms":["rare","sporadic","infrequent"],"antonyms":["frequent","regular","constant"]},{"word":"temporary","pos":"adj.","meaning":"lasting for a short time only","example":{"en":"The bridge closed for temporary repairs last week."},"synonyms":["brief","short","momentary"],"antonyms":["permanent","lasting","enduring"]},{"word":"permanent","pos":"adj.","meaning":"lasting forever or for a very long time","example":{"en":"The new fence is a permanent part of the park."},"synonyms":["lasting","enduring","fixed"],"antonyms":["temporary","brief","fleeting"]},{"word":"gradual","pos":"adj.","meaning":"happening slowly over time","example":{"en":"There was a gradual change in the weather."},"synonyms":["slow","steady","gentle"],"antonyms":["sudden","abrupt","instant"]},{"word":"sudden","pos":"adj.","meaning":"happening quickly without warning","example":{"en":"A sudden gust of wind blew off my hat."},"synonyms":["abrupt","quick","unexpected"],"antonyms":["gradual","slow","planned"]},{"word":"immediate","pos":"adj.","meaning":"happening right away without delay","example":{"en":"The doctor gave immediate help to the injured boy."},"synonyms":["instant","prompt","quick"],"antonyms":["delayed","slow","late"]},{"word":"previous","pos":"adj.","meaning":"happening or existing before the present one","example":{"en":"She remembered the previous question from last week."},"synonyms":["earlier","prior","former"],"antonyms":["next","later","following"]},{"word":"following","pos":"adj.","meaning":"coming after something else","example":{"en":"On the following morning, we went to the zoo."},"synonyms":["next","later","subsequent"],"antonyms":["previous","prior","earlier"]},{"word":"original","pos":"adj.","meaning":"first or earliest and not copied from anything","example":{"en":"The original painting hangs in the city museum."},"synonyms":["first","initial","earliest"],"antonyms":["copied","final","latest"]},{"word":"current","pos":"adj.","meaning":"happening or existing now","example":{"en":"The current weather report says it will snow."},"synonyms":["present","modern","existing"],"antonyms":["past","outdated","former"]},{"word":"recent","pos":"adj.","meaning":"happened or appeared a short time ago","example":{"en":"A recent photo of the puppy hung on the wall."},"synonyms":["new","latest","fresh"],"antonyms":["old","ancient","past"]},{"word":"antique","pos":"adj.","meaning":"old and often valuable","example":{"en":"Grandfather keeps an antique clock on his desk."},"synonyms":["old","ancient","vintage"],"antonyms":["modern","new","recent"]},{"word":"endure","pos":"v.","meaning":"to keep going through something difficult","example":{"en":"The small tree endured the harsh winter winds."},"synonyms":["withstand","survive","bear"],"antonyms":["quit","surrender","weaken"]},{"word":"persist","pos":"v.","meaning":"to keep doing something even when it is hard","example":{"en":"She persisted until she could play the song perfectly."},"synonyms":["continue","persevere","insist"],"antonyms":["quit","stop","surrender"]},{"word":"transform","pos":"v.","meaning":"to change something completely in form or appearance","example":{"en":"The caterpillar transformed into a beautiful butterfly."},"synonyms":["change","convert","alter"],"antonyms":["keep","preserve","maintain"]},{"word":"evolve","pos":"v.","meaning":"to change slowly and gradually over time","example":{"en":"Animals evolve to fit their environment."},"synonyms":["develop","change","progress"],"antonyms":["regress","decline","stay"]},{"word":"remain","pos":"v.","meaning":"to continue to be in the same place or state","example":{"en":"Please remain seated until the bus stops."},"synonyms":["stay","continue","linger"],"antonyms":["leave","depart","move"]},{"word":"postpone","pos":"v.","meaning":"to change something to a later time","example":{"en":"The game was postponed because of the heavy rain."},"synonyms":["delay","defer","reschedule"],"antonyms":["advance","hasten","hurry"]},{"word":"delay","pos":"v.","meaning":"to make something happen later than planned","example":{"en":"The snowstorm delayed our plane by two hours."},"synonyms":["postpone","hold","slow"],"antonyms":["hurry","hasten","speed"]},{"word":"advance","pos":"v.","meaning":"to move forward or make progress","example":{"en":"The team advanced to the next round of the contest."},"synonyms":["proceed","progress","move"],"antonyms":["retreat","withdraw","regress"]},{"word":"release","pos":"v.","meaning":"to set someone or something free","example":{"en":"They released the rescued bird back into the forest."},"synonyms":["free","liberate","discharge"],"antonyms":["capture","hold","imprison"]},{"word":"renew","pos":"v.","meaning":"to make something new or start it again","example":{"en":"We need to renew our library cards this month."},"synonyms":["restore","refresh","extend"],"antonyms":["end","cancel","expire"]},{"word":"revise","pos":"v.","meaning":"to change or improve something you have written","example":{"en":"She revised her essay and made it much clearer."},"synonyms":["edit","improve","correct"],"antonyms":["keep","ignore","neglect"]},{"word":"shift","pos":"v.","meaning":"to move from one place or position to another","example":{"en":"He shifted his seat so he could see the screen."},"synonyms":["move","change","transfer"],"antonyms":["stay","fix","remain"]},{"word":"alter","pos":"v.","meaning":"to change something in some way","example":{"en":"We altered the recipe by adding less sugar."},"synonyms":["change","modify","adjust"],"antonyms":["keep","preserve","maintain"]},{"word":"maintain","pos":"v.","meaning":"to keep something in good condition or keep it the same","example":{"en":"The school maintains the playground equipment carefully."},"synonyms":["keep","preserve","sustain"],"antonyms":["neglect","damage","abandon"]},{"word":"era","pos":"n.","meaning":"a long period of time in history","example":{"en":"Dinosaurs lived during an era long before people."},"synonyms":["age","period","epoch"],"antonyms":["moment","instant","second"]}],[{"word":"durable","pos":"adj.","meaning":"able to last a long time without breaking","example":{"en":"These durable boots will last all winter."},"synonyms":["sturdy","lasting","tough"],"antonyms":["fragile","flimsy","weak"]},{"word":"portable","pos":"adj.","meaning":"easy to carry and move around","example":{"en":"A small portable fan kept us cool on the trip."},"synonyms":["movable","compact","handy"],"antonyms":["fixed","immovable","heavy"]},{"word":"transparent","pos":"adj.","meaning":"clear enough to see through","example":{"en":"The transparent glass showed every drop of milk."},"synonyms":["clear","see-through","sheer"],"antonyms":["opaque","solid","cloudy"]},{"word":"opaque","pos":"adj.","meaning":"not clear and impossible to see through","example":{"en":"The opaque curtain blocked the sunlight."},"synonyms":["cloudy","solid","murky"],"antonyms":["transparent","clear","sheer"]},{"word":"hollow","pos":"adj.","meaning":"having an empty space inside","example":{"en":"The hollow log made a cozy shelter for mice."},"synonyms":["empty","vacant","unoccupied"],"antonyms":["solid","filled","full"]},{"word":"smooth","pos":"adj.","meaning":"having an even surface with no bumps","example":{"en":"The smooth stone felt cool in my hand."},"synonyms":["even","flat","silky"],"antonyms":["rough","bumpy","coarse"]},{"word":"rough","pos":"adj.","meaning":"having an uneven surface and not smooth","example":{"en":"The rough bark scratched my hand."},"synonyms":["uneven","coarse","bumpy"],"antonyms":["smooth","even","soft"]},{"word":"damp","pos":"adj.","meaning":"slightly wet and cool","example":{"en":"The towel felt damp after the rain."},"synonyms":["moist","wet","humid"],"antonyms":["dry","parched","arid"]},{"word":"arid","pos":"adj.","meaning":"very dry and without enough rain for plants","example":{"en":"Few plants can grow in the arid desert."},"synonyms":["dry","parched","barren"],"antonyms":["wet","damp","humid"]},{"word":"brittle","pos":"adj.","meaning":"hard but easily broken","example":{"en":"Old chalk is brittle and snaps easily."},"synonyms":["fragile","breakable","crisp"],"antonyms":["flexible","tough","bendable"]},{"word":"edible","pos":"adj.","meaning":"safe and good to eat","example":{"en":"Not every wild berry is edible."},"synonyms":["eatable","safe","palatable"],"antonyms":["poisonous","inedible","harmful"]},{"word":"vacant","pos":"adj.","meaning":"not occupied or being used","example":{"en":"The seat next to me was vacant on the bus."},"synonyms":["empty","unoccupied","free"],"antonyms":["occupied","full","taken"]},{"word":"occupied","pos":"adj.","meaning":"being used or filled by someone","example":{"en":"Every table was occupied during the lunch hour."},"synonyms":["busy","filled","taken"],"antonyms":["vacant","empty","free"]},{"word":"fragrant","pos":"adj.","meaning":"having a pleasant, sweet smell","example":{"en":"The fragrant roses filled the whole garden."},"synonyms":["aromatic","perfumed","sweet-smelling"],"antonyms":["stinky","smelly","putrid"]},{"word":"rotten","pos":"adj.","meaning":"decayed and bad to eat","example":{"en":"We threw away the rotten apple from the basket."},"synonyms":["spoiled","decayed","bad"],"antonyms":["fresh","ripe","good"]},{"word":"ripe","pos":"adj.","meaning":"fully grown and ready to eat","example":{"en":"The ripe peaches were sweet and juicy."},"synonyms":["mature","ready","mellow"],"antonyms":["unripe","green","raw"]},{"word":"fasten","pos":"v.","meaning":"to join or close something firmly","example":{"en":"Please fasten your seat belt before the ride starts."},"synonyms":["secure","attach","tie"],"antonyms":["loosen","untie","open"]},{"word":"loosen","pos":"v.","meaning":"to make something less tight","example":{"en":"He loosened the lid of the jar with warm water."},"synonyms":["slacken","release","ease"],"antonyms":["tighten","fasten","secure"]},{"word":"assemble","pos":"v.","meaning":"to put parts together to make something","example":{"en":"We assembled the kite in ten minutes."},"synonyms":["build","construct","gather"],"antonyms":["disassemble","scatter","destroy"]},{"word":"disassemble","pos":"v.","meaning":"to take something apart into pieces","example":{"en":"He disassembled the toy robot to fix its wheel."},"synonyms":["dismantle","separate","break"],"antonyms":["assemble","build","join"]},{"word":"contain","pos":"v.","meaning":"to have something inside","example":{"en":"This box contains all my winter clothes."},"synonyms":["hold","include","enclose"],"antonyms":["exclude","remove","empty"]},{"word":"measure","pos":"v.","meaning":"to find the size or amount of something","example":{"en":"We measured the table to see if it would fit."},"synonyms":["gauge","calculate","size"],"antonyms":["guess","estimate","ignore"]},{"word":"purchase","pos":"v.","meaning":"to buy something with money","example":{"en":"She purchased a new notebook at the stationery shop."},"synonyms":["buy","acquire","obtain"],"antonyms":["sell","return","give"]},{"word":"errand","pos":"n.","meaning":"a short trip to do a small task","example":{"en":"Mom sent me on an errand to buy milk."},"synonyms":["task","job","chore"],"antonyms":["rest","leisure","idleness"]},{"word":"discount","pos":"n.","meaning":"an amount taken off the usual price","example":{"en":"Students get a discount at the museum on Sundays."},"synonyms":["reduction","bargain","cut"],"antonyms":["increase","surcharge","markup"]},{"word":"schedule","pos":"n.","meaning":"a plan that lists when things will happen","example":{"en":"My schedule is full on Monday afternoon."},"synonyms":["timetable","plan","agenda"],"antonyms":["disorder","chaos","confusion"]},{"word":"slippery","pos":"adj.","meaning":"smooth and wet so it is easy to slide","example":{"en":"The floor was slippery after the spill."},"synonyms":["slick","slimy","icy"],"antonyms":["rough","dry","steady"]},{"word":"sticky","pos":"adj.","meaning":"covered with a substance that stays on your fingers","example":{"en":"The sticky tape kept the paper closed."},"synonyms":["gluey","gooey","tacky"],"antonyms":["dry","smooth","clean"]},{"word":"spacious","pos":"adj.","meaning":"having a lot of room inside","example":{"en":"The new classroom is bright and spacious."},"synonyms":["roomy","wide","large"],"antonyms":["cramped","tiny","narrow"]},{"word":"cramped","pos":"adj.","meaning":"too small and crowded to be comfortable","example":{"en":"Six people sat in the cramped little car."},"synonyms":["crowded","tight","narrow"],"antonyms":["spacious","roomy","wide"]}]];
+  const DAYS = VOCAB.length;
+  const PER_DAY = 30;
+  const POS_OK = { 'adj.': 1, 'v.': 1, 'n.': 1, 'adv.': 1 };
+  const TYPE_LABEL = { meaning: '영어 뜻 고르기', synonym: '유의어 찾기', antonym: '반대어 찾기' };
+  const KEY = {
+    curDay: 'v3_cur_day',
+    learned: function (d) { return 'v3_learned_d' + (d + 1); },
+    star: function (d) { return 'v3_star_d' + (d + 1); },
+    quiz: function (d) { return 'v3_quiz_d' + (d + 1); }
+  };
+
+  const $ = function (id) { return document.getElementById(id); };
+
+  /* ── 저장 도우미 (localStorage는 탭할 때만 씀) ── */
+  function lsGet(key, fb) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return fb;
+      return JSON.parse(raw);
+    } catch (e) { return fb; }
+  }
+  function lsSet(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* 저장 공간이 없으면 조용히 넘어감 */ }
+  }
+  function ssGet(key, fb) {
+    try { const raw = sessionStorage.getItem(key); return raw === null ? fb : raw; } catch (e) { return fb; }
+  }
+  function ssSet(key, val) {
+    try { sessionStorage.setItem(key, val); } catch (e) {}
+  }
+
+  /* ── 상태 ── */
+  function clampDay(v) {
+    const n = parseInt(v, 10);
+    return (n >= 1 && n <= DAYS) ? (n - 1) : 0;
+  }
+  function loadSet(prefix, d) {
+    const arr = lsGet(prefix(d), []);
+    const s = new Set();
+    if (Array.isArray(arr)) {
+      arr.forEach(function (i) {
+        if (typeof i === 'number' && Number.isInteger(i) && i >= 0 && i < PER_DAY) s.add(i);
+      });
+    }
+    return s;
+  }
+  function loadBest(d) {
+    const b = lsGet(KEY.quiz(d), null);
+    if (b && typeof b.score === 'number' && typeof b.total === 'number' && b.total > 0) return b;
+    return null;
+  }
+
+  const state = {
+    day: clampDay(lsGet(KEY.curDay, 1)),
+    wordIdx: 0,
+    view: ssGet('v3_view', 'card') === 'list' ? 'list' : 'card',
+    meaningShown: true,
+    tab: 'learn',
+    learned: Array.from({ length: DAYS }, function (_, d) { return loadSet(KEY.learned, d); }),
+    stars: Array.from({ length: DAYS }, function (_, d) { return loadSet(KEY.star, d); }),
+    quizBest: Array.from({ length: DAYS }, function (_, d) { return loadBest(d); }),
+    quiz: null
+  };
+
+  function dayDone(d) { return state.learned[d].size >= PER_DAY; }
+
+  /* ── 유틸 ── */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* ── 발음 듣기 (speechSynthesis, 안전 체크 포함) ── */
+  function speak(text) {
+    try {
+      if (typeof window.speechSynthesis === 'undefined' || typeof window.SpeechSynthesisUtterance === 'undefined') {
+        toast('이 기기에서는 소리로 들을 수 없어요');
+        return;
+      }
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      u.pitch = 1;
+      let voices = [];
+      try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+      let v = null;
+      for (let i = 0; i < voices.length; i++) { if (/^en[-_]US/i.test(voices[i].lang)) { v = voices[i]; break; } }
+      if (!v) { for (let i = 0; i < voices.length; i++) { if (/^en/i.test(voices[i].lang)) { v = voices[i]; break; } } }
+      if (v) u.voice = v;
+      synth.speak(u);
+    } catch (e) {
+      toast('소리를 재생할 수 없어요');
+    }
+  }
+  function popEl(el) {
+    if (!el) return;
+    el.classList.remove('pop', 'speaking');
+    void el.offsetWidth;
+    el.classList.add('pop');
+    setTimeout(function () { el.classList.remove('pop'); }, 200);
+  }
+
+  /* ── 상단: Day 칩 & 진행률 ── */
+  function renderDayStrip() {
+    const strip = $('dayStrip');
+    strip.innerHTML = '';
+    for (let d = 0; d < DAYS; d++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day-chip' + (d === state.day ? ' active' : '') + (dayDone(d) ? ' done' : '');
+      b.setAttribute('aria-pressed', d === state.day ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Day ' + (d + 1) + (dayDone(d) ? ' 완료' : ''));
+      b.textContent = 'Day ' + (d + 1) + (dayDone(d) ? ' ✓' : '');
+      b.addEventListener('click', function () { selectDay(d); });
+      strip.appendChild(b);
+    }
+  }
+
+  function renderProgress() {
+    const d = state.day;
+    const n = state.learned[d].size;
+    const pct = Math.round(n / PER_DAY * 100);
+    $('progDay').textContent = 'Day ' + (d + 1);
+    $('progText').textContent = '외운 단어 ' + n + ' / ' + PER_DAY;
+    $('progPct').textContent = pct + '%';
+    $('progFill').style.width = pct + '%';
+    $('progBar').setAttribute('aria-valuenow', String(n));
+    $('daySummary').textContent = 'Day ' + (d + 1) + (dayDone(d) ? ' · 완료! 🎉' : ' · ' + n + '/30 외웠어요');
+  }
+
+  function selectDay(d) {
+    if (d === state.day) return;
+    state.day = d;
+    state.wordIdx = 0;
+    state.meaningShown = true;
+    state.quiz = null;
+    lsSet(KEY.curDay, d + 1);
+    renderDayStrip();
+    renderProgress();
+    if (state.tab === 'learn') renderLearn();
+    else if (state.tab === 'quiz') renderQuiz();
+    else if (state.tab === 'review') renderReview();
+  }
+
+  /* ── 탭 ── */
+  function setTab(tab) {
+    state.tab = tab;
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(function (b) {
+      const on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll('.panel').forEach(function (p) {
+      p.hidden = p.id !== 'tab-' + tab;
+    });
+    if (tab === 'learn') renderLearn();
+    else if (tab === 'quiz') renderQuiz();
+    else if (tab === 'review') renderReview();
+  }
+
+  /* ── 학습 탭: 카드 / 목록 ── */
+  function setView(v) {
+    state.view = (v === 'list') ? 'list' : 'card';
+    ssSet('v3_view', state.view);
+    renderLearn();
+  }
+
+  function renderLearn() {
+    const cardMode = state.view === 'card';
+    $('viewCard').classList.toggle('active', cardMode);
+    $('viewList').classList.toggle('active', !cardMode);
+    $('viewCard').setAttribute('aria-pressed', cardMode ? 'true' : 'false');
+    $('viewList').setAttribute('aria-pressed', cardMode ? 'false' : 'true');
+    $('cardView').hidden = !cardMode;
+    $('listView').hidden = cardMode;
+    if (cardMode) renderCard(); else renderList();
+    renderProgress();
+  }
+
+  function buildChips(container, list, kind) {
+    container.innerHTML = '';
+    list.forEach(function (word) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip ' + kind;
+      b.setAttribute('aria-label', word + ' — 발음 듣기');
+      const wa = document.createElement('span'); wa.className = 'chip-w'; wa.textContent = word;
+      b.appendChild(wa);
+      b.addEventListener('click', function () { speak(word); popEl(b); });
+      container.appendChild(b);
+    });
+  }
+
+  function renderCard() {
+    const d = state.day;
+    const i = state.wordIdx;
+    const w = VOCAB[d][i];
+    const learned = state.learned[d].has(i);
+    const starred = state.stars[d].has(i);
+
+    $('cPos').textContent = w.pos;
+    $('cCounter').textContent = (i + 1) + ' / ' + PER_DAY;
+    $('cWord').textContent = w.word;
+    $('cExEn').textContent = w.example.en;
+
+    const meaningEl = $('cMeaning');
+    if (state.meaningShown) {
+      meaningEl.textContent = w.meaning;
+      meaningEl.classList.remove('concealed');
+      meaningEl.removeAttribute('role');
+    } else {
+      meaningEl.textContent = '••• 눌러서 뜻 보기 •••';
+      meaningEl.classList.add('concealed');
+      meaningEl.setAttribute('role', 'button');
+    }
+    $('cMeaningBtn').textContent = state.meaningShown ? '뜻 가리기' : '뜻 보기';
+    $('cMeaningBtn').setAttribute('aria-pressed', state.meaningShown ? 'true' : 'false');
+
+    buildChips($('cSyn'), w.synonyms, 'syn');
+    buildChips($('cAnt'), w.antonyms, 'ant');
+
+    const lb = $('cLearned');
+    lb.classList.toggle('on', learned);
+    lb.setAttribute('aria-pressed', learned ? 'true' : 'false');
+    const sb = $('cStar');
+    sb.classList.toggle('on', starred);
+    sb.setAttribute('aria-pressed', starred ? 'true' : 'false');
+
+    $('prevBtn').disabled = (i === 0);
+    $('nextBtn').disabled = (i === PER_DAY - 1);
+    $('nextBtn').textContent = (i === PER_DAY - 1) ? '마지막 단어' : '다음 →';
+  }
+
+  function miniChipsHTML(list, kind) {
+    return list.map(function (x) {
+      return '<span class="mini-chip ' + kind + '"><b>' + esc(x) + '</b></span>';
+    }).join('');
+  }
+
+  function renderList() {
+    const d = state.day;
+    const grid = $('listGrid');
+    grid.innerHTML = '';
+    VOCAB[d].forEach(function (w, i) {
+      const learned = state.learned[d].has(i);
+      const starred = state.stars[d].has(i);
+      const row = document.createElement('article');
+      row.className = 'list-row' + (learned ? ' learned' : '');
+      row.innerHTML =
+        '<div class="lr-top">' +
+          '<span class="lr-num">' + (i + 1) + '</span>' +
+          '<span class="lr-word">' + esc(w.word) + '</span>' +
+          '<span class="pos-badge small">' + esc(w.pos) + '</span>' +
+          (starred ? '<span class="lr-starred" aria-label="헷갈려요 표시됨">★</span>' : '') +
+          '<span class="lr-spacer"></span>' +
+          '<button type="button" class="icon-btn list-star' + (starred ? ' on' : '') + '" aria-pressed="' + (starred ? 'true' : 'false') + '" aria-label="' + esc(w.word) + ' 헷갈려요 ★">★</button>' +
+          '<button type="button" class="icon-btn list-check' + (learned ? ' on' : '') + '" aria-pressed="' + (learned ? 'true' : 'false') + '" aria-label="' + esc(w.word) + ' 외웠어요">' + (learned ? '✓' : '○') + '</button>' +
+        '</div>' +
+        '<div class="lr-meaning">' + esc(w.meaning) + '</div>' +
+        '<div class="lr-chips"><span class="mini-label">유의어</span>' + miniChipsHTML(w.synonyms, 'syn') + '</div>' +
+        '<div class="lr-chips"><span class="mini-label">반대어</span>' + miniChipsHTML(w.antonyms, 'ant') + '</div>';
+      row.querySelector('.list-star').addEventListener('click', function () { toggleStar(i); });
+      row.querySelector('.list-check').addEventListener('click', function () { toggleLearned(i); });
+      grid.appendChild(row);
+    });
+  }
+
+  function toggleLearned(i) {
+    const d = state.day;
+    const set = state.learned[d];
+    const wasDone = dayDone(d);
+    if (set.has(i)) set.delete(i); else set.add(i);
+    lsSet(KEY.learned(d), Array.from(set).sort(function (a, b) { return a - b; }));
+    const nowDone = dayDone(d);
+    if (!wasDone && nowDone) toast('Day ' + (d + 1) + ' 완료! 🎉 스탬프를 받았어요');
+    renderDayStrip();
+    renderProgress();
+    if (state.view === 'card') renderCard(); else renderList();
+  }
+
+  function toggleStar(i) {
+    const d = state.day;
+    const set = state.stars[d];
+    if (set.has(i)) set.delete(i); else set.add(i);
+    lsSet(KEY.star(d), Array.from(set).sort(function (a, b) { return a - b; }));
+    if (state.view === 'card') renderCard(); else renderList();
+    toast(set.has(i) ? '헷갈려요 ★에 담았어요' : '헷갈려요 ★에서 뺐어요');
+  }
+
+  /* ── 퀴즈 ── */
+  function makeOptions(correct, pool, banned) {
+    const seen = new Set([correct.toLowerCase()]);
+    banned.forEach(function (x) { seen.add(String(x).toLowerCase()); });
+    const out = [];
+    const arr = shuffle(pool.slice());
+    for (let i = 0; i < arr.length && out.length < 3; i++) {
+      const k = String(arr[i]).toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(arr[i]);
+    }
+    return shuffle([correct].concat(out));
+  }
+
+  function buildQuiz(day, total) {
+    const words = VOCAB[day];
+    let types = [];
+    if (total >= 30) {
+      for (let i = 0; i < 10; i++) types.push('meaning', 'synonym', 'antonym');
+    } else {
+      types = ['meaning', 'meaning', 'meaning', 'meaning', 'synonym', 'synonym', 'synonym', 'antonym', 'antonym', 'antonym'];
+    }
+    types = types.slice(0, total);
+    shuffle(types);
+    const order = shuffle(Array.from({ length: PER_DAY }, function (_, i) { return i; })).slice(0, total);
+
+    const meaningPool = words.map(function (x) { return x.meaning; });
+    const synPool = [];
+    const antPool = [];
+    const headMap = {};
+    words.forEach(function (x) {
+      headMap[x.word.toLowerCase()] = x;
+      x.synonyms.forEach(function (s) { synPool.push(s); });
+      x.antonyms.forEach(function (a) { antPool.push(a); });
+    });
+
+    const qs = order.map(function (wi, k) {
+      const w = words[wi];
+      const type = types[k];
+      let correct, opts;
+      if (type === 'meaning') {
+        correct = w.meaning;
+        opts = makeOptions(correct, meaningPool, [correct]);
+      } else if (type === 'synonym') {
+        correct = pickOne(w.synonyms);
+        const banned = [w.word].concat(w.synonyms, w.antonyms);
+        w.synonyms.forEach(function (s) {
+          const h = headMap[String(s).toLowerCase()];
+          if (h) h.synonyms.forEach(function (s2) { banned.push(s2); });
+        });
+        opts = makeOptions(correct, synPool, banned);
+      } else {
+        correct = pickOne(w.antonyms);
+        const banned = [w.word].concat(w.synonyms, w.antonyms);
+        w.antonyms.forEach(function (a) {
+          const h = headMap[String(a).toLowerCase()];
+          if (h) h.antonyms.forEach(function (a2) { banned.push(a2); });
+        });
+        opts = makeOptions(correct, antPool, banned);
+      }
+      return {
+        wi: wi, type: type, word: w,
+        opts: opts, correct: correct,
+        answered: false, picked: null, got: false
+      };
+    });
+
+    return { day: day, total: total, qs: qs, idx: 0, score: 0, done: false, wrong: [] };
+  }
+
+  function startQuiz(total) {
+    state.quiz = buildQuiz(state.day, total);
+    renderQuiz();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function renderQuiz() {
+    const qz = state.quiz;
+    $('quizStart').hidden = !!qz;
+    $('quizPlay').hidden = !qz || qz.done;
+    $('quizResult').hidden = !qz || !qz.done;
+    if (!qz) { renderQuizStart(); return; }
+    if (qz.done) { renderQuizResult(); return; }
+    renderQuizQuestion();
+  }
+
+  function renderQuizStart() {
+    const d = state.day;
+    $('quizDayDesc').textContent = 'Day ' + (d + 1) + ' 단어 30개로 확인 테스트를 풀어요. 영어 뜻 고르기 · 유의어 찾기 · 반대어 찾기가 골고루 섞여 나와요.';
+    const b = state.quizBest[d];
+    $('quizBest').textContent = b
+      ? ('Day ' + (d + 1) + ' 최고 점수: ' + b.score + ' / ' + b.total)
+      : '아직 푼 기록이 없어요. 편하게 도전해 봐요!';
+  }
+
+  function renderQuizQuestion() {
+    const qz = state.quiz;
+    const q = qz.qs[qz.idx];
+
+    $('qNum').textContent = '문제 ' + (qz.idx + 1) + ' / ' + qz.total;
+    $('qScore').textContent = '맞힌 개수 ' + qz.score;
+    const answeredCount = qz.idx + (q.answered ? 1 : 0);
+    $('qFill').style.width = Math.round(answeredCount / qz.total * 100) + '%';
+
+    const typeEl = $('qType');
+    typeEl.textContent = TYPE_LABEL[q.type];
+    typeEl.className = 'q-type ' + q.type;
+
+    let prompt = '';
+    if (q.type === 'meaning') prompt = '이 단어의 뜻(영어 풀이)은 무엇일까요?';
+    else if (q.type === 'synonym') prompt = '이 단어와 비슷한 뜻(유의어)은 무엇일까요?';
+    else prompt = '이 단어의 반대말(반대어)은 무엇일까요?';
+    $('qPrompt').textContent = prompt;
+    $('qWord').innerHTML = esc(q.word.word) + ' <span class="q-pos">' + esc(q.word.pos) + '</span>';
+
+    const hintEl = $('qHint');
+    if (q.type === 'meaning') {
+      hintEl.hidden = true; hintEl.textContent = '';
+    } else {
+      hintEl.hidden = false; hintEl.textContent = '뜻: ' + q.word.meaning;
+    }
+
+    const optsEl = $('qOpts');
+    optsEl.innerHTML = '';
+    q.opts.forEach(function (opt, i) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-opt';
+      const isCorrect = (opt === q.correct);
+      if (q.answered) {
+        if (isCorrect) b.classList.add('correct');
+        else if (opt === q.picked) b.classList.add('wrong');
+        b.disabled = true;
+      }
+      const key = document.createElement('span');
+      key.className = 'opt-key';
+      key.textContent = ['A', 'B', 'C', 'D'][i] || String(i + 1);
+
+      const txt = document.createElement('span');
+      txt.className = 'opt-txt';
+      const main = document.createElement('span');
+      main.className = 'opt-main';
+      main.textContent = opt;
+      txt.appendChild(main);
+      b.appendChild(key);
+      b.appendChild(txt);
+      if (q.answered) {
+        const mark = document.createElement('span');
+        mark.className = 'opt-mark';
+        if (isCorrect) mark.textContent = '✓';
+        else if (opt === q.picked) mark.textContent = '✕';
+        b.appendChild(mark);
+      }
+      b.addEventListener('click', function () { answerQuiz(i); });
+      optsEl.appendChild(b);
+    });
+
+    const fb = $('qFeedback');
+    const nextBtn = $('qNext');
+    if (!q.answered) {
+      fb.hidden = true;
+      fb.className = 'q-feedback';
+      fb.innerHTML = '';
+      nextBtn.hidden = true;
+    } else {
+      fb.hidden = false;
+      fb.className = 'q-feedback ' + (q.got ? 'good' : 'bad');
+      let detail = '';
+      if (q.type === 'meaning') {
+        detail = "'" + q.word.word + "' 뜻: " + q.word.meaning;
+      } else if (q.type === 'synonym') {
+        detail = "'" + q.word.word + "'의 유의어: " + q.word.synonyms.join(', ');
+      } else {
+        detail = "'" + q.word.word + "'의 반대어: " + q.word.antonyms.join(', ');
+      }
+      let line1;
+      if (q.got) line1 = '정답이에요! 🎉';
+      else if (q.type === 'meaning') line1 = '아쉬워요! 정답은 초록색 선택지예요.';
+      else line1 = '아쉬워요! 정답은 ' + q.correct + '예요.';
+      fb.innerHTML = '<b>' + esc(line1) + '</b><span>' + esc(detail) + '</span>' +
+        (q.got ? '' : '<span class="fb-note">이 단어를 헷갈려요 ★에 담았어요.</span>');
+      nextBtn.hidden = false;
+      nextBtn.textContent = (qz.idx === qz.total - 1) ? '결과 보기 →' : '다음 문제 →';
+    }
+  }
+
+  function answerQuiz(optIdx) {
+    const qz = state.quiz;
+    if (!qz || qz.done) return;
+    const q = qz.qs[qz.idx];
+    if (!q || q.answered) return;
+    q.answered = true;
+    q.picked = q.opts[optIdx];
+    q.got = (q.picked === q.correct);
+    if (q.got) {
+      qz.score += 1;
+    } else {
+      qz.wrong.push({ wi: q.wi, word: q.word.word, meaning: q.word.meaning });
+      const d = qz.day;
+      if (!state.stars[d].has(q.wi)) {
+        state.stars[d].add(q.wi);
+        lsSet(KEY.star(d), Array.from(state.stars[d]).sort(function (a, b) { return a - b; }));
+      }
+    }
+    renderQuizQuestion();
+  }
+
+  function nextQuestion() {
+    const qz = state.quiz;
+    if (!qz || qz.done) return;
+    const q = qz.qs[qz.idx];
+    if (!q || !q.answered) return;
+    if (qz.idx === qz.total - 1) {
+      finishQuiz();
+    } else {
+      qz.idx += 1;
+      renderQuizQuestion();
+    }
+  }
+
+  function finishQuiz() {
+    const qz = state.quiz;
+    qz.done = true;
+    const prev = state.quizBest[qz.day];
+    if (!prev || (qz.score / qz.total) > (prev.score / prev.total)) {
+      state.quizBest[qz.day] = { score: qz.score, total: qz.total };
+      lsSet(KEY.quiz(qz.day), state.quizBest[qz.day]);
+    }
+    renderQuiz();
+  }
+
+  function renderQuizResult() {
+    const qz = state.quiz;
+    const ratio = qz.total > 0 ? qz.score / qz.total : 0;
+    let stamp, msg;
+    if (ratio === 1) { stamp = '만점!'; msg = '완벽해요! 오늘 단어를 모두 알겠어요. 🏆'; }
+    else if (ratio >= 0.8) { stamp = '참 잘했어요!'; msg = '아주 잘했어요! 조금만 더 복습하면 만점이에요. 🌟'; }
+    else if (ratio >= 0.6) { stamp = '잘했어요!'; msg = '잘하고 있어요! 틀린 단어는 복습함에서 다시 봐요. 👍'; }
+    else { stamp = '다시 도전!'; msg = '괜찮아요! 틀린 단어를 복습함에 담아 두었으니 다시 보면 금방 외워져요. 🌱'; }
+
+    const st = $('resStamp');
+    st.textContent = stamp;
+    st.style.animation = 'none';
+    void st.offsetWidth;
+    st.style.animation = '';
+    $('resScore').textContent = String(qz.score);
+    $('resTotal').textContent = '/ ' + qz.total;
+    $('resMsg').textContent = msg;
+
+    const wrongEl = $('resWrong');
+    if (qz.wrong.length) {
+      wrongEl.innerHTML = '<div class="wrong-title">틀린 단어 ' + qz.wrong.length + '개 · 헷갈려요 ★에 담았어요</div>' +
+        '<div class="wrong-items">' + qz.wrong.map(function (w) {
+          return '<span class="wrong-chip">' + esc(w.word) + ' <i>' + esc(w.meaning) + '</i></span>';
+        }).join('') + '</div>';
+    } else {
+      wrongEl.innerHTML = '<div class="wrong-title">틀린 단어가 없어요! 🎉</div>';
+    }
+    $('retrySame').textContent = (qz.total === 30) ? '30문제 다시 풀기' : '10문제 다시 풀기';
+    $('retry10').hidden = (qz.total !== 30);
+    $('resGoReview').hidden = (qz.wrong.length === 0);
+  }
+
+  /* ── 복습함 & 스탬프 보드 ── */
+  function renderReview() {
+    const items = [];
+    for (let d = 0; d < DAYS; d++) {
+      Array.from(state.stars[d]).sort(function (a, b) { return a - b; }).forEach(function (i) {
+        items.push({ d: d, i: i, w: VOCAB[d][i] });
+      });
+    }
+    $('starCount').textContent = String(items.length);
+
+    const list = $('revList');
+    list.innerHTML = '';
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-box';
+      empty.innerHTML = '★ 표시한 단어가 아직 없어요.<br>단어 카드에서 <b>헷갈려요 ★</b>를 누르거나, 퀴즈에서 틀린 단어가 생기면 여기에 모여요.';
+      list.appendChild(empty);
+    } else {
+      items.forEach(function (it) {
+        const w = it.w;
+        const card = document.createElement('article');
+        card.className = 'rev-card';
+        card.innerHTML =
+          '<div class="rev-top">' +
+            '<button type="button" class="day-tag" aria-label="Day ' + (it.d + 1) + ' 단어 보기">Day ' + (it.d + 1) + ' ›</button>' +
+            '<span class="pos-badge small">' + esc(w.pos) + '</span>' +
+            '<button type="button" class="speak-mini" aria-label="' + esc(w.word) + ' 발음 듣기">🔊</button>' +
+          '</div>' +
+          '<div class="rev-word">' + esc(w.word) + '</div>' +
+          '<div class="rev-meaning">' + esc(w.meaning) + '</div>' +
+          '<div class="rev-chips">' + miniChipsHTML(w.synonyms, 'syn') + miniChipsHTML(w.antonyms, 'ant') + '</div>' +
+          '<div class="rev-ex">' + esc(w.example.en) + '</div>' +
+          '<button type="button" class="rev-done">복습 완료 ✓</button>';
+        card.querySelector('.day-tag').addEventListener('click', function () {
+          selectDay(it.d);
+          setTab('learn');
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        });
+        card.querySelector('.speak-mini').addEventListener('click', function () { speak(w.word); });
+        card.querySelector('.rev-done').addEventListener('click', function () {
+          state.stars[it.d].delete(it.i);
+          lsSet(KEY.star(it.d), Array.from(state.stars[it.d]).sort(function (a, b) { return a - b; }));
+          toast('복습 완료! ★에서 지웠어요');
+          renderReview();
+          if (it.d === state.day) {
+            if (state.view === 'card') renderCard(); else renderList();
+          }
+        });
+        list.appendChild(card);
+      });
+    }
+
+    const grid = $('stampGrid');
+    grid.innerHTML = '';
+    let doneCount = 0;
+    for (let d = 0; d < DAYS; d++) {
+      const done = dayDone(d);
+      if (done) doneCount += 1;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'stamp' + (done ? ' done' : '') + (d === state.day ? ' current' : '');
+      b.setAttribute('aria-label', 'Day ' + (d + 1) + (done ? ' 완료' : ' ' + state.learned[d].size + '개 외움') + '. 이 Day 단어 보기');
+      b.innerHTML =
+        '<span class="stamp-circle">' +
+          (done ? '<span class="stamp-star">★</span><span class="stamp-mini">완료</span>' : '<span class="stamp-num">' + (d + 1) + '</span>') +
+        '</span>' +
+        '<span class="stamp-label">Day ' + (d + 1) + '</span>' +
+        '<span class="stamp-sub">' + (done ? '완료!' : state.learned[d].size + '/30') + '</span>';
+      b.addEventListener('click', function () {
+        selectDay(d);
+        setTab('learn');
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      });
+      grid.appendChild(b);
+    }
+    $('allDone').hidden = (doneCount < DAYS);
+  }
+
+  /* ── 이벤트 연결 ── */
+  function bindEvents() {
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const tabs = Array.from(document.querySelectorAll('.tab'));
+        const idx = tabs.indexOf(b);
+        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        if (next) { next.focus(); setTab(next.getAttribute('data-tab')); }
+      });
+    });
+
+    $('viewCard').addEventListener('click', function () { setView('card'); });
+    $('viewList').addEventListener('click', function () { setView('list'); });
+
+    $('cSpeak').addEventListener('click', function () {
+      speak(VOCAB[state.day][state.wordIdx].word);
+      popEl($('cSpeak'));
+    });
+    $('cMeaningBtn').addEventListener('click', function () {
+      state.meaningShown = !state.meaningShown;
+      renderCard();
+    });
+    $('cMeaning').addEventListener('click', function () {
+      if (!state.meaningShown) { state.meaningShown = true; renderCard(); }
+    });
+    $('cLearned').addEventListener('click', function () { toggleLearned(state.wordIdx); });
+    $('cStar').addEventListener('click', function () { toggleStar(state.wordIdx); });
+    $('prevBtn').addEventListener('click', function () {
+      if (state.wordIdx > 0) { state.wordIdx -= 1; renderCard(); }
+    });
+    $('nextBtn').addEventListener('click', function () {
+      if (state.wordIdx < PER_DAY - 1) { state.wordIdx += 1; renderCard(); }
+    });
+
+    $('start10').addEventListener('click', function () { startQuiz(10); });
+    $('start30').addEventListener('click', function () { startQuiz(30); });
+    $('qNext').addEventListener('click', nextQuestion);
+    $('retrySame').addEventListener('click', function () {
+      const total = state.quiz ? state.quiz.total : 10;
+      startQuiz(total);
+    });
+    $('retry10').addEventListener('click', function () { startQuiz(10); });
+    $('resHome').addEventListener('click', function () { state.quiz = null; renderQuiz(); });
+    $('resGoReview').addEventListener('click', function () { setTab('review'); });
+  }
+
+  function init() {
+    try { if (typeof window.speechSynthesis !== 'undefined' && window.speechSynthesis.getVoices) window.speechSynthesis.getVoices(); } catch (e) {}
+    bindEvents();
+    renderDayStrip();
+    renderProgress();
+    setTab('learn');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
