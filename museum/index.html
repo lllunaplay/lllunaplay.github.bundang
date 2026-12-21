@@ -667,7 +667,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     var oi = openInfo(v, ymd);
     var evs = eventsOn(v, ymd);
     var booking = v.reserveUrl || v.url;
-    var showBooking = v.reserve !== '현장입장' || !!v.reserveUrl;
     var openTag = '';
     if (oi.open) {
       if (oi.open === TODAY) openTag = '<span class="open-tag today">오늘 예약 오픈</span>';
@@ -696,7 +695,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       evHtml +
       '<p class="d-line">' + feeParts(v) + ' · ' + esc(v.hours) + '</p>' +
       '<div class="v-actions">' +
-        (showBooking ? '<a class="btn primary" href="' + esc(booking) + '" target="_blank" rel="noopener">예약·결제 바로가기 ↗</a>' : '') +
+        '<a class="btn primary" href="' + esc(booking) + '" target="_blank" rel="noopener">예약·결제 바로가기 ↗</a>' +
         '<a class="btn" href="' + esc(v.url) + '" target="_blank" rel="noopener">공식 홈페이지 ↗</a>' +
       '</div>' +
     '</article>';
