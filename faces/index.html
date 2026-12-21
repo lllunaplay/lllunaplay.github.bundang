@@ -1,0 +1,1799 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF5EA">
+<meta name="color-scheme" content="light dark">
+<title>루나놀이터 아이 얼굴 분류</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8259622858905511" crossorigin="anonymous"></script>
+<meta name="description" content="원아 얼굴을 등록하면 활동 사진을 아이별로 자동 분류하고, 학부모님께 보낼 때 다른 아이 얼굴을 블러·모자이크·스티커로 가려 아이별 ZIP으로 받을 수 있는 루나놀이터 선생님 도구예요. 사진은 기기 브라우저 안에서만 처리돼요.">
+<meta property="og:title" content="루나놀이터 아이 얼굴 분류">
+<meta property="og:description" content="우리 반 사진을 아이별로 척척 — 다른 아이 얼굴은 가리고, 아이별 ZIP으로 한 번에. 사진은 기기 밖으로 나가지 않아요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lllunaplay.github.io/lllunaplay.github.bundang/faces/">
+<link rel="preload" href="./OwnglyphMeetme.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233B2B21'/%3E%3Ccircle cx='32' cy='25' r='11' fill='%23F8EAD8'/%3E%3Cpath d='M12 55c2-10 10-16 20-16s18 6 20 16Z' fill='%23F8EAD8'/%3E%3C/svg%3E">
+<style>
+@font-face{
+  font-family:'OwnglyphMeetme';
+  src:url('./OwnglyphMeetme.woff2') format('woff2'),
+      url('../OwnglyphMeetme.woff2') format('woff2'),
+      url('../OwnglyphMeetme.woff') format('woff');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+:root{
+  --paper:#FBF5EA; --paper-deep:#F1E4D2;
+  --ink:#37281F; --ink-2:#5C483A; --quiet:#756250;
+  --line:rgba(91,66,45,.16); --line-strong:rgba(91,66,45,.3);
+  --accent:#9A5639; --accent-soft:#F2E2D5;
+  --live:#2F6245; --live-bg:#E4EFE4;
+  --warn:#9C3F28; --warn-bg:#F6E2DB;
+  --chip-bg:rgba(255,252,247,.85);
+  --panel-bg:rgba(255,252,247,.72);
+  --input-bg:#FFFDF9;
+  --card-bg:linear-gradient(160deg,rgba(255,253,249,.97),rgba(252,247,238,.92));
+  --active-bg:#3E2D23; --active-ink:#FBF4E8;
+  --thumb-bg:#EFE4D3;
+  --font-title:'OwnglyphMeetme','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 12px 28px -22px rgba(72,49,31,.5);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#191410; --paper-deep:#211A14;
+    --ink:#F4EBDD; --ink-2:#D2C2B0; --quiet:#AD9B88;
+    --line:rgba(240,220,195,.15); --line-strong:rgba(240,220,195,.3);
+    --accent:#E9AC8A; --accent-soft:#33261D;
+    --live:#93D0AA; --live-bg:#1E3125;
+    --warn:#F0A691; --warn-bg:#3A241D;
+    --chip-bg:rgba(255,255,255,.05);
+    --panel-bg:rgba(255,255,255,.045);
+    --input-bg:#241E17;
+    --card-bg:linear-gradient(160deg,rgba(40,33,25,.96),rgba(32,26,20,.9));
+    --active-bg:#EFD9C2; --active-ink:#2A1D14;
+    --thumb-bg:#2C241C;
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 28px -22px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100dvh;color:var(--ink);
+  font-family:var(--font-body);font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
+  background:
+    radial-gradient(520px 330px at 8% -8%, rgba(226,190,144,.42), transparent 68%),
+    radial-gradient(440px 300px at 100% 4%, rgba(208,174,146,.32), transparent 70%),
+    radial-gradient(520px 330px at 48% 108%, rgba(221,190,152,.26), transparent 72%),
+    linear-gradient(180deg,#FDF9F1 0%, #F8F0E2 52%, #F2E7D6 100%);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme: dark){
+  body{background:
+    radial-gradient(520px 330px at 8% -8%, rgba(122,84,52,.35), transparent 68%),
+    radial-gradient(440px 300px at 100% 4%, rgba(96,66,42,.28), transparent 70%),
+    linear-gradient(180deg,#1E1812 0%, #191410 52%, #120E0A 100%);}
+}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.page{width:100%;max-width:1040px;margin:0 auto;padding:22px 16px calc(34px + env(safe-area-inset-bottom))}
+
+/* hero */
+.hero{text-align:center;padding:2px 0 6px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent)}
+.hero h1{font-family:var(--font-title);font-weight:400;font-size:clamp(36px,9.4vw,54px);line-height:1.08;letter-spacing:-.025em;margin-top:4px;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.hero .tagline{margin-top:10px;font-size:clamp(14px,3.7vw,16.5px);font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink-2)}
+.hero .tagline b{font-weight:800;color:var(--accent)}
+.hero .sub{margin-top:4px;font-size:clamp(12px,3.1vw,13.5px);font-weight:500;line-height:1.5;letter-spacing:-.015em;color:var(--quiet)}
+
+.privacy{
+  display:flex;align-items:flex-start;gap:10px;text-align:left;margin:14px auto 0;max-width:760px;
+  padding:12px 14px;border-radius:16px;border:1px solid rgba(47,98,69,.28);background:var(--live-bg);color:var(--live);
+  font-size:13px;line-height:1.5;font-weight:600;
+}
+.privacy .lock{font-size:17px;line-height:1.25;flex:0 0 auto}
+.privacy b{font-weight:800}
+.privacy small{display:block;margin-top:2px;font-size:11.5px;font-weight:500;opacity:.92}
+
+.status{
+  display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
+  margin-top:10px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);
+  font-size:12px;font-weight:700;color:var(--ink-2);min-height:34px;
+}
+.status.ready{color:var(--live);border-color:rgba(47,98,69,.28);background:var(--live-bg)}
+.status.loading{color:var(--accent)}
+.status.error{color:var(--warn);border-color:rgba(156,63,40,.3);background:var(--warn-bg)}
+.status .linkbtn{margin-left:4px}
+
+.steps-nav{display:flex;gap:6px;overflow-x:auto;min-width:0;padding:12px 2px 4px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:center}
+.steps-nav::-webkit-scrollbar{display:none}
+.steps-nav a{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel-bg);font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;
+  transition:transform .15s ease,background .15s ease;
+}
+.steps-nav a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11px}
+.steps-nav a:active{transform:scale(.97)}
+
+/* cards / steps */
+.card{
+  margin-top:14px;padding:18px 16px 18px;border-radius:22px;border:1px solid var(--line);
+  background:var(--card-bg);box-shadow:var(--shadow);scroll-margin-top:12px;
+}
+.step-head{display:flex;align-items:flex-start;gap:11px}
+.step-num{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--active-bg);color:var(--active-ink);font-family:var(--font-title);font-size:20px;line-height:1}
+.step-head h2{font-family:var(--font-title);font-weight:400;font-size:clamp(24px,6vw,29px);line-height:1.15;letter-spacing:-.02em}
+.step-head .desc{margin-top:3px;font-size:13px;font-weight:600;color:var(--quiet);line-height:1.45}
+.step-body{margin-top:14px}
+.mini{font-size:12px;line-height:1.5;color:var(--quiet);font-weight:500}
+.mini.warn{color:var(--warn)}
+
+/* form bits */
+.child-form{display:grid;gap:10px}
+.field{display:grid;gap:5px}
+.field>span{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.field>span em{font-style:normal;font-weight:700;color:var(--quiet);margin-left:4px}
+input[type=text],select{
+  min-height:48px;width:100%;padding:0 13px;border-radius:14px;border:1px solid var(--line-strong);background:var(--input-bg);
+  font:inherit;font-size:15px;color:var(--ink);box-shadow:inset 0 1px 2px rgba(72,49,31,.05);
+}
+input[type=text]::placeholder{color:var(--quiet);opacity:.8}
+input[type=file]{
+  width:100%;min-height:48px;padding:7px 8px;border-radius:14px;border:1px dashed var(--line-strong);background:var(--input-bg);
+  font:inherit;font-size:12.5px;color:var(--ink-2);cursor:pointer;
+}
+input[type=file]::file-selector-button{
+  margin-right:10px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip-bg);
+  font:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;
+}
+.filehint{font-size:12px;color:var(--quiet);line-height:1.45}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:14px;
+  border:1px solid var(--line-strong);background:var(--chip-bg);font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);
+  transition:transform .15s ease,background .15s ease,opacity .15s ease;white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.primary{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-ink);box-shadow:0 10px 20px -14px rgba(42,29,21,.8)}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.armed{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:12.5px;border-radius:12px}
+.linkbtn{font-size:12px;font-weight:800;color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0 2px}
+
+.child-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px}
+.child-list-head h3{font-size:13.5px;font-weight:800;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.child-list{display:grid;gap:8px;margin-top:8px}
+.child-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;border:1px solid var(--line);background:var(--panel-bg)}
+.avatar{flex:0 0 auto;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;font-family:var(--font-title);font-size:21px;color:#3B2B21;border:1px solid rgba(59,43,33,.12)}
+.child-info{flex:1;min-width:0;display:grid;gap:1px}
+.child-info b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.child-meta{font-size:11.5px;color:var(--quiet);font-weight:500}
+.child-empty{padding:16px 12px;border-radius:16px;border:1px dashed var(--line-strong);text-align:center;font-size:12.5px;color:var(--quiet);font-weight:600}
+
+/* dropzone */
+.dropzone{
+  display:grid;justify-items:center;gap:4px;padding:22px 14px;border-radius:18px;border:2px dashed var(--line-strong);
+  background:var(--panel-bg);text-align:center;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+.dropzone:hover,.dropzone:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.dropzone.over{border-color:var(--accent);background:var(--accent-soft);transform:scale(.995)}
+.dz-ico{font-size:30px;line-height:1.2}
+.dz-main{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.dz-main b{color:var(--accent)}
+.dz-sub{font-size:11.5px;color:var(--quiet);font-weight:600}
+
+.det-row{margin-top:12px;display:grid;gap:6px}
+.seg-label{font-size:12.5px;font-weight:800;color:var(--ink-2);display:grid;gap:5px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--panel-bg)}
+.seg button{min-height:44px;padding:2px 4px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:-.03em;color:var(--ink-2);transition:background .15s ease,color .15s ease}
+.seg button[aria-pressed="true"]{background:var(--active-bg);color:var(--active-ink)}
+.seg.compact button{min-height:44px;font-size:12px}
+
+.progress{margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel-bg)}
+.prog-head{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.prog-track{margin-top:6px;height:10px;border-radius:999px;background:var(--accent-soft);overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#B96A3D,#9A5639);transition:width .25s ease}
+@media (prefers-color-scheme: dark){.prog-fill{background:linear-gradient(90deg,#E9AC8A,#C98563)}}
+
+.photo-actions{margin-top:12px;display:grid;gap:8px}
+.photo-actions .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* results */
+.sens{margin-top:4px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel-bg);display:grid;gap:6px}
+.sens-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sens-top label{font-size:12.5px;font-weight:800;color:var(--ink-2);flex:0 0 auto}
+.sens-scale{display:flex;align-items:center;gap:8px;flex:1;min-width:200px;font-size:11px;font-weight:700;color:var(--quiet)}
+.sens-scale input[type=range]{flex:1;min-width:0;height:32px;accent-color:var(--accent)}
+.sens-val{flex:0 0 auto;min-width:46px;text-align:center;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+
+.tabs-wrap{display:grid;margin-top:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;min-width:0;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--chip-bg);font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);white-space:nowrap;
+  transition:background .15s ease,color .15s ease,transform .15s ease;
+}
+.tab .tab-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-ink)}
+.tab[aria-selected="true"] .tab-n{background:rgba(251,244,232,.22);color:var(--active-ink)}
+.tab:active{transform:scale(.97)}
+
+.toolbar{margin-top:8px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel-bg);display:grid;gap:10px}
+.toolbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mask-switch{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.mask-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.mask-switch .track{position:relative;flex:0 0 auto;width:48px;height:28px;border-radius:999px;background:var(--line-strong);transition:background .15s ease}
+.mask-switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFDF9;box-shadow:0 1px 3px rgba(40,26,16,.35);transition:transform .15s ease}
+.mask-switch input:checked+.track{background:var(--live)}
+.mask-switch input:checked+.track::after{transform:translateX(20px)}
+.mask-switch input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:3px}
+.mask-opts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mask-opts .seg{grid-auto-flow:column;grid-auto-columns:auto;width:auto}
+.mask-opts .seg button{padding:0 12px}
+.sticker-select{width:auto;min-width:110px;min-height:44px;font-size:12.5px;font-weight:700}
+.toolbar .zipbtn{width:100%}
+@media (min-width:640px){.toolbar .zipbtn{width:auto;min-width:260px}}
+.toolbar .mini b{color:var(--ink-2)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px;margin-top:14px}
+.pcard{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;border:1px solid var(--line);background:var(--panel-bg);min-width:0}
+.pcanvas-wrap{position:relative;border-radius:12px;overflow:hidden;background:var(--thumb-bg);min-height:120px}
+.pcanvas{display:block;width:100%;height:auto;border-radius:12px}
+.pplaceholder{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-size:12px;font-weight:700;color:var(--quiet);background:var(--thumb-bg)}
+.pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pname{font-size:12px;font-weight:700;color:var(--quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pstatus{font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.4}
+.pstatus.warn{color:var(--warn)}
+.faces-list{display:grid;gap:6px}
+.face-row{display:flex;align-items:center;gap:8px;min-width:0}
+.face-thumb{flex:0 0 auto;width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:var(--thumb-bg)}
+.face-select{flex:1 1 96px;min-width:0;min-height:44px;font-size:13px;font-weight:700;padding:0 8px;border-radius:12px}
+.face-select:disabled{opacity:.6}
+.face-tags{display:flex;flex-direction:column;gap:3px;min-width:0}
+.badge.auto{background:var(--live-bg);color:var(--live);height:auto;padding:2px 7px;min-width:0;font-size:10.5px;border-radius:999px;display:inline-block;width:max-content}
+.badge.none{background:var(--warn-bg);color:var(--warn);height:auto;padding:2px 7px;min-width:0;font-size:10.5px;border-radius:999px;display:inline-block;width:max-content}
+.badge.manual{background:var(--accent-soft);color:var(--accent);height:auto;padding:2px 7px;min-width:0;font-size:10.5px;border-radius:999px;display:inline-block;width:max-content}
+.icobtn{flex:0 0 auto;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--chip-bg);font-size:16px;color:var(--ink-2)}
+.extra-row{display:grid;gap:5px;padding-top:2px}
+.extra-label{font-size:11.5px;font-weight:800;color:var(--quiet)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--chip-bg);font-size:12px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);white-space:nowrap;transition:background .15s ease,color .15s ease,transform .15s ease;
+}
+.chip[aria-pressed="true"]{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-ink)}
+.chip:active{transform:scale(.97)}
+.phint{font-size:11.5px;line-height:1.45;font-weight:600;color:var(--warn);background:var(--warn-bg);padding:7px 9px;border-radius:10px}
+
+.empty{padding:30px 16px;text-align:center;display:grid;justify-items:center;gap:6px;color:var(--quiet)}
+.empty .em-ico{font-size:30px}
+.empty h3{font-size:14.5px;font-weight:800;color:var(--ink-2)}
+.empty p{font-size:12.5px;font-weight:600}
+
+.note-box{
+  margin-top:16px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--panel-bg);
+  font-size:12.5px;line-height:1.6;color:var(--ink-2);font-weight:500;
+}
+.note-box h3{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.note-box ul{display:grid;gap:3px}
+.note-box li{padding-left:14px;position:relative}
+.note-box li::before{content:"·";position:absolute;left:4px;font-weight:800;color:var(--accent)}
+
+/* footer */
+.site-foot{margin-top:22px;padding:10px 8px 4px;text-align:center;font-size:11.5px;color:var(--quiet);font-weight:600;display:grid;gap:5px}
+.site-foot .maker b{font-weight:800;color:var(--ink-2)}
+.site-foot .footlinks a{color:var(--quiet);text-decoration:underline;text-underline-offset:2px}
+.site-foot .footlinks .sep{margin:0 6px;opacity:.5}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  max-width:min(92vw,440px);padding:11px 16px;border-radius:14px;background:#3E2D23;color:#FBF4E8;
+  font-size:13px;font-weight:700;line-height:1.4;box-shadow:0 14px 30px -12px rgba(20,12,6,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){.toast{background:#EFD9C2;color:#2A1D14}}
+
+@media (min-width:760px){
+  .card{padding:22px 22px 22px}
+  .child-form{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:start}
+  .child-form .btn{grid-column:1 / -1;justify-self:start}
+  .step-body{margin-top:16px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <p class="eyebrow">LUNA PLAYGROUND · TEACHER TOOL</p>
+    <h1>우리 반 사진, 아이별로</h1>
+    <p class="tagline">아이 얼굴을 등록하면 활동 사진을 <b>아이별로 척척</b> 나눠 주고,<br>학부모님께 보낼 땐 <b>다른 아이 얼굴을 가려</b> 드려요.</p>
+    <p class="sub">사진 분석과 편집은 전부 이 기기 브라우저 안에서만 이루어져요.</p>
+    <div class="privacy" role="note">
+      <span class="lock" aria-hidden="true">🔒</span>
+      <div>
+        <b>사진은 외부 서버로 보내지 않아요.</b> 얼굴 인식도, 가리기도, ZIP 만들기도 이 기기 안에서만 실행돼요.
+        <small>사진 원본은 저장하지 않아요. 등록한 원아 이름과 얼굴 특징(숫자)만 이 기기에 저장되고, 언제든 지울 수 있어요.</small>
+      </div>
+    </div>
+    <div class="status loading" id="modelStatus" role="status" aria-live="polite">⏳ AI 모델 준비 중…</div>
+  </header>
+
+  <nav class="steps-nav" aria-label="진행 단계">
+    <a href="#step1"><b>1</b> 원아 등록</a>
+    <a href="#step2"><b>2</b> 활동 사진 분류</a>
+    <a href="#step3"><b>3</b> 확인 · 가리기 · 다운로드</a>
+  </nav>
+
+  <main>
+    <!-- STEP 1 -->
+    <section class="card" id="step1" aria-labelledby="step1Title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="step1Title">원아 등록</h2>
+          <p class="desc">기준이 될 아이 이름과 앞모습 얼굴 사진(1~3장)을 넣어 주세요. 여러 장이면 더 정확해요.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <form id="childForm" class="child-form" autocomplete="off" novalidate>
+          <label class="field" for="childName">
+            <span>원아 이름</span>
+            <input id="childName" type="text" maxlength="12" placeholder="예: 미소" enterkeyhint="done">
+          </label>
+          <label class="field" for="refInput">
+            <span>기준 얼굴 사진 <em>1~3장</em></span>
+            <input id="refInput" type="file" accept="image/*" multiple>
+            <span class="filehint" id="refHint">앞모습이 잘 보이고 얼굴이 큰 사진이 좋아요. 여러 얼굴이 있으면 가장 큰 얼굴을 기준으로 해요.</span>
+          </label>
+          <button class="btn primary" id="childAdd" type="submit">＋ 원아 등록</button>
+        </form>
+        <div class="child-list-head">
+          <h3>등록된 원아 <span class="badge" id="childCount">0</span></h3>
+          <button class="linkbtn" id="clearChildren" type="button" hidden>저장된 원아 모두 지우기</button>
+        </div>
+        <ul class="child-list" id="childList" aria-live="polite"></ul>
+        <p class="mini" style="margin-top:8px">원아 이름과 얼굴 특징(숫자)만 이 기기에 저장돼요. 사진 원본은 저장하지 않아요.</p>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card" id="step2" aria-labelledby="step2Title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="step2Title">활동 사진 올리기</h2>
+          <p class="desc">여러 장을 한 번에 올리면 얼굴을 찾아 등록한 원아와 맞춰 봐요.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="활동 사진 고르기">
+          <span class="dz-ico" aria-hidden="true">📷</span>
+          <p class="dz-main">활동 사진을 여기로 끌어다 놓거나 <b>눌러서 고르세요</b></p>
+          <p class="dz-sub">여러 장 한 번에 · JPG · PNG · WEBP · 아이폰 사진 OK</p>
+          <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        </div>
+
+        <div class="det-row">
+          <div class="seg-label">
+            인식 방식
+            <div class="seg" id="detSeg" role="group" aria-label="인식 방식">
+              <button type="button" data-mode="tiny" aria-pressed="true">빠름 · 기본</button>
+              <button type="button" data-mode="ssd" aria-pressed="false">정확 · 단체사진용</button>
+            </div>
+          </div>
+          <p class="mini" id="detHint">기본 모드는 한 장에 약 1초 정도 걸려요. 가까이 찍힌 사진에 잘 맞아요.</p>
+        </div>
+
+        <div class="progress" id="analyzeBox" hidden>
+          <div class="prog-head"><span id="progText">0 / 0장 얼굴 분석 중…</span><span id="progPct">0%</span></div>
+          <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progTrack"><div class="prog-fill" id="progFill"></div></div>
+        </div>
+        <p class="mini warn" id="noModelNote" hidden>AI 모델을 아직 불러오는 중이에요. 준비가 끝나면 올려 둔 사진 분석을 바로 시작할게요.</p>
+
+        <div class="photo-actions">
+          <p class="mini" id="photoSummary">아직 올린 사진이 없어요.</p>
+          <div class="row">
+            <button class="btn sm" id="reanalyze" type="button" hidden title="현재 인식 방식으로 모든 사진의 얼굴을 다시 찾아요. 직접 지정한 이름은 초기화돼요.">↻ 모두 다시 분석</button>
+            <button class="btn sm ghost" id="clearPhotos" type="button" hidden>사진 비우기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card" id="step3" aria-labelledby="step3Title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="step3Title">확인 · 가리기 · 다운로드</h2>
+          <p class="desc">놓친 얼굴은 직접 지정하고, 다른 아이 얼굴은 가려서 아이별 ZIP으로 받으세요.</p>
+        </div>
+      </div>
+      <div class="step-body">
+
+        <div class="sens">
+          <div class="sens-top">
+            <label for="threshold">인식 민감도</label>
+            <div class="sens-scale">
+              <span>엄격</span>
+              <input type="range" id="threshold" min="0.35" max="0.72" step="0.01" value="0.52" aria-label="인식 민감도 (작을수록 엄격, 클수록 넓게)">
+              <span>넓게</span>
+            </div>
+            <output class="sens-val" id="thresholdVal" for="threshold">0.52</output>
+          </div>
+          <p class="mini">값이 작을수록 닮은 얼굴만(엄격), 클수록 넓게 인식해요. 아이를 너무 많이 놓치면 조금 올려 보세요.</p>
+        </div>
+
+        <div class="tabs-wrap">
+          <div class="tabs" id="resultTabs" role="tablist" aria-label="결과 보기"></div>
+        </div>
+
+        <div class="toolbar" id="tabToolbar"></div>
+
+        <div class="grid" id="photoGrid" aria-live="polite"></div>
+        <div class="empty" id="resultEmpty" hidden>
+          <p class="em-ico" id="emptyIco" aria-hidden="true">📷</p>
+          <h3 id="emptyTitle">활동 사진을 올리면 여기에 아이별로 정리돼요</h3>
+          <p id="emptyDesc">위 2단계에서 사진을 올려 주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="note-box" aria-label="알아 두면 좋아요">
+      <h3>알아 두면 좋아요</h3>
+      <ul>
+        <li>옆모습·마스크·아주 작게 찍힌 얼굴은 놓칠 수 있어요. <b>미분류 · 확인 필요</b> 탭에서 한 번 확인해 주세요.</li>
+        <li>단체사진처럼 얼굴이 작으면 인식 방식을 <b>정확 · 단체사진용</b>으로 바꿔 <b>모두 다시 분석</b>을 눌러 보세요.</li>
+        <li>각 얼굴 아래에서 이름을 바꿀 수 있고, 사진에 놓친 아이는 <b>＋ 이름</b> 칩으로 추가할 수 있어요.</li>
+        <li>활동 사진은 저장되지 않아요. 페이지를 새로고침하면 사진은 다시 올려야 하지만, 등록한 원아는 그대로 남아 있어요.</li>
+        <li>가리기를 켜면 미리보기·개별 저장·ZIP 모두 다른 아이 얼굴이 가려진 상태로 만들어져요.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p class="maker">© <b>루나놀이터</b> · 선생님을 위한 작은 도구</p>
+    <p class="footlinks"><a href="../about.html">서비스 소개</a><span class="sep">·</span><a href="../privacy.html">개인정보처리방침</a><span class="sep">·</span><a href="https://cafe.naver.com/lllunaplay" target="_blank" rel="noopener">루나놀이터 카페</a></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./vendor/face-api.js"></script>
+<script src="./vendor/jszip.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ───────────── 상수 & 상태 ───────────── */
+  var LS_CHILDREN = 'lunaFaces.children.v1';
+  var LS_SETTINGS = 'lunaFaces.settings.v1';
+  var MODEL_URI = './models';
+  var PREVIEW_MAX = 720;
+  var EXPORT_MAX = 2400;
+  var REF_MAX = 1600;
+  var CIRCLE = ['#F4D9BE','#E7DCC4','#F2D3D1','#D9E6D2','#E3D9F0','#F5E6B8','#CFE3EA','#F3D5C0'];
+  var STICKERS = { '🐻':'#F7DFC1', '🐰':'#FBE3EA', '🐥':'#FFF0BF', '🌸':'#FCE1EC', '⭐':'#FFF2C2', '🍓':'#FFE0DF' };
+
+  var state = {
+    children: [],
+    photos: [],
+    threshold: 0.52,
+    detMode: 'tiny',
+    maskMode: 'blur',
+    sticker: '🐻',
+    maskOn: {},
+    activeTab: 'all',
+    zipBusy: false
+  };
+
+  var baseReady = false;
+  var modelsPromise = null;
+  var ssdPromise = null;
+  var analyzeRunning = false;
+  var preparing = { done: 0, total: 0 };
+  var gridToken = 0;
+  var debounceTimer = null;
+  var toastTimer = null;
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function uid(p){ return (p || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+  /* ───────────── 토스트 ───────────── */
+  function toast(msg){
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+  }
+
+  /* ───────────── 저장 / 불러오기 ───────────── */
+  function loadStored(){
+    try {
+      var raw = localStorage.getItem(LS_CHILDREN);
+      if (raw){
+        var data = JSON.parse(raw);
+        var arr = data && Array.isArray(data.children) ? data.children : [];
+        state.children = arr.filter(function(c){
+          return c && typeof c.name === 'string' && Array.isArray(c.descriptors) && c.descriptors.length;
+        }).map(function(c){
+          return {
+            id: c.id || uid('c'),
+            name: c.name,
+            descriptors: c.descriptors.filter(function(d){ return Array.isArray(d) && d.length === 128; }),
+            createdAt: c.createdAt || Date.now()
+          };
+        }).filter(function(c){ return c.descriptors.length > 0; });
+        // 같은 이름 중복 정리
+        var seen = {};
+        state.children = state.children.filter(function(c){
+          if (seen[c.name]) return false;
+          seen[c.name] = true; return true;
+        });
+      }
+    } catch(e){ console.warn('원아 정보를 불러오지 못했어요.', e); }
+    try {
+      var sraw = localStorage.getItem(LS_SETTINGS);
+      if (sraw){
+        var s = JSON.parse(sraw) || {};
+        if (typeof s.threshold === 'number' && s.threshold >= 0.35 && s.threshold <= 0.72) state.threshold = s.threshold;
+        if (s.detMode === 'tiny' || s.detMode === 'ssd') state.detMode = s.detMode;
+        if (s.maskMode === 'blur' || s.maskMode === 'mosaic' || s.maskMode === 'sticker') state.maskMode = s.maskMode;
+        if (typeof s.sticker === 'string' && STICKERS[s.sticker]) state.sticker = s.sticker;
+      }
+    } catch(e){ console.warn('설정을 불러오지 못했어요.', e); }
+  }
+  function saveChildren(){
+    try {
+      localStorage.setItem(LS_CHILDREN, JSON.stringify({
+        v: 1,
+        children: state.children.map(function(c){
+          return { id: c.id, name: c.name, descriptors: c.descriptors, createdAt: c.createdAt };
+        })
+      }));
+    } catch(e){ console.warn('원아 정보를 저장하지 못했어요.', e); toast('브라우저 저장 공간이 부족해 원아 정보를 저장하지 못했어요.'); }
+  }
+  function saveSettings(){
+    try {
+      localStorage.setItem(LS_SETTINGS, JSON.stringify({
+        threshold: state.threshold, detMode: state.detMode, maskMode: state.maskMode, sticker: state.sticker
+      }));
+    } catch(e){}
+  }
+
+  /* ───────────── AI 모델 ───────────── */
+  function setStatus(kind){
+    var el = $('#modelStatus');
+    if (!el) return;
+    el.className = 'status ' + kind;
+    el.innerHTML = '';
+    if (kind === 'loading'){
+      el.textContent = '⏳ AI 모델 준비 중… (처음 한 번만 · 약 7MB)';
+    } else if (kind === 'ssd-loading'){
+      el.textContent = '⏳ 단체사진용 모델 불러오는 중… (약 6MB · 처음 한 번만)';
+    } else if (kind === 'ready'){
+      el.textContent = '✅ AI 준비 완료 — 이 기기 안에서만 처리돼요';
+    } else if (kind === 'error'){
+      var s = document.createElement('span');
+      s.textContent = '⚠️ AI 모델을 불러오지 못했어요. 인터넷 연결을 확인해 주세요. ';
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'linkbtn'; b.textContent = '다시 시도';
+      b.addEventListener('click', function(){
+        modelsPromise = null;
+        setStatus('loading');
+        loadBaseModels().then(function(){
+          $('#noModelNote').hidden = true;
+          queueAnalysis();
+        }).catch(function(){ setStatus('error'); });
+      });
+      el.appendChild(s); el.appendChild(b);
+    }
+    var note = $('#noModelNote');
+    if (note) note.hidden = baseReady || kind === 'error';
+  }
+
+  async function initBackend(){
+    var tf = faceapi.tf;
+    var cur = null;
+    try { cur = tf.getBackend ? tf.getBackend() : null; } catch(e){}
+    if (cur === 'webgl'){ try { await tf.ready(); } catch(e){} return; }
+    try {
+      await tf.setBackend('webgl');
+      await tf.ready();
+      if (tf.getBackend && tf.getBackend() === 'webgl') return;
+    } catch(e){ console.warn('WebGL 백엔드를 쓸 수 없어요. CPU로 시도할게요.', e); }
+    try {
+      await tf.setBackend('cpu');
+      await tf.ready();
+    } catch(e){ console.warn('CPU 백엔드도 준비하지 못했어요.', e); }
+  }
+
+  function loadBaseModels(){
+    if (modelsPromise) return modelsPromise;
+    modelsPromise = (async function(){
+      if (typeof faceapi === 'undefined') throw new Error('face-api 스크립트를 불러오지 못했어요.');
+      setStatus('loading');
+      await initBackend();
+      await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URI);
+      await faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URI);
+      await faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URI);
+      baseReady = true;
+      setStatus('ready');
+    })().catch(function(err){
+      console.error(err);
+      baseReady = false;
+      modelsPromise = null;
+      setStatus('error');
+      throw err;
+    });
+    return modelsPromise;
+  }
+
+  async function ensureMode(mode){
+    await loadBaseModels();
+    if (mode === 'ssd' && !faceapi.nets.ssdMobilenetv1.isLoaded){
+      if (!ssdPromise){
+        setStatus('ssd-loading');
+        ssdPromise = faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URI).then(function(){
+          setStatus('ready');
+        }).catch(function(err){
+          ssdPromise = null;
+          setStatus('ready');
+          throw err;
+        });
+      }
+      await ssdPromise;
+    }
+  }
+
+  function detectorOptions(mode, forRef){
+    if (mode === 'ssd') return new faceapi.SsdMobilenetv1Options({ minConfidence: forRef ? 0.3 : 0.35 });
+    return new faceapi.TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: forRef ? 0.2 : 0.22 });
+  }
+
+  /* ───────────── 이미지 유틸 ───────────── */
+  async function loadBitmap(blob){
+    if (window.createImageBitmap){
+      try { return await createImageBitmap(blob); } catch(e){ /* fallback */ }
+    }
+    var url = URL.createObjectURL(blob);
+    try {
+      var img = new Image();
+      img.src = url;
+      if (img.decode){ await img.decode(); }
+      else { await new Promise(function(res, rej){ img.onload = res; img.onerror = rej; }); }
+      var c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c;
+    } finally {
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+    }
+  }
+  function canvasToBlob(canvas, type, quality){
+    return new Promise(function(resolve, reject){
+      canvas.toBlob(function(b){ if (b) resolve(b); else reject(new Error('이미지를 만들지 못했어요.')); }, type || 'image/jpeg', quality);
+    });
+  }
+  async function makeWorkBlob(file){
+    var bmp = await loadBitmap(file);
+    var maxSide = REF_MAX;
+    var scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    var W = Math.max(1, Math.round(bmp.width * scale));
+    var H = Math.max(1, Math.round(bmp.height * scale));
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bmp, 0, 0, W, H);
+    if (bmp.close) bmp.close();
+    var blob = await canvasToBlob(c, 'image/jpeg', 0.92);
+    c.width = 0; c.height = 0;
+    return blob;
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function maskBox(face, W, H){
+    var b = face.box;
+    var padX = b.width * 0.22, padY = b.height * 0.3;
+    return {
+      x: (b.x - padX) * W, y: (b.y - padY) * H,
+      w: (b.width + padX * 2) * W, h: (b.height + padY * 2) * H
+    };
+  }
+  function drawSticker(ctx, x, y, w, h, sticker){
+    var cx = x + w / 2, cy = y + h / 2;
+    var size = Math.max(w, h) * 0.98;
+    var col = STICKERS[sticker] || '#FFF3DF';
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, size / 2, 0, Math.PI * 2);
+    ctx.fillStyle = col; ctx.fill();
+    ctx.lineWidth = Math.max(2, size * 0.04); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.stroke();
+    ctx.font = Math.round(size * 0.76) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(sticker, cx, cy + size * 0.03);
+    ctx.restore();
+  }
+  function applyMask(ctx, x, y, w, h, mode, sticker){
+    x = Math.max(0, Math.floor(x)); y = Math.max(0, Math.floor(y));
+    w = Math.min(ctx.canvas.width - x, Math.ceil(w)); h = Math.min(ctx.canvas.height - y, Math.ceil(h));
+    if (w <= 1 || h <= 1) return;
+    if (mode === 'sticker'){ drawSticker(ctx, x, y, w, h, sticker); return; }
+    ctx.save();
+    roundRect(ctx, x, y, w, h, Math.min(w, h) * 0.16);
+    ctx.clip();
+    var tmp = document.createElement('canvas');
+    if (mode === 'mosaic'){
+      var cell = Math.max(5, Math.min(w, h) / 11);
+      var sw = Math.max(2, Math.round(w / cell)), sh = Math.max(2, Math.round(h / cell));
+      tmp.width = sw; tmp.height = sh;
+      var tc = tmp.getContext('2d'); tc.imageSmoothingEnabled = false;
+      tc.drawImage(ctx.canvas, x, y, w, h, 0, 0, sw, sh);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(tmp, 0, 0, sw, sh, x, y, w, h);
+    } else {
+      var f = Math.max(6, Math.min(w, h) / 7);
+      var sw2 = Math.max(2, Math.round(w / f)), sh2 = Math.max(2, Math.round(h / f));
+      tmp.width = sw2; tmp.height = sh2;
+      var tc2 = tmp.getContext('2d'); tc2.imageSmoothingEnabled = true; tc2.imageSmoothingQuality = 'high';
+      tc2.drawImage(ctx.canvas, x, y, w, h, 0, 0, sw2, sh2);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(tmp, 0, 0, sw2, sh2, x, y, w, h);
+    }
+    ctx.restore();
+  }
+
+  /* ───────────── 매칭 ───────────── */
+  function childById(id){
+    for (var i = 0; i < state.children.length; i++) if (state.children[i].id === id) return state.children[i];
+    return null;
+  }
+  function dist(a, b){
+    var s = 0;
+    for (var i = 0; i < 128; i++){ var d = a[i] - b[i]; s += d * d; }
+    return Math.sqrt(s);
+  }
+  function bestFor(desc){
+    var best = null;
+    for (var i = 0; i < state.children.length; i++){
+      var c = state.children[i];
+      var min = Infinity;
+      for (var j = 0; j < c.descriptors.length; j++){
+        var v = dist(desc, c.descriptors[j]);
+        if (v < min) min = v;
+      }
+      if (min < Infinity && (!best || min < best.dist)) best = { childId: c.id, dist: min };
+    }
+    return best;
+  }
+  function resolveFace(face){
+    if (face.manualChildId !== undefined){
+      if (face.manualChildId && childById(face.manualChildId)) return face.manualChildId;
+      if (face.manualChildId === null) return null;
+    }
+    var b = bestFor(face.descriptor);
+    return (b && b.dist <= state.threshold) ? b.childId : null;
+  }
+  function photoChildren(photo){
+    var set = new Set();
+    if (photo.extraChildIds) for (var i = 0; i < photo.extraChildIds.length; i++){
+      if (childById(photo.extraChildIds[i])) set.add(photo.extraChildIds[i]);
+    }
+    var faces = photo.faces || [];
+    for (var j = 0; j < faces.length; j++){
+      var cid = resolveFace(faces[j]);
+      if (cid) set.add(cid);
+    }
+    return set;
+  }
+  function isUnclassified(photo){
+    var faces = photo.faces || [];
+    if (!faces.length) return !(photo.extraChildIds && photo.extraChildIds.length);
+    var anyAssigned = false, anyUnassigned = false;
+    for (var i = 0; i < faces.length; i++){
+      if (resolveFace(faces[i])) anyAssigned = true; else anyUnassigned = true;
+    }
+    return anyUnassigned || !anyAssigned;
+  }
+  function computeCounts(){
+    var child = {};
+    var unclassified = 0;
+    for (var i = 0; i < state.photos.length; i++){
+      var p = state.photos[i];
+      var s = photoChildren(p);
+      s.forEach(function(id){ child[id] = (child[id] || 0) + 1; });
+      if (isUnclassified(p)) unclassified++;
+    }
+    return { child: child, unclassified: unclassified };
+  }
+
+  /* ───────────── 원아 등록 ───────────── */
+  function updateRefHint(){
+    var input = $('#refInput');
+    var hint = $('#refHint');
+    var n = input && input.files ? input.files.length : 0;
+    if (n > 0){
+      hint.textContent = n > 3 ? ('사진 ' + n + '장 선택됨 · 앞의 3장만 사용해요') : ('사진 ' + n + '장 선택됨 · 이제 원아 등록을 눌러 주세요');
+    } else {
+      hint.textContent = '앞모습이 잘 보이고 얼굴이 큰 사진이 좋아요. 여러 얼굴이 있으면 가장 큰 얼굴을 기준으로 해요.';
+    }
+  }
+  function avatarColor(id){
+    var h = 0;
+    for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    return CIRCLE[h % CIRCLE.length];
+  }
+  function armConfirm(btn, label, fn){
+    if (btn.dataset.armed === '1'){
+      btn.dataset.armed = ''; btn.classList.remove('armed');
+      clearTimeout(btn._armT);
+      fn();
+      return;
+    }
+    btn.dataset.armed = '1';
+    if (!btn._label) btn._label = btn.textContent;
+    btn.textContent = label;
+    btn.classList.add('armed');
+    clearTimeout(btn._armT);
+    btn._armT = setTimeout(function(){
+      btn.dataset.armed = ''; btn.classList.remove('armed');
+      btn.textContent = btn._label;
+    }, 3600);
+  }
+  function renderChildren(){
+    var list = $('#childList');
+    list.innerHTML = '';
+    $('#childCount').textContent = state.children.length;
+    $('#clearChildren').hidden = state.children.length === 0;
+    if (!state.children.length){
+      var em = document.createElement('li');
+      em.className = 'child-empty';
+      em.textContent = '아직 등록한 원아가 없어요. 이름과 얼굴 사진을 넣어 첫 원아를 등록해 보세요.';
+      list.appendChild(em);
+      return;
+    }
+    state.children.forEach(function(c){
+      var li = document.createElement('li'); li.className = 'child-item';
+      var av = document.createElement('span'); av.className = 'avatar'; av.setAttribute('aria-hidden', 'true');
+      av.textContent = c.name.slice(0, 1); av.style.background = avatarColor(c.id);
+      var info = document.createElement('div'); info.className = 'child-info';
+      var nm = document.createElement('b'); nm.textContent = c.name;
+      var meta = document.createElement('span'); meta.className = 'child-meta';
+      var dt = new Date(c.createdAt || Date.now());
+      meta.textContent = '기준 사진 ' + c.descriptors.length + '장 · ' + (dt.getMonth() + 1) + '.' + dt.getDate() + ' 등록';
+      info.appendChild(nm); info.appendChild(meta);
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn sm ghost'; del.textContent = '삭제';
+      del.setAttribute('aria-label', c.name + ' 삭제');
+      del.addEventListener('click', function(){ armConfirm(del, '정말 삭제?', function(){ removeChild(c.id); }); });
+      li.appendChild(av); li.appendChild(info); li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+  function removeChild(id){
+    var c = childById(id);
+    state.children = state.children.filter(function(x){ return x.id !== id; });
+    state.photos.forEach(function(p){
+      if (p.extraChildIds) p.extraChildIds = p.extraChildIds.filter(function(x){ return x !== id; });
+      (p.faces || []).forEach(function(f){ if (f.manualChildId === id) f.manualChildId = undefined; });
+    });
+    delete state.maskOn[id];
+    if (state.activeTab === 'child:' + id) state.activeTab = 'all';
+    saveChildren();
+    renderChildren();
+    refreshResults();
+    toast((c ? c.name : '원아') + '를 삭제했어요.');
+  }
+  async function extractReferenceDescriptor(file){
+    var blob = await makeWorkBlob(file);
+    var bmp = await loadBitmap(blob);
+    var W = bmp.width, H = bmp.height;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    c.getContext('2d').drawImage(bmp, 0, 0);
+    if (bmp.close) bmp.close();
+    var res = await faceapi.detectAllFaces(c, detectorOptions(state.detMode, true)).withFaceLandmarks().withFaceDescriptors();
+    c.width = 0; c.height = 0;
+    if (!res.length) return null;
+    res.sort(function(a, b){
+      return (b.detection.box.width * b.detection.box.height) - (a.detection.box.width * a.detection.box.height);
+    });
+    return Array.from(res[0].descriptor);
+  }
+  async function onAddChild(e){
+    if (e) e.preventDefault();
+    var nameEl = $('#childName');
+    var name = (nameEl.value || '').trim().replace(/\s+/g, ' ');
+    var files = Array.from($('#refInput').files || []);
+    if (!name){ toast('원아 이름을 넣어 주세요.'); nameEl.focus(); return; }
+    if (name.length > 12){ toast('이름은 12자까지 넣을 수 있어요.'); return; }
+    if (state.children.some(function(c){ return c.name === name; })){ toast('같은 이름의 원아가 이미 있어요. 반을 붙여 구분해 주세요 (예: 미소 A).'); nameEl.focus(); return; }
+    if (!files.length){ toast('기준 얼굴 사진을 1장 이상 골라 주세요.'); return; }
+    if (files.length > 3){ files = files.slice(0, 3); }
+    if (state.children.length >= 60){ toast('원아는 60명까지 등록할 수 있어요.'); return; }
+    var btn = $('#childAdd');
+    if (btn.disabled) return;
+    btn.disabled = true; btn.textContent = '얼굴 분석 중…';
+    try {
+      await ensureMode(state.detMode);
+      var descriptors = [];
+      var failed = 0;
+      for (var i = 0; i < files.length; i++){
+        $('#refHint').textContent = '기준 사진 분석 중… (' + (i + 1) + '/' + files.length + ')';
+        try {
+          var desc = await extractReferenceDescriptor(files[i]);
+          if (desc) descriptors.push(desc); else failed++;
+        } catch(err){ console.warn(err); failed++; }
+      }
+      if (!descriptors.length){
+        toast('사진에서 얼굴을 찾지 못했어요. 정면 얼굴이 크게 나온 사진으로 다시 시도해 주세요.');
+        return;
+      }
+      var child = {
+        id: uid('c'), name: name,
+        descriptors: descriptors.map(function(d){ return d.map(function(v){ return Number(v.toFixed(4)); }); }),
+        createdAt: Date.now()
+      };
+      state.children.push(child);
+      saveChildren();
+      nameEl.value = '';
+      $('#refInput').value = '';
+      // 새 원아가 생기면 이미 분석해 둔 사진의 이름표도 다시 계산돼요.
+      refreshResults();
+      toast(failed
+        ? name + ' 등록 완료! (기준 사진 ' + descriptors.length + '장 사용 · ' + failed + '장은 얼굴을 못 찾았어요)'
+        : name + ' 등록 완료! (기준 사진 ' + descriptors.length + '장)');
+      renderChildren();
+    } catch(err){
+      console.error(err);
+      toast('모델을 불러오지 못해 등록할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    } finally {
+      btn.disabled = false; btn.textContent = '＋ 원아 등록';
+      updateRefHint();
+    }
+  }
+
+  /* ───────────── 활동 사진 추가 & 분석 ───────────── */
+  function stripExt(name){
+    var s = String(name || '사진');
+    var i = s.lastIndexOf('.');
+    return i > 0 ? s.slice(0, i) : s;
+  }
+  function getExt(name){
+    var m = String(name || '').match(/\.([A-Za-z0-9]+)$/);
+    return m ? m[1].toLowerCase() : 'jpg';
+  }
+  function sanitizeName(s){
+    return String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').trim().slice(0, 40) || '사진';
+  }
+  function fileKey(f){ return [f.name || '', f.size || 0, f.lastModified || 0].join('|'); }
+
+  async function addPhotos(fileList){
+    var all = Array.from(fileList || []);
+    if (!all.length) return;
+    var files = all.filter(function(f){
+      return (f.type && f.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|bmp|gif|heic|heif|avif)$/i.test(f.name || '');
+    });
+    var skipped = all.length - files.length;
+    if (!files.length){ toast('사진 파일(JPG·PNG 등)만 올릴 수 있어요.'); return; }
+    var existing = new Set(state.photos.map(function(p){ return fileKey(p.originalFile); }));
+    var fresh = [];
+    var dup = 0;
+    files.forEach(function(f){
+      if (existing.has(fileKey(f))){ dup++; return; }
+      existing.add(fileKey(f));
+      fresh.push(f);
+    });
+    if (skipped > 0) toast('사진이 아닌 파일 ' + skipped + '개는 건너뛰었어요.');
+    if (!fresh.length){ if (dup) toast('이미 올린 사진이에요.'); return; }
+    if (dup) toast('이미 올린 사진 ' + dup + '장은 건너뛰었어요.');
+
+    preparing = { done: 0, total: fresh.length };
+    var newPhotos = [];
+    for (var i = 0; i < fresh.length; i++){
+      var file = fresh[i];
+      var photo = {
+        id: uid('p'),
+        fileName: file.name || ('사진_' + (state.photos.length + 1) + '.jpg'),
+        originalFile: file,
+        blob: null,
+        status: 'pending',
+        faces: [],
+        extraChildIds: []
+      };
+      try {
+        photo.blob = await makeWorkBlob(file);
+      } catch(err){
+        console.warn('사진을 읽지 못했어요.', file.name, err);
+        photo.status = 'error';
+        photo.error = '사진을 읽지 못했어요';
+      }
+      state.photos.push(photo);
+      newPhotos.push(photo);
+      preparing.done = i + 1;
+      updateAnalyzeProgress();
+    }
+    preparing = { done: 0, total: 0 };
+    renderPhotoSummary();
+    refreshResults();
+    updateAnalyzeProgress();
+    queueAnalysis();
+  }
+
+  async function analyzePhoto(photo){
+    if (!photo.blob) throw new Error('사진을 읽지 못했어요');
+    var bmp = await loadBitmap(photo.blob);
+    var W = bmp.width, H = bmp.height;
+    var canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+    canvas.getContext('2d').drawImage(bmp, 0, 0);
+    if (bmp.close) bmp.close();
+    await ensureMode(state.detMode);
+    var res = await faceapi.detectAllFaces(canvas, detectorOptions(state.detMode, false)).withFaceLandmarks().withFaceDescriptors();
+    var faces = res.map(function(r){
+      var box = r.detection.box;
+      return {
+        id: uid('f'),
+        box: { x: box.x / W, y: box.y / H, width: box.width / W, height: box.height / H },
+        score: r.detection.score,
+        descriptor: Array.from(r.descriptor),
+        manualChildId: undefined,
+        thumb: cropFaceThumb(canvas, r.detection.box)
+      };
+    }).sort(function(a, b){ return a.box.x - b.box.x; });
+    canvas.width = 0; canvas.height = 0;
+    photo.faces = faces;
+    photo.analyzedWith = state.detMode;
+    photo.error = null;
+  }
+  function cropFaceThumb(canvas, box, pad){
+    pad = pad === undefined ? 0.22 : pad;
+    var W = canvas.width, H = canvas.height;
+    var cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+    var side = Math.min(Math.max(box.width, box.height) * (1 + pad * 2), Math.min(W, H));
+    side = Math.max(8, side);
+    var sx = Math.max(0, Math.min(W - side, cx - side / 2));
+    var sy = Math.max(0, Math.min(H - side, cy - side / 2));
+    var c = document.createElement('canvas'); c.width = 96; c.height = 96;
+    var ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(canvas, sx, sy, side, side, 0, 0, 96, 96);
+    try { return c.toDataURL('image/jpeg', 0.82); } catch(e){ return ''; }
+  }
+
+  async function queueAnalysis(){
+    if (analyzeRunning) return;
+    if (!baseReady) return;
+    analyzeRunning = true;
+    try {
+      while (true){
+        var next = null;
+        for (var i = 0; i < state.photos.length; i++){
+          if (state.photos[i].status === 'pending' && state.photos[i].blob){ next = state.photos[i]; break; }
+        }
+        if (!next) break;
+        try { await ensureMode(state.detMode); }
+        catch(err){ console.error(err); toast('AI 모델을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); break; }
+        next.status = 'analyzing';
+        updateAnalyzeProgress();
+        try {
+          await analyzePhoto(next);
+          next.status = 'done';
+        } catch(err){
+          console.error(err);
+          next.status = 'error';
+          next.error = (err && err.message) ? err.message : '얼굴 분석에 실패했어요';
+        }
+        updateAnalyzeProgress();
+        renderPhotoSummary();
+        renderTabs();
+        await new Promise(function(r){ setTimeout(r, 30); });
+      }
+    } finally {
+      analyzeRunning = false;
+      updateAnalyzeProgress();
+      renderPhotoSummary();
+      refreshResults();
+      // 분석 중에 새로 추가된 사진이 있으면 이어서 처리
+      var hasPending = state.photos.some(function(p){ return p.status === 'pending' && p.blob; });
+      if (hasPending && baseReady) setTimeout(queueAnalysis, 60);
+    }
+  }
+
+  function updateAnalyzeProgress(){
+    var box = $('#analyzeBox');
+    if (!box) return;
+    var total = state.photos.length;
+    var done = state.photos.filter(function(p){ return p.status === 'done' || p.status === 'error'; }).length;
+    var pending = state.photos.some(function(p){ return p.status === 'analyzing' || (p.status === 'pending' && p.blob); });
+    var prepBusy = preparing.total > 0 && preparing.done < preparing.total;
+    var active = prepBusy || (total > 0 && pending && baseReady);
+    box.hidden = !active;
+    if (!active) return;
+    var text, pct;
+    if (prepBusy){
+      text = '사진 준비 중… (' + preparing.done + ' / ' + preparing.total + ')';
+      pct = Math.round(preparing.done / preparing.total * 100);
+    } else {
+      var cur = Math.min(total, done + 1);
+      text = cur + ' / ' + total + '장 얼굴 분석 중…';
+      pct = Math.round(done / total * 100);
+    }
+    $('#progText').textContent = text;
+    $('#progPct').textContent = pct + '%';
+    $('#progFill').style.width = Math.max(3, pct) + '%';
+    var tr = $('#progTrack'); if (tr) tr.setAttribute('aria-valuenow', String(pct));
+  }
+  function renderPhotoSummary(){
+    var total = state.photos.length;
+    var sum = $('#photoSummary'), re = $('#reanalyze'), cl = $('#clearPhotos');
+    if (!total){
+      sum.textContent = '아직 올린 사진이 없어요.';
+      re.hidden = true; cl.hidden = true;
+      return;
+    }
+    var done = 0, errs = 0, faces = 0;
+    state.photos.forEach(function(p){
+      if (p.status === 'done') done++;
+      if (p.status === 'error') errs++;
+      faces += (p.faces ? p.faces.length : 0);
+    });
+    var t = '사진 ' + total + '장 · 얼굴 ' + faces + '개 찾음';
+    if (done < total) t += ' · 분석 완료 ' + done + '/' + total + '장';
+    if (errs) t += ' · 읽지 못한 사진 ' + errs + '장';
+    sum.textContent = t;
+    re.hidden = !(done > 0 || errs > 0);
+    cl.hidden = false;
+  }
+  function clearPhotos(){
+    state.photos = [];
+    if (state.activeTab === 'unclassified' || String(state.activeTab).indexOf('child:') === 0) state.activeTab = 'all';
+    renderPhotoSummary();
+    updateAnalyzeProgress();
+    refreshResults();
+    toast('활동 사진을 모두 비웠어요.');
+  }
+  function reanalyzeAll(){
+    state.photos.forEach(function(p){
+      if (!p.blob){ return; }
+      p.status = 'pending'; p.faces = []; p.error = null;
+    });
+    renderPhotoSummary();
+    refreshResults();
+    updateAnalyzeProgress();
+    queueAnalysis();
+  }
+
+  /* ───────────── 결과 탭 / 툴바 / 그리드 ───────────── */
+  function currentTabInfo(){
+    var tab = state.activeTab;
+    if (String(tab).indexOf('child:') === 0){
+      var c = childById(tab.slice(6));
+      if (c) return { kind: 'child', child: c };
+    }
+    if (tab === 'unclassified') return { kind: 'unclassified' };
+    return { kind: 'all' };
+  }
+  function photosForTab(tab){
+    if (String(tab).indexOf('child:') === 0){
+      var cid = tab.slice(6);
+      return state.photos.filter(function(p){ return photoChildren(p).has(cid); });
+    }
+    if (tab === 'unclassified') return state.photos.filter(isUnclassified);
+    return state.photos;
+  }
+  function renderTabs(){
+    var box = $('#resultTabs');
+    box.innerHTML = '';
+    var counts = computeCounts();
+    var items = [{ id: 'all', label: '전체', n: state.photos.length, icon: '🗂' }];
+    state.children.forEach(function(c){
+      items.push({ id: 'child:' + c.id, label: c.name, n: counts.child[c.id] || 0, icon: '👧' });
+    });
+    items.push({ id: 'unclassified', label: '미분류 · 확인 필요', n: counts.unclassified, icon: '🔎' });
+    var exists = items.some(function(it){ return it.id === state.activeTab; });
+    if (!exists) state.activeTab = 'all';
+    items.forEach(function(it){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab'); b.dataset.tab = it.id;
+      b.setAttribute('aria-selected', it.id === state.activeTab ? 'true' : 'false');
+      var lbl = document.createElement('span');
+      lbl.textContent = (it.icon ? it.icon + ' ' : '') + it.label;
+      var cnt = document.createElement('span'); cnt.className = 'tab-n'; cnt.textContent = it.n;
+      b.appendChild(lbl); b.appendChild(cnt);
+      b.addEventListener('click', function(){
+        if (state.activeTab === it.id) return;
+        state.activeTab = it.id;
+        renderTabs(); renderToolbar(); renderGrid();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderToolbar(){
+    var bar = $('#tabToolbar');
+    bar.innerHTML = '';
+    var info = currentTabInfo();
+    var list = photosForTab(state.activeTab);
+
+    if (info.kind === 'child'){
+      var cid = info.child.id;
+      var on = !!state.maskOn[cid];
+
+      var row = document.createElement('div'); row.className = 'toolbar-row';
+      var sw = document.createElement('label'); sw.className = 'mask-switch';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = on;
+      cb.setAttribute('aria-label', '이 아이 말고 다른 얼굴 가리기');
+      var track = document.createElement('span'); track.className = 'track'; track.setAttribute('aria-hidden', 'true');
+      var txt = document.createElement('span'); txt.textContent = '다른 아이 얼굴 가리기';
+      sw.appendChild(cb); sw.appendChild(track); sw.appendChild(txt);
+      cb.addEventListener('change', function(){
+        state.maskOn[cid] = cb.checked;
+        renderToolbar(); renderGrid();
+      });
+      row.appendChild(sw);
+
+      if (on){
+        var opts = document.createElement('div'); opts.className = 'mask-opts';
+        var seg = document.createElement('div'); seg.className = 'seg compact';
+        seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '가리는 방법');
+        [['blur', '블러'], ['mosaic', '모자이크'], ['sticker', '스티커']].forEach(function(m){
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = m[1];
+          b.setAttribute('aria-pressed', state.maskMode === m[0] ? 'true' : 'false');
+          b.addEventListener('click', function(){
+            if (state.maskMode === m[0]) return;
+            state.maskMode = m[0]; saveSettings();
+            renderToolbar(); renderGrid();
+          });
+          seg.appendChild(b);
+        });
+        opts.appendChild(seg);
+        if (state.maskMode === 'sticker'){
+          var sel = document.createElement('select');
+          sel.className = 'sticker-select'; sel.setAttribute('aria-label', '스티커 종류');
+          [['🐻','🐻 곰돌이'],['🐰','🐰 토끼'],['🐥','🐥 병아리'],['🌸','🌸 꽃'],['⭐','⭐ 별'],['🍓','🍓 딸기']].forEach(function(s){
+            var o = document.createElement('option'); o.value = s[0]; o.textContent = s[1]; sel.appendChild(o);
+          });
+          sel.value = state.sticker;
+          sel.addEventListener('change', function(){ state.sticker = sel.value; saveSettings(); renderGrid(); });
+          opts.appendChild(sel);
+        }
+        row.appendChild(opts);
+      }
+      bar.appendChild(row);
+
+      var zip = document.createElement('button');
+      zip.type = 'button'; zip.className = 'btn primary zipbtn'; zip.id = 'zipBtn';
+      zip.textContent = '⬇ ' + info.child.name + ' 사진 ' + list.length + '장 ZIP으로 받기';
+      zip.disabled = list.length === 0 || state.zipBusy;
+      zip.addEventListener('click', function(){ exportZip(); });
+      bar.appendChild(zip);
+
+      var hint = document.createElement('p'); hint.className = 'mini';
+      hint.innerHTML = on
+        ? '가리기를 켰어요. <b>미리보기·저장·ZIP</b> 모두 다른 아이 얼굴을 가린 상태로 만들어져요. 이 아이 얼굴이 아닌 것만 가려요.'
+        : '가리기를 켜면 ' + info.child.name + ' 말고 다른 아이 얼굴을 블러·모자이크·스티커로 가려서 저장할 수 있어요.';
+      bar.appendChild(hint);
+    } else if (info.kind === 'unclassified'){
+      var zip2 = document.createElement('button');
+      zip2.type = 'button'; zip2.className = 'btn primary zipbtn'; zip2.id = 'zipBtn';
+      zip2.textContent = '⬇ 미분류 사진 ' + list.length + '장 ZIP으로 받기 (원본 그대로)';
+      zip2.disabled = list.length === 0 || state.zipBusy;
+      zip2.addEventListener('click', function(){ exportZip(); });
+      bar.appendChild(zip2);
+      var h2 = document.createElement('p'); h2.className = 'mini';
+      h2.textContent = '아직 이름을 못 붙인 얼굴이 있거나 얼굴을 찾지 못한 사진이에요. 사진 속 얼굴 아래에서 이름을 직접 골라 주세요.';
+      bar.appendChild(h2);
+    } else {
+      var zip3 = document.createElement('button');
+      zip3.type = 'button'; zip3.className = 'btn primary zipbtn'; zip3.id = 'zipBtn';
+      zip3.textContent = '⬇ 전체 사진 ' + list.length + '장 ZIP으로 받기 (원본 그대로)';
+      zip3.disabled = list.length === 0 || state.zipBusy;
+      zip3.addEventListener('click', function(){ exportZip(); });
+      bar.appendChild(zip3);
+      var h3 = document.createElement('p'); h3.className = 'mini';
+      h3.textContent = state.children.length
+        ? '아이별로 이름을 붙이고 다른 얼굴을 가리려면 아이 이름 탭을 눌러 주세요.'
+        : '먼저 1단계에서 원아를 등록하면 사진 속 얼굴에 이름이 자동으로 붙어요.';
+      bar.appendChild(h3);
+    }
+  }
+
+  async function paintPhotoTo(photo, canvas, opts){
+    var bmp;
+    try { bmp = await loadBitmap(opts.source || photo.blob); }
+    catch(e){
+      if (opts.source && opts.source !== photo.blob) bmp = await loadBitmap(photo.blob);
+      else throw e;
+    }
+    var sw = bmp.width, sh = bmp.height;
+    var maxSide = opts.maxSide || PREVIEW_MAX;
+    var scale = Math.min(1, maxSide / Math.max(sw, sh));
+    var W = Math.max(1, Math.round(sw * scale)), H = Math.max(1, Math.round(sh * scale));
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bmp, 0, 0, W, H);
+    if (bmp.close) bmp.close();
+    var m = opts.maskOpts;
+    if (m && m.childId){
+      var faces = photo.faces || [];
+      for (var i = 0; i < faces.length; i++){
+        if (resolveFace(faces[i]) === m.childId) continue;
+        var bx = maskBox(faces[i], W, H);
+        applyMask(ctx, bx.x, bx.y, bx.w, bx.h, m.mode, m.sticker);
+      }
+    }
+    return canvas;
+  }
+
+  function renderGrid(){
+    var token = ++gridToken;
+    var grid = $('#photoGrid');
+    var empty = $('#resultEmpty');
+    grid.innerHTML = '';
+    var info = currentTabInfo();
+    var list = photosForTab(state.activeTab);
+
+    if (!state.photos.length){
+      empty.hidden = false;
+      $('#emptyIco').textContent = '📷';
+      $('#emptyTitle').textContent = '활동 사진을 올리면 여기에 아이별로 정리돼요';
+      $('#emptyDesc').textContent = '위 2단계에서 활동 사진을 올려 주세요.';
+      return;
+    }
+    if (!list.length){
+      empty.hidden = false;
+      if (info.kind === 'child'){
+        $('#emptyIco').textContent = '🔎';
+        $('#emptyTitle').textContent = info.child.name + '가 나온 사진이 아직 없어요';
+        $('#emptyDesc').textContent = '전체 탭에서 사진 속 얼굴 아래 이름을 직접 골라 주거나, 민감도를 조금 올려 보세요.';
+      } else if (info.kind === 'unclassified'){
+        $('#emptyIco').textContent = '🎉';
+        $('#emptyTitle').textContent = '모든 얼굴에 이름이 붙었어요';
+        $('#emptyDesc').textContent = '빠뜨린 아이가 없는지 아이별 탭에서 한 번 더 확인해 주세요.';
+      } else {
+        $('#emptyIco').textContent = '📷';
+        $('#emptyTitle').textContent = '사진이 없어요';
+        $('#emptyDesc').textContent = '위 2단계에서 활동 사진을 올려 주세요.';
+      }
+      return;
+    }
+    empty.hidden = true;
+
+    var isChildTab = info.kind === 'child';
+    var cid = isChildTab ? info.child.id : null;
+    var maskOn = isChildTab && !!state.maskOn[cid];
+    var maskOpts = maskOn ? { childId: cid, mode: state.maskMode, sticker: state.sticker } : null;
+
+    list.forEach(function(photo){
+      grid.appendChild(buildCard(photo, token, isChildTab, cid, maskOn, maskOpts));
+    });
+  }
+
+  function buildCard(photo, token, isChildTab, cid, maskOn, maskOpts){
+    var card = document.createElement('article'); card.className = 'pcard';
+    card.dataset.photoId = photo.id;
+
+    var wrap = document.createElement('div'); wrap.className = 'pcanvas-wrap';
+    var canvas = document.createElement('canvas'); canvas.className = 'pcanvas';
+    canvas.setAttribute('aria-label', photo.fileName + ' 미리보기');
+    wrap.appendChild(canvas);
+    var ph = document.createElement('div'); ph.className = 'pplaceholder';
+    ph.textContent = photo.status === 'analyzing' ? '얼굴 분석 중…' : (photo.status === 'pending' ? '분석 대기 중…' : '미리보기 준비 중…');
+    wrap.appendChild(ph);
+    card.appendChild(wrap);
+
+    (async function(){
+      if (photo.status === 'error' || !photo.blob){
+        ph.textContent = '사진을 불러오지 못했어요';
+        return;
+      }
+      try {
+        await paintPhotoTo(photo, canvas, { maxSide: PREVIEW_MAX, source: photo.blob, maskOpts: maskOpts });
+        if (token !== gridToken || !canvas.isConnected) return;
+        ph.remove();
+      } catch(err){
+        console.warn('미리보기 실패', err);
+        if (token === gridToken) ph.textContent = '미리보기를 그리지 못했어요';
+      }
+    })();
+
+    var meta = document.createElement('div'); meta.className = 'pmeta';
+    var nm = document.createElement('span'); nm.className = 'pname'; nm.textContent = photo.fileName; nm.title = photo.fileName;
+    var saveBtn = document.createElement('button'); saveBtn.type = 'button'; saveBtn.className = 'btn sm'; saveBtn.textContent = '저장';
+    saveBtn.setAttribute('aria-label', photo.fileName + ' 저장');
+    saveBtn.addEventListener('click', async function(){
+      if (saveBtn.disabled) return;
+      saveBtn.disabled = true;
+      var old = saveBtn.textContent; saveBtn.textContent = '저장 중…';
+      try { await exportSinglePhoto(photo); }
+      catch(err){ console.warn(err); toast('사진을 저장하지 못했어요.'); }
+      finally { saveBtn.disabled = false; saveBtn.textContent = old; }
+    });
+    meta.appendChild(nm); meta.appendChild(saveBtn);
+    card.appendChild(meta);
+
+    var st = document.createElement('p'); st.className = 'pstatus';
+    var faces = photo.faces || [];
+    if (photo.status === 'analyzing' || photo.status === 'pending'){
+      st.textContent = photo.status === 'analyzing' ? '얼굴을 찾는 중이에요…' : '곧 얼굴을 찾아볼게요…';
+    } else if (photo.status === 'error'){
+      st.classList.add('warn');
+      st.textContent = '분석 오류 · ' + (photo.error || '사진을 다시 올려 주세요');
+    } else {
+      var t;
+      if (!faces.length){
+        t = '얼굴을 찾지 못했어요';
+        st.classList.add('warn');
+      } else {
+        t = '얼굴 ' + faces.length + '개 찾음';
+        if (maskOn){
+          var hideN = 0;
+          faces.forEach(function(f){ if (resolveFace(f) !== cid) hideN++; });
+          t += hideN ? ' · 다른 얼굴 ' + hideN + '개 가림' : ' · 가릴 다른 얼굴 없음';
+        }
+      }
+      st.textContent = t;
+    }
+    card.appendChild(st);
+
+    var faceKids = new Set();
+    if (photo.status === 'done' && faces.length){
+      var list = document.createElement('div'); list.className = 'faces-list';
+      faces.forEach(function(face, idx){
+        var assigned = resolveFace(face);
+        if (assigned) faceKids.add(assigned);
+        list.appendChild(buildFaceRow(photo, face, idx, assigned));
+      });
+      card.appendChild(list);
+    }
+
+    // 놓친 아이 직접 추가
+    var available = state.children.filter(function(c){
+      if (faceKids.has(c.id)) return false;
+      return !(photo.extraChildIds && photo.extraChildIds.indexOf(c.id) >= 0);
+    });
+    var extras = (photo.extraChildIds || []).map(childById).filter(Boolean);
+    if (state.children.length && (available.length || extras.length)){
+      var ex = document.createElement('div'); ex.className = 'extra-row';
+      var lab = document.createElement('span'); lab.className = 'extra-label';
+      lab.textContent = faces.length ? '이 사진을 다른 아이에게도 추가' : '이 사진의 주인은? (직접 지정)';
+      ex.appendChild(lab);
+      var chips = document.createElement('div'); chips.className = 'chips';
+      extras.forEach(function(c){
+        var ch = document.createElement('button'); ch.type = 'button'; ch.className = 'chip';
+        ch.setAttribute('aria-pressed', 'true'); ch.textContent = '✓ ' + c.name;
+        ch.setAttribute('aria-label', c.name + ' 추가 지정 해제');
+        ch.addEventListener('click', function(){
+          photo.extraChildIds = photo.extraChildIds.filter(function(x){ return x !== c.id; });
+          afterAssignmentChange();
+        });
+        chips.appendChild(ch);
+      });
+      available.forEach(function(c){
+        var ch = document.createElement('button'); ch.type = 'button'; ch.className = 'chip';
+        ch.setAttribute('aria-pressed', 'false'); ch.textContent = '＋ ' + c.name;
+        ch.setAttribute('aria-label', c.name + ' 추가 지정');
+        ch.addEventListener('click', function(){
+          if (!photo.extraChildIds) photo.extraChildIds = [];
+          if (photo.extraChildIds.indexOf(c.id) < 0) photo.extraChildIds.push(c.id);
+          afterAssignmentChange();
+        });
+        chips.appendChild(ch);
+      });
+      ex.appendChild(chips);
+      card.appendChild(ex);
+    }
+
+    // 안내 문구
+    var hint = document.createElement('p'); hint.className = 'phint'; hint.hidden = true;
+    if (isChildTab && maskOn && faces.length){
+      var hasOwn = faces.some(function(f){ return resolveFace(f) === cid; });
+      if (!hasOwn){
+        hint.textContent = '찾은 얼굴 중 ' + (childById(cid) ? childById(cid).name : '이 아이') + ' 얼굴 지정이 없어요. 위 얼굴 목록에서 이 아이를 골라 주면 그 얼굴은 가리지 않아요.';
+        hint.hidden = false;
+      }
+    }
+    if (photo.status === 'done' && !faces.length && isChildTab){
+      hint.textContent = '얼굴 위치를 찾지 못해 자동 가리기는 건너뛰었어요. 저장 전에 사진을 한 번 확인해 주세요.';
+      hint.hidden = false;
+    }
+    if (!hint.hidden) card.appendChild(hint);
+
+    return card;
+  }
+
+  function buildFaceRow(photo, face, idx, assigned){
+    var row = document.createElement('div'); row.className = 'face-row';
+    var img = document.createElement('img'); img.className = 'face-thumb'; img.alt = '찾은 얼굴 ' + (idx + 1);
+    img.loading = 'lazy';
+    if (face.thumb) img.src = face.thumb;
+    row.appendChild(img);
+
+    var sel = document.createElement('select'); sel.className = 'face-select';
+    sel.setAttribute('aria-label', photo.fileName + ' 얼굴 ' + (idx + 1) + ' 이름');
+    if (!state.children.length){
+      var o0 = document.createElement('option'); o0.value = '__none__'; o0.textContent = '원아를 먼저 등록해 주세요';
+      sel.appendChild(o0); sel.disabled = true;
+    } else {
+      state.children.forEach(function(c){
+        var o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o);
+      });
+      var on = document.createElement('option'); on.value = '__none__'; on.textContent = '— 미지정 —'; sel.appendChild(on);
+      sel.value = assigned || '__none__';
+      sel.addEventListener('change', function(){
+        var v = sel.value;
+        face.manualChildId = (v === '__none__') ? null : v;
+        afterAssignmentChange();
+      });
+    }
+    row.appendChild(sel);
+
+    var tags = document.createElement('div'); tags.className = 'face-tags';
+    var badge = document.createElement('span');
+    var auto = bestFor(face.descriptor);
+    if (face.manualChildId === undefined){
+      if (auto && auto.dist <= state.threshold){
+        badge.className = 'badge auto'; badge.textContent = '자동 ' + auto.dist.toFixed(2);
+      } else {
+        badge.className = 'badge none';
+        badge.textContent = auto ? '일치 없음 · 최근접 ' + auto.dist.toFixed(2) : '일치 없음';
+      }
+    } else {
+      badge.className = 'badge manual';
+      badge.textContent = face.manualChildId ? '직접 지정' : '미지정';
+    }
+    tags.appendChild(badge);
+    row.appendChild(tags);
+
+    if (face.manualChildId !== undefined){
+      var rst = document.createElement('button'); rst.type = 'button'; rst.className = 'icobtn';
+      rst.textContent = '↺'; rst.title = '자동 인식으로 되돌리기'; rst.setAttribute('aria-label', '자동 인식으로 되돌리기');
+      rst.addEventListener('click', function(){ face.manualChildId = undefined; afterAssignmentChange(); });
+      row.appendChild(rst);
+    }
+    return row;
+  }
+
+  function afterAssignmentChange(){
+    renderTabs(); renderToolbar(); renderGrid();
+  }
+  function refreshResults(){
+    renderTabs(); renderToolbar(); renderGrid();
+  }
+  function scheduleResultRender(){
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(refreshResults, 140);
+  }
+
+  /* ───────────── 다운로드 ───────────── */
+  function downloadBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  }
+  async function renderExportBlob(photo, maskOpts){
+    var c = document.createElement('canvas');
+    await paintPhotoTo(photo, c, { maxSide: EXPORT_MAX, source: photo.originalFile || photo.blob, maskOpts: maskOpts || null });
+    var blob = await canvasToBlob(c, 'image/jpeg', 0.92);
+    c.width = 0; c.height = 0;
+    return blob;
+  }
+  async function exportSinglePhoto(photo){
+    var info = currentTabInfo();
+    if (info.kind !== 'child'){
+      downloadBlob(photo.originalFile, photo.fileName);
+      toast('사진 1장을 저장했어요.');
+      return;
+    }
+    var cid = info.child.id;
+    var mask = !!state.maskOn[cid];
+    var blob = await renderExportBlob(photo, mask ? { childId: cid, mode: state.maskMode, sticker: state.sticker } : null);
+    var name = sanitizeName(info.child.name) + '_' + stripExt(photo.fileName) + '.jpg';
+    downloadBlob(blob, name);
+    toast(mask ? '다른 얼굴을 가려서 저장했어요.' : '사진 1장을 저장했어요.');
+  }
+  function todayStr(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+  async function exportZip(){
+    if (state.zipBusy) return;
+    if (typeof JSZip === 'undefined'){ toast('ZIP 도구를 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.'); return; }
+    var info = currentTabInfo();
+    var list = photosForTab(state.activeTab);
+    if (!list.length) return;
+    state.zipBusy = true;
+    var btn = $('#zipBtn');
+    var zip = new JSZip();
+    var used = {};
+    try {
+      var isChild = info.kind === 'child';
+      var cid = isChild ? info.child.id : null;
+      var mask = isChild && !!state.maskOn[cid];
+      for (var i = 0; i < list.length; i++){
+        var photo = list[i];
+        if (btn){
+          btn.textContent = 'ZIP 만드는 중… (' + (i + 1) + ' / ' + list.length + ')';
+          btn.disabled = true;
+        }
+        await new Promise(function(r){ setTimeout(r, 0); });
+        var base, ext, blob;
+        if (isChild){
+          blob = await renderExportBlob(photo, mask ? { childId: cid, mode: state.maskMode, sticker: state.sticker } : null);
+          base = sanitizeName(info.child.name) + '_' + stripExt(photo.fileName);
+          ext = 'jpg';
+        } else {
+          blob = photo.originalFile;
+          base = stripExt(photo.fileName);
+          ext = getExt(photo.fileName);
+        }
+        var finalName = base + '.' + ext;
+        var k = 1;
+        while (used[finalName.toLowerCase()]){ k++; finalName = base + ' (' + k + ').' + ext; }
+        used[finalName.toLowerCase()] = true;
+        zip.file(finalName, blob);
+      }
+      var zipBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' }, function(meta){
+        if (btn) btn.textContent = 'ZIP 만드는 중… (' + Math.round(meta.percent) + '%)';
+      });
+      var zipName = isChild
+        ? sanitizeName(info.child.name) + '_사진_' + todayStr() + '.zip'
+        : (info.kind === 'unclassified' ? '미분류_사진_' + todayStr() + '.zip' : '전체_사진_' + todayStr() + '.zip');
+      downloadBlob(zipBlob, zipName);
+      toast(mask ? ('다른 얼굴을 가려서 ' + list.length + '장을 ZIP으로 담았어요.') : (list.length + '장을 ZIP으로 담았어요.'));
+    } catch(err){
+      console.warn(err);
+      toast('ZIP을 만들지 못했어요. 사진 수를 줄여 다시 시도해 주세요.');
+    } finally {
+      state.zipBusy = false;
+      renderToolbar();
+    }
+  }
+
+  /* ───────────── 이벤트 연결 ───────────── */
+  function applySettingsToUi(){
+    var th = $('#threshold');
+    th.value = String(state.threshold);
+    $('#thresholdVal').textContent = state.threshold.toFixed(2);
+    var seg = $('#detSeg');
+    Array.prototype.forEach.call(seg.querySelectorAll('button'), function(b){
+      b.setAttribute('aria-pressed', b.dataset.mode === state.detMode ? 'true' : 'false');
+    });
+    updateDetHint();
+  }
+  function updateDetHint(){
+    var hint = $('#detHint');
+    if (state.detMode === 'ssd'){
+      hint.textContent = '단체사진처럼 얼굴이 작은 사진에 강해요. 처음 한 번만 모델(약 6MB)을 더 받고, 분석은 조금 더 오래 걸려요. 바꾼 뒤 “모두 다시 분석”을 눌러 주세요.';
+    } else {
+      hint.textContent = '기본 모드는 한 장에 약 1초 정도 걸려요. 가까이 찍힌 사진에 잘 맞아요.';
+    }
+  }
+  function bindEvents(){
+    $('#childForm').addEventListener('submit', onAddChild);
+    $('#refInput').addEventListener('change', updateRefHint);
+
+    var clearC = $('#clearChildren');
+    clearC.addEventListener('click', function(){
+      armConfirm(clearC, '정말 모두 지울까요?', function(){
+        state.children = [];
+        state.photos.forEach(function(p){
+          p.extraChildIds = [];
+          (p.faces || []).forEach(function(f){ f.manualChildId = undefined; });
+        });
+        state.maskOn = {};
+        state.activeTab = 'all';
+        saveChildren();
+        renderChildren();
+        refreshResults();
+        toast('저장된 원아를 모두 지웠어요.');
+      });
+    });
+
+    var dz = $('#dropzone');
+    var pin = $('#photoInput');
+    dz.addEventListener('click', function(e){
+      if (e.target === pin) return;
+      pin.click();
+    });
+    dz.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pin.click(); }
+    });
+    pin.addEventListener('change', function(){
+      var files = pin.files;
+      addPhotos(files).then(function(){ pin.value = ''; });
+    });
+    ['dragenter', 'dragover'].forEach(function(ev){
+      dz.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); dz.classList.add('over'); });
+    });
+    ['dragleave', 'dragend'].forEach(function(ev){
+      dz.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); dz.classList.remove('over'); });
+    });
+    dz.addEventListener('drop', function(e){
+      e.preventDefault(); e.stopPropagation(); dz.classList.remove('over');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addPhotos(e.dataTransfer.files);
+    });
+
+    Array.prototype.forEach.call($('#detSeg').querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){
+        if (state.detMode === b.dataset.mode) return;
+        state.detMode = b.dataset.mode;
+        saveSettings();
+        applySettingsToUi();
+        if (state.photos.length) toast('인식 방식을 바꿨어요. “모두 다시 분석”을 누르면 새 방식으로 다시 찾아요.');
+      });
+    });
+
+    var reBtn = $('#reanalyze');
+    reBtn.addEventListener('click', function(){
+      armConfirm(reBtn, '한 번 더 누르면 다시 분석', function(){
+        reBtn.textContent = reBtn._label || '↻ 모두 다시 분석';
+        reanalyzeAll();
+      });
+    });
+    var clrP = $('#clearPhotos');
+    clrP.addEventListener('click', function(){
+      armConfirm(clrP, '정말 비울까요?', function(){ clrP.textContent = clrP._label || '사진 비우기'; clearPhotos(); });
+    });
+
+    var th = $('#threshold');
+    th.addEventListener('input', function(){
+      var v = parseFloat(th.value);
+      if (!isFinite(v)) return;
+      state.threshold = Math.round(v * 100) / 100;
+      $('#thresholdVal').textContent = state.threshold.toFixed(2);
+      saveSettings();
+      scheduleResultRender();
+    });
+
+    document.addEventListener('dragover', function(e){ e.preventDefault(); });
+    document.addEventListener('drop', function(e){ e.preventDefault(); });
+  }
+
+  function init(){
+    loadStored();
+    applySettingsToUi();
+    bindEvents();
+    renderChildren();
+    updateRefHint();
+    renderPhotoSummary();
+    refreshResults();
+    setStatus('loading');
+    loadBaseModels().then(function(){
+      updateAnalyzeProgress();
+      queueAnalysis();
+    }).catch(function(){ /* setStatus('error')는 loadBaseModels 안에서 처리 */ });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
