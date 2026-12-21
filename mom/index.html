@@ -106,6 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .c-korea{--tint:#F6ECCB;--ico:#836620;--glow:rgba(222,196,124,.32)}
 .c-korea .badge.live{color:#4F6A33;background:#E9EFD3;border-color:rgba(101,124,62,.16)}
 .c-korea .badge.live::before{background:#72893E;box-shadow:0 0 0 2px rgba(114,137,62,.15)}
+.c-museum{--tint:#E6E8F2;--ico:#4A5680;--glow:rgba(176,184,214,.32)}
 
 /* 카드가 홀수로 남을 때 마지막 카드는 두 칸 폭으로 펼쳐 빈칸 없이 */
 .cards > .card:last-child:nth-child(odd){
@@ -259,6 +260,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <h2>전국 체험단</h2>
         <p class="desc">전국 17개 시·도 + 배송형</p>
         <div class="status"><span class="badge live">LIVE</span><span class="count">4,191건</span></div>
+      </a>
+
+      <a class="card live c-museum" href="../museum/">
+        <span class="go-arrow" aria-hidden="true">↗</span>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8.5h14V10"/><path d="M8 18.5v-5h8v5"/><path d="M4 21h16"/></svg>
+        </span>
+        <h2>방학 과학관·박물관</h2>
+        <p class="desc">전국 49곳 · 날짜별 운영·예약</p>
+        <div class="status"><span class="badge live">LIVE</span><span class="count">49곳</span></div>
       </a>
 
       <button class="card soon c-save" type="button" data-soon data-title="생활비 방어" data-desc="알뜰한 소비와 혜택을 모아 엄마의 생활비를 지켜 줄 정보를 준비하고 있어요." aria-haspopup="dialog">
