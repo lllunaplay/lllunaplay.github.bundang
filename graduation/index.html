@@ -412,6 +412,11 @@ dialog.modal::backdrop{background:rgba(40,28,18,.45);backdrop-filter:blur(2px)}
             <input id="cDreamCustom" type="text" maxlength="20" placeholder="직접 입력 (예: 로봇 엔지니어)" autocomplete="off" aria-label="장래희망 직접 입력">
           </div>
 
+          <label class="field" for="cWish">
+            <span>꿈 이유 한 마디 <em>선택 · 지금 모습에 장래희망 아래에 나와요</em></span>
+            <input id="cWish" type="text" maxlength="60" placeholder="예: 우주를 여행하고 싶어요. (비우면 직업에 맞는 기본 문구)" autocomplete="off">
+          </label>
+
           <label class="field" for="cCheer">
             <span>응원 한마디 <em>선택 · 20년 뒤 모습에 함께 나와요</em></span>
             <input id="cCheer" type="text" maxlength="60" placeholder="예: 하늘아, 반짝이는 꿈을 응원해!" autocomplete="off">
@@ -645,6 +650,31 @@ var JOB_INFO = {
   '화가':{ en:'painter', scene:'wearing a paint-splashed apron in a sunlit art studio with canvases', ko:'물감 묻은 앞치마를 두르고 햇살 드는 화실에 서 있는 모습', emoji:'🎨' },
   '피아니스트':{ en:'pianist', scene:'wearing a neat concert outfit beside a grand piano on a warm stage', ko:'단정한 무대 의상을 입고 따뜻한 무대의 그랜드 피아노 곁에 서 있는 모습', emoji:'🎹' }
 };
+var DREAM_WISH = {
+  '의사':'아픈 사람들을 치료해주고 싶어요.',
+  '우주비행사':'우주를 여행하고 싶어요.',
+  '파티시에':'달콤한 빵과 케이크를 만들고 싶어요.',
+  '파티셰':'달콤한 빵과 케이크를 만들고 싶어요.',
+  '제과제빵사':'달콤한 빵과 케이크를 만들고 싶어요.',
+  '소방관':'위험에 처한 사람들을 도와주고 싶어요.',
+  '경찰관':'우리 동네를 안전하게 지키고 싶어요.',
+  '선생님':'아이들에게 재미있는 것을 가르쳐 주고 싶어요.',
+  '요리사':'맛있는 음식으로 모두를 행복하게 해 주고 싶어요.',
+  '과학자':'새로운 발명과 발견을 하고 싶어요.',
+  '축구선수':'멋진 골을 넣으며 모두에게 기쁨을 주고 싶어요.',
+  '발레리나':'아름다운 무대에서 춤을 추고 싶어요.',
+  '수의사':'아픈 동물들을 치료해주고 싶어요.',
+  '화가':'세상을 아름다운 그림으로 채우고 싶어요.',
+  '피아니스트':'아름다운 피아노 선율을 들려주고 싶어요.'
+};
+function defaultWish(dream){
+  var d = String(dream || '').trim();
+  if(!d) return '';
+  if(DREAM_WISH[d]) return DREAM_WISH[d];
+  var d2 = d.replace(/\s+/g, '');
+  for(var k in DREAM_WISH){ if(k.replace(/\s+/g, '') === d2) return DREAM_WISH[k]; }
+  return '';
+}
 var GENDER_LABEL = { boy:'남아', girl:'여아', none:'선택 안 함' };
 var DIMS = { '16:9':[1280,720], '9:16':[720,1280], '1:1':[960,960] };
 var FONTS = {
@@ -698,7 +728,7 @@ function loadState(){
     def.children = s.children.filter(function(c){ return c && typeof c === 'object' && c.name; }).map(function(c){
       return {
         id: c.id || uid(), name: String(c.name).slice(0,20), gender: (c.gender==='boy'||c.gender==='girl') ? c.gender : 'none',
-        dream: String(c.dream||'').slice(0,24), cheer: String(c.cheer||'').slice(0,80),
+        dream: String(c.dream||'').slice(0,24), wish: String(c.wish||'').slice(0,60), cheer: String(c.cheer||'').slice(0,80),
         photo: typeof c.photo === 'string' ? c.photo : null,
         future: typeof c.future === 'string' ? c.future : null,
         futureBy: c.futureBy || null
@@ -724,7 +754,7 @@ var form = { gender:'none', chipDream:'', dream:'', photo:null, future:null };
 /* ---------- element refs ---------- */
 var setClass = $('#setClass'), setYear = $('#setYear'), setTitle = $('#setTitle');
 var childForm = $('#childForm'), formTitle = $('#formTitle');
-var cName = $('#cName'), cCheer = $('#cCheer'), cDreamCustom = $('#cDreamCustom');
+var cName = $('#cName'), cCheer = $('#cCheer'), cWish = $('#cWish'), cDreamCustom = $('#cDreamCustom');
 var jobChips = $('#jobChips'), genderSeg = $('#genderSeg');
 var cPhoto = $('#cPhoto'), cFuture = $('#cFuture'), cPhotoPrev = $('#cPhotoPrev'), cFuturePrev = $('#cFuturePrev');
 var submitChild = $('#submitChild'), cancelEdit = $('#cancelEdit');
@@ -1103,21 +1133,53 @@ function drawChildScene(ctx, w, h, u, D, child, isFuture, idx, sceneIndex){
     y += 26;
 
     var dreamNow = (child.dream || '').trim();
-    var dreamText = dreamNow ? ('나의 꿈은 ' + dreamNow + '입니다') : '나의 꿈을 키워가고 있어요';
+    var dreamText = dreamNow ? ('나의 꿈은 ' + dreamNow + '입니다.') : '나의 꿈을 키워가고 있어요.';
+    var wishText = (child.wish || '').trim() || defaultWish(dreamNow);
     var subFontFn = function(p2){ return '700 ' + p2 + 'px ' + FONTS.body; };
     var subPx = L.subPx;
     ctx.font = subFontFn(subPx);
     var subLines = ctx.measureText(dreamText).width <= t.w ? [dreamText] : wrapLines(ctx, dreamText, t.w);
-    while(subLines.length > 2 && subPx > 20){
+    while(subLines.length > 2 && subPx > 18){
       subPx -= 2;
       ctx.font = subFontFn(subPx);
       subLines = wrapLines(ctx, dreamText, t.w);
     }
-    var subLh = subPx * 1.28;
+    var subLh = subPx * 1.26;
     ctx.fillStyle = '#8A6A50';
     ctx.font = subFontFn(subPx);
+    var subFirst = y + subPx * 0.42;
     for(var sl=0; sl<subLines.length; sl++){
-      ctx.fillText(subLines[sl], cx, y + subPx*0.4 + sl*subLh);
+      ctx.fillText(subLines[sl], cx, subFirst + sl*subLh);
+    }
+    var yAfterDream = subFirst + (subLines.length - 1) * subLh + subPx * 0.5;
+    if(wishText){
+      var wishFontFn = function(p2){ return '600 ' + p2 + 'px ' + FONTS.body; };
+      var wishPx = Math.max(17, subPx - (w > h ? 4 : 3));
+      ctx.font = wishFontFn(wishPx);
+      var wishLines = ctx.measureText(wishText).width <= t.w ? [wishText] : wrapLines(ctx, wishText, t.w);
+      while(wishLines.length > 2 && wishPx > 15){
+        wishPx -= 2;
+        ctx.font = wishFontFn(wishPx);
+        wishLines = wrapLines(ctx, wishText, t.w);
+      }
+      var gap = Math.max(8, Math.round(subPx * 0.42));
+      var wishLh = wishPx * 1.3;
+      var limit = h - Math.round(Math.min(w, h) * 0.045);
+      var wishFirst = yAfterDream + gap + wishPx * 0.42;
+      var wishEnd = wishFirst + (wishLines.length - 1) * wishLh + wishPx * 0.5;
+      while(wishEnd > limit && wishPx > 14){
+        wishPx -= 2;
+        wishLh = wishPx * 1.3;
+        ctx.font = wishFontFn(wishPx);
+        wishLines = ctx.measureText(wishText).width <= t.w ? [wishText] : wrapLines(ctx, wishText, t.w);
+        wishFirst = yAfterDream + gap + wishPx * 0.42;
+        wishEnd = wishFirst + (wishLines.length - 1) * wishLh + wishPx * 0.5;
+      }
+      ctx.fillStyle = '#8A6A50';
+      ctx.font = wishFontFn(wishPx);
+      for(var wl=0; wl<wishLines.length; wl++){
+        ctx.fillText(wishLines[wl], cx, wishFirst + wl*wishLh);
+      }
     }
   } else {
     ctx.textAlign = t.align;
@@ -1842,7 +1904,7 @@ function renderChildren(){
     var b = document.createElement('b'); b.textContent = c.name;
     var gs = document.createElement('span'); gs.textContent = '· ' + (GENDER_LABEL[c.gender] || '선택 안 함'); b.appendChild(gs);
     var m1 = document.createElement('p'); m1.className = 'child-meta';
-    m1.textContent = c.dream ? ('장래희망 · ' + c.dream) : '장래희망 · 아직 정하지 않음';
+    m1.textContent = c.dream ? ('장래희망 · ' + c.dream + (c.wish ? (' · “' + c.wish + '”') : '')) : '장래희망 · 아직 정하지 않음';
     var m2 = document.createElement('p'); m2.className = 'child-meta';
     m2.textContent = (c.photo ? '✓ 현재 사진' : '· 현재 사진 없음') + ' / ' + (c.future ? (c.futureBy === 'ai' ? '✓ AI로 만든 20년 뒤' : '✓ 20년 뒤 사진') : '· 20년 뒤 사진 없음');
     info.appendChild(b); info.appendChild(m1); info.appendChild(m2);
@@ -1941,7 +2003,7 @@ function renderFormPhotos(){
 function resetForm(){
   editingId = null;
   form = { gender:'none', chipDream:'', dream:'', photo:null, future:null };
-  cName.value = ''; cCheer.value = ''; cDreamCustom.value = '';
+  cName.value = ''; cCheer.value = ''; cWish.value = ''; cDreamCustom.value = '';
   cPhoto.value = ''; cFuture.value = '';
   setGenderUI(); renderDreamChips(); renderFormPhotos();
   submitChild.textContent = '＋ 원아 추가';
@@ -1954,6 +2016,7 @@ function startEdit(id){
   if(!c) return;
   editingId = id;
   cName.value = c.name;
+  cWish.value = c.wish || '';
   cCheer.value = c.cheer || '';
   form.gender = c.gender || 'none';
   form.dream = c.dream || '';
@@ -1973,12 +2036,13 @@ function submitChildForm(){
   var custom = cDreamCustom.value.trim();
   var dream = custom ? custom.slice(0,24) : form.chipDream;
   var gender = form.gender || 'none';
+  var wish = cWish.value.trim().slice(0,60);
   var cheer = cCheer.value.trim().slice(0,60);
   if(editingId){
     var c = null;
     for(var i=0;i<state.children.length;i++){ if(state.children[i].id === editingId){ c = state.children[i]; break; } }
     if(c){
-      c.name = name; c.gender = gender; c.dream = dream; c.cheer = cheer;
+      c.name = name; c.gender = gender; c.dream = dream; c.wish = wish; c.cheer = cheer;
       c.photo = form.photo || null;
       c.future = form.future || null;
       if(!c.future) c.futureBy = null;
@@ -1986,7 +2050,7 @@ function submitChildForm(){
       toast(name + ' 원아 정보를 수정했어요.');
     }
   } else {
-    var nc = { id: uid(), name: name, gender: gender, dream: dream, cheer: cheer, photo: form.photo || null, future: form.future || null, futureBy: form.future ? 'upload' : null };
+    var nc = { id: uid(), name: name, gender: gender, dream: dream, wish: wish, cheer: cheer, photo: form.photo || null, future: form.future || null, futureBy: form.future ? 'upload' : null };
     state.children.push(nc);
     if(!selectedId) selectedId = nc.id;
     toast(name + ' 원아를 추가했어요.');
