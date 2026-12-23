@@ -1102,9 +1102,23 @@ function drawChildScene(ctx, w, h, u, D, child, isFuture, idx, sceneIndex){
     ctx.stroke();
     y += 26;
 
+    var dreamNow = (child.dream || '').trim();
+    var dreamText = dreamNow ? ('나의 꿈은 ' + dreamNow + '입니다') : '나의 꿈을 키워가고 있어요';
+    var subFontFn = function(p2){ return '700 ' + p2 + 'px ' + FONTS.body; };
+    var subPx = L.subPx;
+    ctx.font = subFontFn(subPx);
+    var subLines = ctx.measureText(dreamText).width <= t.w ? [dreamText] : wrapLines(ctx, dreamText, t.w);
+    while(subLines.length > 2 && subPx > 20){
+      subPx -= 2;
+      ctx.font = subFontFn(subPx);
+      subLines = wrapLines(ctx, dreamText, t.w);
+    }
+    var subLh = subPx * 1.28;
     ctx.fillStyle = '#8A6A50';
-    ctx.font = '700 ' + L.subPx + 'px ' + FONTS.body;
-    ctx.fillText(child.dream ? ('꿈꾸는 미래 · ' + child.dream) : '꿈을 그려 가는 중', cx, y + L.subPx*0.4);
+    ctx.font = subFontFn(subPx);
+    for(var sl=0; sl<subLines.length; sl++){
+      ctx.fillText(subLines[sl], cx, y + subPx*0.4 + sl*subLh);
+    }
   } else {
     ctx.textAlign = t.align;
     ctx.fillStyle = '#5E8468';
