@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8259622858905511" crossorigin="anonymous"></script>
+<title>루나놀이터 · 교사 올인원 플랫폼</title>
+<style>
+:root{
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --fill:#F5F6F8;
+  --fill-hover:#ECEEF2;
+  --ink:#111214;
+  --ink-2:#374151;
+  --quiet:#6B7280;
+  --faint:#9CA3AF;
+  --line:#E5E7EB;
+  --line-strong:#D1D5DB;
+  --key:#111214;
+  --on-key:#FFFFFF;
+  --live:#15803D;
+  --live-bg:#ECFDF5;
+  --soon:#6B7280;
+  --soon-bg:#F3F4F6;
+  --shadow-sheet:0 -8px 32px rgba(0,0,0,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111214;
+    --surface:#1A1C20;
+    --fill:#24272D;
+    --fill-hover:#2D3138;
+    --ink:#F4F5F7;
+    --ink-2:#D1D5DB;
+    --quiet:#9CA3AF;
+    --faint:#6B7280;
+    --line:#2B2E35;
+    --line-strong:#3B3F48;
+    --key:#F4F5F7;
+    --on-key:#111214;
+    --live:#4ADE80;
+    --live-bg:rgba(74,222,128,.12);
+    --soon:#9CA3AF;
+    --soon-bg:rgba(255,255,255,.07);
+    --shadow-sheet:0 -8px 32px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
+  display:flex;flex-direction:column;
+}
+body.modal-open{overflow:hidden}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+.page{
+  width:100%;max-width:560px;margin:0 auto;
+  padding:20px 16px calc(28px + env(safe-area-inset-bottom));
+  flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;
+}
+.frame{
+  border:1px solid var(--line);border-radius:26px;padding:14px;
+  background:var(--surface);
+}
+
+/* hero */
+.hero{
+  border:1px solid var(--line);border-radius:20px;
+  padding:24px 16px 22px;text-align:center;
+  background:var(--surface);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;color:var(--quiet);letter-spacing:-.01em;
+}
+.hero h1{
+  margin-top:8px;font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.03em;
+  color:var(--ink);
+}
+.hero-sub{
+  margin-top:10px;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-.02em;
+  color:var(--ink);
+}
+
+/* grid */
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;margin-top:12px;
+}
+.card{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  width:100%;min-width:0;min-height:132px;padding:16px 15px 15px;
+  border:1px solid var(--line);border-radius:20px;background:var(--surface);
+  text-align:left;transition:transform .12s ease-out,border-color .15s ease,background .15s ease;
+}
+.card:hover{border-color:var(--line-strong)}
+.card:active{transform:scale(.97);background:var(--fill)}
+.card-top{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.card-ico{
+  width:22px;height:22px;color:var(--ink);flex:0 0 auto;
+}
+.card-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--live);flex:0 0 auto;
+}
+.card h2{
+  margin-top:12px;font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-.02em;
+  color:var(--ink);
+}
+.card p{
+  margin-top:5px;font-size:12.5px;font-weight:400;line-height:1.42;letter-spacing:-.015em;
+  color:var(--quiet);
+}
+
+/* footer */
+.foot{
+  margin-top:16px;padding:0 4px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:12px;color:var(--quiet);
+}
+.foot-links{display:flex;align-items:center;gap:10px}
+.foot-link{
+  display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 8px;
+  border-radius:10px;background:var(--fill);color:var(--ink-2);font-weight:600;
+}
+.foot-link:active{transform:scale(.97)}
+
+/* bottom sheet modal */
+.backdrop{
+  position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.42);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:16px 12px calc(12px + env(safe-area-inset-bottom));
+}
+.sheet{
+  width:100%;max-width:520px;max-height:82dvh;overflow:auto;
+  border-radius:24px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-sheet);padding:20px 18px 18px;
+}
+.sheet-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.sheet-title-wrap{display:flex;align-items:center;gap:10px}
+.sheet-ico{width:24px;height:24px;color:var(--ink);flex:0 0 auto}
+.sheet-title{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.sheet-sub{margin-top:3px;font-size:13px;color:var(--quiet)}
+.close-btn{
+  min-width:44px;min-height:44px;border-radius:12px;
+  display:grid;place-items:center;background:var(--fill);color:var(--ink);flex:0 0 auto;
+}
+.close-btn:active{transform:scale(.96)}
+
+.item-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.item{
+  border:1px solid var(--line);border-radius:16px;padding:14px;
+  background:var(--surface);display:flex;flex-direction:column;gap:8px;
+}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item-name{font-size:15.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.tag{
+  flex:0 0 auto;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;line-height:1;
+}
+.tag.live{color:var(--live);background:var(--live-bg)}
+.tag.soon{color:var(--soon);background:var(--soon-bg)}
+.item-desc{font-size:13px;line-height:1.48;color:var(--quiet)}
+.item-actions{display:flex;gap:8px;margin-top:2px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:44px;padding:0 15px;border-radius:12px;font-size:13.5px;font-weight:700;
+  transition:transform .12s ease-out;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--key);color:var(--on-key)}
+.btn-ghost{background:var(--fill);color:var(--ink)}
+
+@media (min-width:640px){
+  .page{max-width:680px;padding:32px 24px}
+  .frame{padding:20px}
+  .hero{padding:28px 24px 26px}
+  .grid{gap:14px;margin-top:14px}
+  .card{min-height:142px;padding:20px 18px 18px}
+  .backdrop{align-items:center;padding:24px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="frame">
+    <header class="hero">
+      <div class="hero-eyebrow">
+        <span>미래</span>
+        <svg width="16" height="11" viewBox="0 0 36 24" aria-label="태극기" role="img" style="border-radius:2px;border:1px solid var(--line);display:block">
+          <rect width="36" height="24" fill="#fff"/>
+          <g transform="translate(18,12)">
+            <path d="M-5.5,0 A5.5,5.5 0 0,1 5.5,0 A2.75,2.75 0 0,1 0,0 A2.75,2.75 0 0,0 -5.5,0 Z" fill="#CD2E3A"/>
+            <path d="M5.5,0 A5.5,5.5 0 0,1 -5.5,0 A2.75,2.75 0 0,1 0,0 A2.75,2.75 0 0,0 5.5,0 Z" fill="#0047A0"/>
+          </g>
+          <g stroke="#111" stroke-width="1.3" stroke-linecap="butt">
+            <line x1="6" y1="6.5" x2="9.5" y2="4"/>
+            <line x1="7" y1="8" x2="10.5" y2="5.5"/>
+            <line x1="8" y1="9.5" x2="11.5" y2="7"/>
+            <line x1="26.5" y1="4" x2="30" y2="6.5"/>
+            <line x1="25.5" y1="5.5" x2="29" y2="8"/>
+            <line x1="24.5" y1="7" x2="28" y2="9.5"/>
+            <line x1="6" y1="17.5" x2="9.5" y2="20"/>
+            <line x1="7" y1="16" x2="10.5" y2="18.5"/>
+            <line x1="8" y1="14.5" x2="11.5" y2="17"/>
+            <line x1="26.5" y1="20" x2="30" y2="17.5"/>
+            <line x1="25.5" y1="18.5" x2="29" y2="16"/>
+            <line x1="24.5" y1="17" x2="28" y2="14.5"/>
+          </g>
+        </svg>
+      </div>
+      <h1>루나놀이터</h1>
+      <p class="hero-sub">영유아교사를 위한 올인원 플랫폼</p>
+    </header>
+
+    <section class="grid" aria-label="루나놀이터 메뉴">
+      <button type="button" class="card" data-cat="resources">
+        <div class="card-top">
+          <svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="13.5" cy="6.5" r=".75" fill="currentColor" stroke="none"/>
+            <circle cx="17.5" cy="10.5" r=".75" fill="currentColor" stroke="none"/>
+            <circle cx="8.5" cy="7.5" r=".75" fill="currentColor" stroke="none"/>
+            <circle cx="6.5" cy="12.5" r=".75" fill="currentColor" stroke="none"/>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.16-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.44 5.56-5.5C22 6.04 17.51 2 12 2Z"/>
+          </svg>
+          <span class="card-dot" title="바로가기 연결됨"></span>
+        </div>
+        <h2>루나 자료실</h2>
+        <p>도안·환경구성·활동지</p>
+      </button>
+
+      <button type="button" class="card" data-cat="ai">
+        <div class="card-top">
+          <svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/>
+            <path d="M19 3v3M20.5 4.5h-3M5 17v3M6.5 18.5h-3"/>
+          </svg>
+          <span class="card-dot" title="도구 2개 운영 중"></span>
+        </div>
+        <h2>루나 AI</h2>
+        <p>알림장·평가·문서 작성</p>
+      </button>
+
+      <button type="button" class="card" data-cat="tools">
+        <div class="card-top">
+          <svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="3"/>
+            <path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+          </svg>
+          <span class="card-dot" title="도구 1개 운영 중"></span>
+        </div>
+        <h2>루나 업무도구</h2>
+        <p>일정·학급·행사 관리</p>
+      </button>
+
+      <button type="button" class="card" data-cat="career">
+        <div class="card-top">
+          <svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="14" rx="2.5"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>
+          </svg>
+          <span class="card-dot" title="채용 공고 운영 중"></span>
+        </div>
+        <h2>루나 커리어</h2>
+        <p>채용·교사 교육</p>
+      </button>
+
+      <button type="button" class="card" data-cat="studio">
+        <div class="card-top">
+          <svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V3h12v6"/>
+            <rect x="3" y="9" width="18" height="8" rx="2"/>
+            <path d="M6 14h12v7H6z"/>
+          </svg>
+        </div>
+        <h2>루나 제작소</h2>
+        <p>분할인쇄·교구 제작</p>
+      </button>
+
+      <button type="button" class="card" data-cat="class">
+        <div class="card-top">
+          <svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/>
+            <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/>
+          </svg>
+        </div>
+        <h2>루나 클래스</h2>
+        <p>전자책·강의·자기계발</p>
+      </button>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>@lllunaplay · 루나놀이터</span>
+    <div class="foot-links">
+      <a class="foot-link" href="https://cafe.naver.com/lllunaplay" target="_blank" rel="noopener">네이버 카페</a>
+      <a class="foot-link" href="https://www.instagram.com/lllunaplay/" target="_blank" rel="noopener">인스타그램</a>
+    </div>
+  </footer>
+</main>
+
+<div class="backdrop" id="backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-title-wrap">
+        <div id="sheetIco"></div>
+        <div>
+          <h3 class="sheet-title" id="sheetTitle"></h3>
+          <p class="sheet-sub" id="sheetSub"></p>
+        </div>
+      </div>
+      <button type="button" class="close-btn" id="closeBtn" aria-label="닫기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="item-list" id="sheetList"></div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = {
+  resources: {
+    title: "루나 자료실",
+    sub: "도안·환경구성·활동지",
+    items: [
+      {
+        name: "루나놀이터 네이버 카페 자료실",
+        status: "live",
+        label: "운영 중",
+        desc: "환경판 도안, 이야기나누기 PPT, 계절 활동지, 가랜드 자료를 바로 내려받으실 수 있어요.",
+        url: "https://cafe.naver.com/lllunaplay",
+        btn: "카페 자료실 열기"
+      },
+      {
+        name: "루나놀이터 인스타그램 (@lllunaplay)",
+        status: "live",
+        label: "운영 중",
+        desc: "새로 올라오는 도안과 선생님 실무 팁을 가장 먼저 확인해요.",
+        url: "https://www.instagram.com/lllunaplay/",
+        btn: "인스타그램 열기"
+      },
+      {
+        name: "도안·활동지 전용 검색",
+        status: "soon",
+        label: "준비 중",
+        desc: "연령·월별 주제에 맞는 활동지와 PPT를 한 번에 찾아보는 자료실이에요.",
+        prompt: "루나놀이터 플랫폼의 '루나 자료실' 전용 검색 페이지도 만들어줘."
+      }
+    ]
+  },
+  ai: {
+    title: "루나 AI",
+    sub: "알림장·평가·문서 작성",
+    items: [
+      {
+        name: "원아 사진 자동 분류",
+        status: "live",
+        label: "운영 중",
+        desc: "아이 얼굴을 한 번 등록해 두면 활동 사진에서 아이별로 자동 분류하고 다른 친구 얼굴을 가려 저장해요.",
+        url: "https://lllunaplay.github.io/lllunaplay.github.bundang/faces/",
+        btn: "사진 분류 열기"
+      },
+      {
+        name: "20년 뒤 졸업 영상 메이커",
+        status: "live",
+        label: "운영 중",
+        desc: "졸업 사진과 원아 꿈·응원 문구로 20년 뒤 미래 모습을 담은 졸업식 영상을 만들어요.",
+        url: "https://lllunaplay.github.io/lllunaplay.github.bundang/graduation/",
+        btn: "졸업 영상 메이커 열기"
+      },
+      {
+        name: "AI 알림장·관찰일지·문서 작성",
+        status: "soon",
+        label: "준비 중",
+        desc: "키워드만 넣으면 연령과 상황에 맞는 알림장·발달평가 초안을 써 주는 도구예요.",
+        prompt: "루나놀이터 플랫폼의 '루나 AI'에 들어갈 알림장·관찰일지 자동 작성 도구 만들어줘."
+      }
+    ]
+  },
+  tools: {
+    title: "루나 업무도구",
+    sub: "일정·학급·행사 관리",
+    items: [
+      {
+        name: "선생님 노트 2027 (노션 템플릿)",
+        status: "live",
+        label: "운영 중",
+        desc: "연간·월간 일정, 영유아 정보, 관찰·학부모 상담 기록을 하나로 정리하는 교사용 노션 노트예요.",
+        url: "https://www.notion.so/40ac7d73acdc81129756e6b2ff868c96",
+        btn: "선생님 노트 열기"
+      },
+      {
+        name: "학급·행사 체크리스트",
+        status: "soon",
+        label: "준비 중",
+        desc: "견학·생일잔치·학부모 상담 등 월별 행사 준비물과 체크리스트를 관리해요.",
+        prompt: "루나놀이터 플랫폼의 '루나 업무도구'에 행사 체크리스트 기능 만들어줘."
+      }
+    ]
+  },
+  career: {
+    title: "루나 커리어",
+    sub: "채용·교사 교육",
+    items: [
+      {
+        name: "전국 유아·보육·돌봄 채용 공고 한눈에",
+        status: "live",
+        label: "운영 중",
+        desc: "전국 17개 시·도 유치원·어린이집·육아종합지원센터·돌봄 채용 공고를 2시간마다 자동 업데이트해요.",
+        url: "https://lllunaplay.github.io/lllunaplay.github.bundang/lunajobs/",
+        btn: "채용 공고 열기"
+      },
+      {
+        name: "교사 교육·자기소개서·면접 가이드",
+        status: "soon",
+        label: "준비 중",
+        desc: "이직·신규 임용을 준비하는 선생님을 위한 면접 질문과 포트폴리오 가이드예요.",
+        prompt: "루나놀이터 플랫폼의 '루나 커리어'에 교사 자소서·면접 가이드 추가해줘."
+      }
+    ]
+  },
+  studio: {
+    title: "루나 제작소",
+    sub: "분할인쇄·교구 제작",
+    items: [
+      {
+        name: "A4 분할인쇄·대형 포스터 제작기",
+        status: "soon",
+        label: "준비 중",
+        desc: "환경판·현수막용 큰 이미지를 A4 여러 장으로 자동 분할해 바로 인쇄할 수 있게 해 줘요.",
+        prompt: "루나놀이터 플랫폼의 '루나 제작소'에 A4 분할인쇄 도구 만들어줘."
+      },
+      {
+        name: "이름표·라벨·교구 도안 생성",
+        status: "soon",
+        label: "준비 중",
+        desc: "반 원아 명단을 넣으면 사물함 이름표와 교구 라벨을 한 번에 뽑아 줘요.",
+        prompt: "루나놀이터 플랫폼의 '루나 제작소'에 원아 이름표 자동 제작기 만들어줘."
+      }
+    ]
+  },
+  class: {
+    title: "루나 클래스",
+    sub: "전자책·강의·자기계발",
+    items: [
+      {
+        name: "전자책·실무 VOD 강의",
+        status: "soon",
+        label: "준비 중",
+        desc: "유치원·어린이집 실무 노하우와 교사 부수입·자기계발 콘텐츠가 올라올 공간이에요.",
+        prompt: "루나놀이터 플랫폼의 '루나 클래스' 페이지 구성 같이 잡자."
+      }
+    ]
+  }
+};
+
+const backdrop = document.getElementById("backdrop");
+const sheetTitle = document.getElementById("sheetTitle");
+const sheetSub = document.getElementById("sheetSub");
+const sheetIco = document.getElementById("sheetIco");
+const sheetList = document.getElementById("sheetList");
+const closeBtn = document.getElementById("closeBtn");
+
+function openCategory(key, cardEl) {
+  const cat = CATEGORIES[key];
+  if (!cat) return;
+  sheetTitle.textContent = cat.title;
+  sheetSub.textContent = cat.sub;
+  const svg = cardEl.querySelector(".card-ico");
+  sheetIco.innerHTML = svg ? svg.outerHTML.replace("card-ico", "sheet-ico") : "";
+  sheetList.innerHTML = "";
+
+  cat.items.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "item";
+
+    const head = document.createElement("div");
+    head.className = "item-head";
+    const name = document.createElement("div");
+    name.className = "item-name";
+    name.textContent = item.name;
+    const tag = document.createElement("span");
+    tag.className = "tag " + item.status;
+    tag.textContent = item.label;
+    head.append(name, tag);
+
+    const desc = document.createElement("p");
+    desc.className = "item-desc";
+    desc.textContent = item.desc;
+
+    box.append(head, desc);
+
+    const actions = document.createElement("div");
+    actions.className = "item-actions";
+    if (item.url) {
+      const a = document.createElement("a");
+      a.className = "btn btn-primary";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = item.btn || "열기";
+      actions.appendChild(a);
+    }
+    if (actions.children.length) box.appendChild(actions);
+    sheetList.appendChild(box);
+  });
+
+  backdrop.hidden = false;
+  document.body.classList.add("modal-open");
+}
+
+function closeSheet() {
+  backdrop.hidden = true;
+  document.body.classList.remove("modal-open");
+}
+
+document.querySelectorAll(".card[data-cat]").forEach(card => {
+  card.addEventListener("click", () => openCategory(card.dataset.cat, card));
+});
+closeBtn.addEventListener("click", closeSheet);
+backdrop.addEventListener("click", e => {
+  if (e.target === backdrop) closeSheet();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !backdrop.hidden) closeSheet();
+});
+</script>
+</body>
+</html>
