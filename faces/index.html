@@ -237,7 +237,7 @@ input[type=file]::file-selector-button{
 .mask-opts .seg{grid-auto-flow:column;grid-auto-columns:auto;width:auto}
 .mask-opts .seg button{padding:0 12px}
 .sticker-select{width:auto;min-width:110px;min-height:44px;font-size:12.5px;font-weight:700}
-.toolbar .zipbtn{width:100%}
+.toolbar .zipbtn{width:100%;white-space:normal;line-height:1.35;padding-top:9px;padding-bottom:9px;text-align:center}
 @media (min-width:640px){.toolbar .zipbtn{width:auto;min-width:260px}}
 .toolbar .mini b{color:var(--ink-2)}
 
@@ -269,6 +269,18 @@ input[type=file]::file-selector-button{
 }
 .chip[aria-pressed="true"]{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-ink)}
 .chip:active{transform:scale(.97)}
+.chip .chip-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"] .chip-n{background:rgba(251,244,232,.22);color:var(--active-ink)}
+
+/* 정리 기준(전체/월별/분기별) & 기간 선택 */
+.tools-head{margin-top:12px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel-bg);display:grid;gap:10px}
+.basis-row{display:grid;gap:6px}
+.basis-row .seg{grid-auto-columns:1fr}
+.basis-hint{font-size:11.5px;line-height:1.45;font-weight:600;color:var(--quiet)}
+.period-row{display:grid;gap:6px;padding-top:10px;border-top:1px dashed var(--line)}
+.period-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.period-title{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.pdate{font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.4;font-variant-numeric:tabular-nums}
 .phint{font-size:11.5px;line-height:1.45;font-weight:600;color:var(--warn);background:var(--warn-bg);padding:7px 9px;border-radius:10px}
 
 .empty{padding:30px 16px;text-align:center;display:grid;justify-items:center;gap:6px;color:var(--quiet)}
@@ -418,7 +430,7 @@ input[type=file]::file-selector-button{
         <span class="step-num" aria-hidden="true">3</span>
         <div>
           <h2 id="step3Title">확인 · 가리기 · 다운로드</h2>
-          <p class="desc">놓친 얼굴은 직접 지정하고, 다른 아이 얼굴은 가려서 아이별 ZIP으로 받으세요.</p>
+          <p class="desc">놓친 얼굴은 직접 지정하고, 다른 아이 얼굴은 가려서 아이별·월별·분기별 ZIP으로 받으세요.</p>
         </div>
       </div>
       <div class="step-body">
@@ -434,6 +446,25 @@ input[type=file]::file-selector-button{
             <output class="sens-val" id="thresholdVal" for="threshold">0.52</output>
           </div>
           <p class="mini">값이 작을수록 닮은 얼굴만(엄격), 클수록 넓게 인식해요. 아이를 너무 많이 놓치면 조금 올려 보세요.</p>
+        </div>
+
+        <div class="tools-head" id="toolsHead">
+          <div class="basis-row">
+            <span class="period-title" id="basisLabel">정리 기준</span>
+            <div class="seg" id="basisSeg" role="group" aria-label="정리 기준 (전체 / 월별 / 분기별)">
+              <button type="button" data-basis="none" aria-pressed="true">전체</button>
+              <button type="button" data-basis="month" aria-pressed="false">월별</button>
+              <button type="button" data-basis="quarter" aria-pressed="false">분기별</button>
+            </div>
+            <p class="basis-hint" id="basisHint">아이별 탭으로 보기 · ZIP은 아이 이름 폴더로 정리돼요.</p>
+          </div>
+          <div class="period-row" id="periodRow" hidden>
+            <div class="period-head">
+              <span class="period-title" id="periodLabel">촬영 월 선택</span>
+              <span class="basis-hint" id="periodHint"></span>
+            </div>
+            <div class="chips" id="periodChips" role="group" aria-label="기간 선택"></div>
+          </div>
         </div>
 
         <div class="tabs-wrap">
@@ -459,6 +490,7 @@ input[type=file]::file-selector-button{
         <li>각 얼굴 아래에서 이름을 바꿀 수 있고, 사진에 놓친 아이는 <b>＋ 이름</b> 칩으로 추가할 수 있어요.</li>
         <li>활동 사진은 저장되지 않아요. 페이지를 새로고침하면 사진은 다시 올려야 하지만, 등록한 원아는 그대로 남아 있어요.</li>
         <li>가리기를 켜면 미리보기·개별 저장·ZIP 모두 다른 아이 얼굴이 가려진 상태로 만들어져요.</li>
+        <li><b>정리 기준</b>을 <b>월별</b>·<b>분기별</b>로 바꾸면 촬영일 기준으로 사진을 모아 보고, ZIP도 <b>아이 이름/촬영 월</b>(예: 2026-12) 또는 <b>아이 이름/분기</b>(예: 2026-4분기) 폴더로 정리돼요. 사진에 촬영일 정보(EXIF)가 없으면 파일 날짜를 기준으로 해요.</li>
       </ul>
     </section>
   </main>
@@ -496,6 +528,8 @@ input[type=file]::file-selector-button{
     sticker: '🐻',
     maskOn: {},
     activeTab: 'all',
+    groupBy: 'none',
+    periodKey: null,
     zipBusy: false
   };
 
@@ -510,6 +544,203 @@ input[type=file]::file-selector-button{
 
   function $(sel, root){ return (root || document).querySelector(sel); }
   function uid(p){ return (p || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+  /* ───────────── 촬영일(EXIF) & 기간 유틸 ───────────── */
+  var EXIF_SCAN_BYTES = 262144;
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function monthKeyOf(ts){ var d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
+  function quarterKeyOf(ts){ var d = new Date(ts); return d.getFullYear() + '-Q' + (Math.floor(d.getMonth() / 3) + 1); }
+  function quarterFolder(qk){
+    var m = String(qk || '').match(/^(\d{4})-Q(\d)$/);
+    return m ? (m[1] + '-' + m[2] + '분기') : '날짜없음';
+  }
+  function monthLabel(mk){
+    var m = String(mk || '').match(/^(\d{4})-(\d{2})$/);
+    return m ? (m[1] + '년 ' + parseInt(m[2], 10) + '월') : String(mk || '');
+  }
+  function quarterLabel(qk){
+    var m = String(qk || '').match(/^(\d{4})-Q(\d)$/);
+    if (!m) return String(qk || '');
+    var q = parseInt(m[2], 10);
+    return m[1] + '년 ' + q + '분기 (' + ((q - 1) * 3 + 1) + '~' + (q * 3) + '월)';
+  }
+  function formatDate(ts){
+    if (!ts || !isFinite(ts)) return '';
+    var d = new Date(ts);
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+
+  /* JPEG APP1(EXIF)에서 촬영일만 가볍게 읽어요. 외부 라이브러리 없음. */
+  function readAscii(dv, start, count){
+    var s = '';
+    for (var i = 0; i < count; i++){
+      var c = dv.getUint8(start + i);
+      if (c === 0) break;
+      s += String.fromCharCode(c);
+    }
+    return s;
+  }
+  function parseExifDateString(s){
+    var m = String(s || '').match(/^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3], h = +m[4], mi = +m[5], sec = +m[6];
+    if (y < 1900 || y > 2200 || mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59 || sec > 60) return null;
+    var ts = new Date(y, mo - 1, d, h, mi, sec).getTime();
+    return isFinite(ts) ? ts : null;
+  }
+  function readTiffIfd(dv, tiffStart, ifdOffset, end, le, out){
+    var p = tiffStart + ifdOffset;
+    if (p + 2 > end) return;
+    var n = dv.getUint16(p, le);
+    for (var i = 0; i < n; i++){
+      var e = p + 2 + i * 12;
+      if (e + 12 > end) break;
+      var tag = dv.getUint16(e, le);
+      var type = dv.getUint16(e + 2, le);
+      var count = dv.getUint32(e + 4, le);
+      if (tag === 0x8769 && type === 4 && count === 1){
+        out.exifIfd = dv.getUint32(e + 8, le);
+      } else if ((tag === 0x9003 || tag === 0x9004 || tag === 0x0132) && type === 2 && count > 0){
+        var s = '';
+        if (count <= 4){
+          s = readAscii(dv, e + 8, count);
+        } else {
+          var vo = tiffStart + dv.getUint32(e + 8, le);
+          if (vo + count <= end) s = readAscii(dv, vo, count);
+        }
+        if (s) out[tag] = s;
+      }
+    }
+  }
+  function readExifTiffDate(dv, tiffStart, end){
+    if (tiffStart + 8 > end) return null;
+    var bo = dv.getUint16(tiffStart);
+    var le;
+    if (bo === 0x4949) le = true;        // "II" (리틀 엔디언)
+    else if (bo === 0x4D4D) le = false;  // "MM" (빅 엔디언)
+    else return null;
+    if (dv.getUint16(tiffStart + 2, le) !== 0x002A) return null;
+    var ifd0 = dv.getUint32(tiffStart + 4, le);
+    if (ifd0 < 8 || tiffStart + ifd0 >= end) return null;
+    var root = {};
+    readTiffIfd(dv, tiffStart, ifd0, end, le, root);
+    if (root.exifIfd && root.exifIfd > 0 && tiffStart + root.exifIfd < end){
+      var sub = {};
+      readTiffIfd(dv, tiffStart, root.exifIfd, end, le, sub);
+      var t1 = parseExifDateString(sub[0x9003]); // DateTimeOriginal 우선
+      if (t1) return t1;
+      var t2 = parseExifDateString(sub[0x9004]); // CreateDate
+      if (t2) return t2;
+    }
+    return parseExifDateString(root[0x0132]) || null; // DateTime
+  }
+  function parseExifFromJpegBuffer(buf){
+    try {
+      var dv = new DataView(buf);
+      var len = dv.byteLength;
+      if (len < 4 || dv.getUint16(0) !== 0xFFD8) return null;
+      var off = 2;
+      while (off + 4 <= len){
+        if (dv.getUint8(off) !== 0xFF){ off++; continue; }
+        var marker = dv.getUint8(off + 1);
+        if (marker === 0xFF){ off++; continue; }
+        if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)){ off += 2; continue; }
+        if (marker === 0xDA || marker === 0xD9) break; // SOS / EOI
+        var segLen = dv.getUint16(off + 2);
+        if (segLen < 2) break;
+        var dataStart = off + 4;
+        if (marker === 0xE1 && segLen >= 8 && dataStart + 6 <= len){
+          if (dv.getUint32(dataStart) === 0x45786966 && dv.getUint16(dataStart + 4) === 0x0000){
+            var t = readExifTiffDate(dv, dataStart + 6, Math.min(len, off + 2 + segLen));
+            if (t) return t;
+          }
+        }
+        off += 2 + segLen;
+      }
+    } catch(e){ /* EXIF가 망가진 사진은 파일 날짜로 대체 */ }
+    return null;
+  }
+  async function readPhotoTakenAt(file){
+    var ts = null;
+    var isJpeg = file && ((file.type === 'image/jpeg') || /\.(jpe?g)$/i.test(file.name || ''));
+    if (isJpeg && file.slice){
+      try {
+        var size = Math.min(file.size || EXIF_SCAN_BYTES, EXIF_SCAN_BYTES);
+        var buf = await file.slice(0, size).arrayBuffer();
+        ts = parseExifFromJpegBuffer(buf);
+      } catch(e){ /* ignore */ }
+    }
+    if (ts) return { takenAt: ts, dateSource: 'exif' };
+    var lm = file && file.lastModified;
+    if (!lm || !isFinite(lm) || lm <= 0) lm = Date.now();
+    return { takenAt: lm, dateSource: 'modified' };
+  }
+
+  function stripExt(name){
+    var s = String(name || '사진');
+    var i = s.lastIndexOf('.');
+    return i > 0 ? s.slice(0, i) : s;
+  }
+  function getExt(name){
+    var m = String(name || '').match(/\.([A-Za-z0-9]+)$/);
+    return m ? m[1].toLowerCase() : 'jpg';
+  }
+  function sanitizeName(s){
+    return String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').trim().slice(0, 40) || '사진';
+  }
+
+  /* ZIP 안의 폴더 경로 정하기 */
+  function zipPeriodFolder(photo, groupBy){
+    if (groupBy === 'month') return (photo && photo.monthKey) ? photo.monthKey : '날짜없음';
+    if (groupBy === 'quarter') return quarterFolder(photo ? photo.quarterKey : '');
+    return '';
+  }
+  function zipPlanFor(photo, opt){
+    var ext = getExt(photo.fileName);
+    var stem = stripExt(photo.fileName);
+    var grouped = opt.groupBy === 'month' || opt.groupBy === 'quarter';
+    var per = zipPeriodFolder(photo, opt.groupBy);
+    if (opt.kind === 'child'){
+      var cn = sanitizeName(opt.childName);
+      return [{
+        path: grouped ? (cn + '/' + per + '/' + stem + '.jpg') : (cn + '_' + stem + '.jpg'),
+        masked: true
+      }];
+    }
+    if (opt.kind === 'unclassified'){
+      return [{
+        path: grouped ? ('미분류/' + per + '/' + stem + '.' + ext) : (stem + '.' + ext),
+        masked: false
+      }];
+    }
+    var ids = (opt.belongsIds || []).filter(function(id){ return opt.childNameById && opt.childNameById[id]; });
+    if (!ids.length){
+      return [{
+        path: (grouped ? ('미분류/' + per + '/') : '미분류/') + stem + '.' + ext,
+        masked: false
+      }];
+    }
+    return ids.map(function(id){
+      return {
+        path: sanitizeName(opt.childNameById[id]) + '/' + (grouped ? (per + '/') : '') + stem + '.' + ext,
+        masked: false
+      };
+    });
+  }
+  function uniqueZipPath(path, used){
+    var finalPath = path;
+    if (used[finalPath.toLowerCase()]){
+      var dot = path.lastIndexOf('.');
+      var slash = path.lastIndexOf('/');
+      var base = dot > slash ? path.slice(0, dot) : path;
+      var ext = dot > slash ? path.slice(dot) : '';
+      var k = 2;
+      do { finalPath = base + ' (' + k + ')' + ext; k++; } while (used[finalPath.toLowerCase()]);
+    }
+    used[finalPath.toLowerCase()] = true;
+    return finalPath;
+  }
 
   /* ───────────── 토스트 ───────────── */
   function toast(msg){
@@ -554,6 +785,7 @@ input[type=file]::file-selector-button{
         if (s.detMode === 'tiny' || s.detMode === 'ssd') state.detMode = s.detMode;
         if (s.maskMode === 'blur' || s.maskMode === 'mosaic' || s.maskMode === 'sticker') state.maskMode = s.maskMode;
         if (typeof s.sticker === 'string' && STICKERS[s.sticker]) state.sticker = s.sticker;
+        if (s.groupBy === 'none' || s.groupBy === 'month' || s.groupBy === 'quarter') state.groupBy = s.groupBy;
       }
     } catch(e){ console.warn('설정을 불러오지 못했어요.', e); }
   }
@@ -570,7 +802,7 @@ input[type=file]::file-selector-button{
   function saveSettings(){
     try {
       localStorage.setItem(LS_SETTINGS, JSON.stringify({
-        threshold: state.threshold, detMode: state.detMode, maskMode: state.maskMode, sticker: state.sticker
+        threshold: state.threshold, detMode: state.detMode, maskMode: state.maskMode, sticker: state.sticker, groupBy: state.groupBy
       }));
     } catch(e){}
   }
@@ -817,11 +1049,12 @@ input[type=file]::file-selector-button{
     }
     return anyUnassigned || !anyAssigned;
   }
-  function computeCounts(){
+  function computeCounts(list){
+    list = list || state.photos;
     var child = {};
     var unclassified = 0;
-    for (var i = 0; i < state.photos.length; i++){
-      var p = state.photos[i];
+    for (var i = 0; i < list.length; i++){
+      var p = list[i];
       var s = photoChildren(p);
       s.forEach(function(id){ child[id] = (child[id] || 0) + 1; });
       if (isUnclassified(p)) unclassified++;
@@ -974,18 +1207,6 @@ input[type=file]::file-selector-button{
   }
 
   /* ───────────── 활동 사진 추가 & 분석 ───────────── */
-  function stripExt(name){
-    var s = String(name || '사진');
-    var i = s.lastIndexOf('.');
-    return i > 0 ? s.slice(0, i) : s;
-  }
-  function getExt(name){
-    var m = String(name || '').match(/\.([A-Za-z0-9]+)$/);
-    return m ? m[1].toLowerCase() : 'jpg';
-  }
-  function sanitizeName(s){
-    return String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').trim().slice(0, 40) || '사진';
-  }
   function fileKey(f){ return [f.name || '', f.size || 0, f.lastModified || 0].join('|'); }
 
   async function addPhotos(fileList){
@@ -1012,6 +1233,7 @@ input[type=file]::file-selector-button{
     var newPhotos = [];
     for (var i = 0; i < fresh.length; i++){
       var file = fresh[i];
+      var taken = await readPhotoTakenAt(file);
       var photo = {
         id: uid('p'),
         fileName: file.name || ('사진_' + (state.photos.length + 1) + '.jpg'),
@@ -1019,7 +1241,11 @@ input[type=file]::file-selector-button{
         blob: null,
         status: 'pending',
         faces: [],
-        extraChildIds: []
+        extraChildIds: [],
+        takenAt: taken.takenAt,
+        dateSource: taken.dateSource,
+        monthKey: monthKeyOf(taken.takenAt),
+        quarterKey: quarterKeyOf(taken.takenAt)
       };
       try {
         photo.blob = await makeWorkBlob(file);
@@ -1166,6 +1392,7 @@ input[type=file]::file-selector-button{
   }
   function clearPhotos(){
     state.photos = [];
+    state.periodKey = null;
     if (state.activeTab === 'unclassified' || String(state.activeTab).indexOf('child:') === 0) state.activeTab = 'all';
     renderPhotoSummary();
     updateAnalyzeProgress();
@@ -1193,19 +1420,110 @@ input[type=file]::file-selector-button{
     if (tab === 'unclassified') return { kind: 'unclassified' };
     return { kind: 'all' };
   }
+  /* 정리 기준(전체 / 월별 / 분기별) · 기간 선택 */
+  function basisActive(){ return state.groupBy === 'month' || state.groupBy === 'quarter'; }
+  function basisName(){ return state.groupBy === 'month' ? '월별' : '분기별'; }
+  function periodShort(){
+    if (!basisActive() || !state.periodKey) return '';
+    return state.groupBy === 'month' ? state.periodKey : quarterFolder(state.periodKey);
+  }
+  function periodDisplayName(){
+    if (!basisActive() || !state.periodKey) return '';
+    return state.groupBy === 'month' ? monthLabel(state.periodKey) : quarterLabel(state.periodKey);
+  }
+  function periodTag(){
+    if (state.groupBy === 'month') return state.periodKey || '월별';
+    if (state.groupBy === 'quarter') return state.periodKey ? quarterFolder(state.periodKey) : '분기별';
+    return '';
+  }
+  function filteredPhotos(){
+    if (!basisActive() || !state.periodKey) return state.photos;
+    var key = state.groupBy === 'month' ? 'monthKey' : 'quarterKey';
+    return state.photos.filter(function(p){ return p[key] === state.periodKey; });
+  }
+  function availablePeriods(){
+    var map = {};
+    state.photos.forEach(function(p){
+      var k = state.groupBy === 'month' ? p.monthKey : p.quarterKey;
+      if (!k) return;
+      if (!map[k]) map[k] = { key: k, n: 0 };
+      map[k].n++;
+    });
+    return Object.keys(map).sort().reverse().map(function(k){ return map[k]; });
+  }
+  function applyBasisUi(){
+    var seg = $('#basisSeg');
+    if (seg){
+      Array.prototype.forEach.call(seg.querySelectorAll('button'), function(b){
+        b.setAttribute('aria-pressed', b.dataset.basis === state.groupBy ? 'true' : 'false');
+      });
+    }
+    var hint = $('#basisHint');
+    if (hint){
+      if (state.groupBy === 'month') hint.textContent = '촬영 월별로 모아 보기 · ZIP은 아이 이름/월 폴더로 정리돼요.';
+      else if (state.groupBy === 'quarter') hint.textContent = '분기별로 모아 보기 · ZIP은 아이 이름/분기 폴더로 정리돼요.';
+      else hint.textContent = '아이별 탭으로 보기 · ZIP은 아이 이름 폴더로 정리돼요.';
+    }
+  }
+  function makePeriodChip(key, label, count){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.period = key || '';
+    b.setAttribute('aria-pressed', (state.periodKey || null) === key ? 'true' : 'false');
+    var t = document.createElement('span'); t.textContent = label;
+    var c = document.createElement('span'); c.className = 'chip-n'; c.textContent = count;
+    b.appendChild(t); b.appendChild(c);
+    b.addEventListener('click', function(){
+      if ((state.periodKey || null) === key) return;
+      state.periodKey = key;
+      renderPeriodRow(); renderTabs(); renderToolbar(); renderGrid();
+    });
+    return b;
+  }
+  function renderPeriodRow(){
+    var row = $('#periodRow');
+    if (!row) return;
+    var active = basisActive() && state.photos.length > 0;
+    row.hidden = !active;
+    if (!active){ state.periodKey = null; return; }
+    var periods = availablePeriods();
+    if (state.periodKey && !periods.some(function(p){ return p.key === state.periodKey; })) state.periodKey = null;
+    $('#periodLabel').textContent = state.groupBy === 'month' ? '촬영 월 선택' : '분기 선택';
+    var chips = $('#periodChips');
+    chips.innerHTML = '';
+    chips.appendChild(makePeriodChip(null, '전체 기간', state.photos.length));
+    periods.forEach(function(p){
+      chips.appendChild(makePeriodChip(p.key, state.groupBy === 'month' ? monthLabel(p.key) : quarterLabel(p.key), p.n));
+    });
+    var ph = $('#periodHint');
+    if (ph){
+      var ex = periods.length ? (state.groupBy === 'month' ? periods[0].key : quarterFolder(periods[0].key)) : (state.groupBy === 'month' ? '2026-12' : '2026-4분기');
+      ph.textContent = '예) 아이이름/' + ex + '/사진.jpg';
+    }
+  }
+  function setGroupBy(mode){
+    if (state.groupBy === mode) return;
+    state.groupBy = mode;
+    state.periodKey = null;
+    saveSettings();
+    applyBasisUi();
+    refreshResults();
+  }
+
   function photosForTab(tab){
+    var base = filteredPhotos();
     if (String(tab).indexOf('child:') === 0){
       var cid = tab.slice(6);
-      return state.photos.filter(function(p){ return photoChildren(p).has(cid); });
+      return base.filter(function(p){ return photoChildren(p).has(cid); });
     }
-    if (tab === 'unclassified') return state.photos.filter(isUnclassified);
-    return state.photos;
+    if (tab === 'unclassified') return base.filter(isUnclassified);
+    return base;
   }
   function renderTabs(){
     var box = $('#resultTabs');
     box.innerHTML = '';
-    var counts = computeCounts();
-    var items = [{ id: 'all', label: '전체', n: state.photos.length, icon: '🗂' }];
+    var filtered = filteredPhotos();
+    var counts = computeCounts(filtered);
+    var items = [{ id: 'all', label: '전체', n: filtered.length, icon: '🗂' }];
     state.children.forEach(function(c){
       items.push({ id: 'child:' + c.id, label: c.name, n: counts.child[c.id] || 0, icon: '👧' });
     });
@@ -1227,6 +1545,26 @@ input[type=file]::file-selector-button{
       });
       box.appendChild(b);
     });
+  }
+
+  function zipFolderSuffix(isChild){
+    if (basisActive()){
+      return ' · ' + basisName() + ' 폴더' + (state.periodKey ? ' (' + periodShort() + ')' : '');
+    }
+    return isChild ? '' : ' (원본 그대로)';
+  }
+  function zipPlanNote(isChild, childName){
+    if (!basisActive()) return '';
+    var name = isChild ? sanitizeName(childName) : '아이이름';
+    var ex = state.groupBy === 'month' ? (state.periodKey || '2026-12') : (state.periodKey ? quarterFolder(state.periodKey) : '2026-4분기');
+    var scope = state.periodKey ? periodDisplayName() + ' 사진만 담아요' : '전체 기간을 담아요';
+    return '📁 정리 방식: ' + basisName() + ' 폴더 · ' + scope + ' · 예) ' + name + '/' + ex + '/사진.jpg';
+  }
+  function appendZipNote(bar, isChild, childName){
+    var note = zipPlanNote(isChild, childName);
+    if (!note) return;
+    var np = document.createElement('p'); np.className = 'mini zip-note'; np.textContent = note;
+    bar.appendChild(np);
   }
 
   function renderToolbar(){
@@ -1283,10 +1621,11 @@ input[type=file]::file-selector-button{
 
       var zip = document.createElement('button');
       zip.type = 'button'; zip.className = 'btn primary zipbtn'; zip.id = 'zipBtn';
-      zip.textContent = '⬇ ' + info.child.name + ' 사진 ' + list.length + '장 ZIP으로 받기';
+      zip.textContent = '⬇ ' + info.child.name + ' 사진 ' + list.length + '장 ZIP으로 받기' + zipFolderSuffix(true);
       zip.disabled = list.length === 0 || state.zipBusy;
       zip.addEventListener('click', function(){ exportZip(); });
       bar.appendChild(zip);
+      appendZipNote(bar, true, info.child.name);
 
       var hint = document.createElement('p'); hint.className = 'mini';
       hint.innerHTML = on
@@ -1296,24 +1635,28 @@ input[type=file]::file-selector-button{
     } else if (info.kind === 'unclassified'){
       var zip2 = document.createElement('button');
       zip2.type = 'button'; zip2.className = 'btn primary zipbtn'; zip2.id = 'zipBtn';
-      zip2.textContent = '⬇ 미분류 사진 ' + list.length + '장 ZIP으로 받기 (원본 그대로)';
+      zip2.textContent = '⬇ 미분류 사진 ' + list.length + '장 ZIP으로 받기' + zipFolderSuffix(false);
       zip2.disabled = list.length === 0 || state.zipBusy;
       zip2.addEventListener('click', function(){ exportZip(); });
       bar.appendChild(zip2);
+      appendZipNote(bar, false, '');
       var h2 = document.createElement('p'); h2.className = 'mini';
       h2.textContent = '아직 이름을 못 붙인 얼굴이 있거나 얼굴을 찾지 못한 사진이에요. 사진 속 얼굴 아래에서 이름을 직접 골라 주세요.';
       bar.appendChild(h2);
     } else {
       var zip3 = document.createElement('button');
       zip3.type = 'button'; zip3.className = 'btn primary zipbtn'; zip3.id = 'zipBtn';
-      zip3.textContent = '⬇ 전체 사진 ' + list.length + '장 ZIP으로 받기 (원본 그대로)';
+      zip3.textContent = '⬇ 전체 사진 ' + list.length + '장 ZIP으로 받기' + zipFolderSuffix(false);
       zip3.disabled = list.length === 0 || state.zipBusy;
       zip3.addEventListener('click', function(){ exportZip(); });
       bar.appendChild(zip3);
+      appendZipNote(bar, false, '');
       var h3 = document.createElement('p'); h3.className = 'mini';
-      h3.textContent = state.children.length
-        ? '아이별로 이름을 붙이고 다른 얼굴을 가리려면 아이 이름 탭을 눌러 주세요.'
-        : '먼저 1단계에서 원아를 등록하면 사진 속 얼굴에 이름이 자동으로 붙어요.';
+      h3.textContent = basisActive()
+        ? 'ZIP을 받으면 아이 이름 → ' + basisName() + ' 폴더로 차곡차곡 담겨요. 다른 얼굴을 가려 저장하려면 아이 이름 탭을 눌러 주세요.'
+        : (state.children.length
+          ? 'ZIP을 받으면 아이 이름 폴더로 정리돼요(이름 없는 사진은 미분류 폴더). 다른 얼굴을 가리려면 아이 이름 탭을 눌러 주세요.'
+          : '먼저 1단계에서 원아를 등록하면 사진 속 얼굴에 이름이 자동으로 붙어요. ZIP은 아이 이름 폴더(이름 없는 사진은 미분류 폴더)로 정리돼요.');
       bar.appendChild(h3);
     }
   }
@@ -1363,13 +1706,20 @@ input[type=file]::file-selector-button{
     }
     if (!list.length){
       empty.hidden = false;
-      if (info.kind === 'child'){
+      var pName = periodDisplayName();
+      if (basisActive() && state.periodKey && !filteredPhotos().length){
+        $('#emptyIco').textContent = '📅';
+        $('#emptyTitle').textContent = '선택한 기간에 사진이 없어요';
+        $('#emptyDesc').textContent = '다른 ' + (state.groupBy === 'month' ? '월' : '분기') + '을 고르거나 「전체 기간」을 눌러 주세요.';
+      } else if (info.kind === 'child'){
         $('#emptyIco').textContent = '🔎';
-        $('#emptyTitle').textContent = info.child.name + '가 나온 사진이 아직 없어요';
-        $('#emptyDesc').textContent = '전체 탭에서 사진 속 얼굴 아래 이름을 직접 골라 주거나, 민감도를 조금 올려 보세요.';
+        $('#emptyTitle').textContent = info.child.name + '가 나온 사진이 아직 없어요' + (pName ? ' (' + pName + ')' : '');
+        $('#emptyDesc').textContent = pName
+          ? '다른 기간을 고르거나 「전체 기간」을 눌러 보세요.'
+          : '전체 탭에서 사진 속 얼굴 아래 이름을 직접 골라 주거나, 민감도를 조금 올려 보세요.';
       } else if (info.kind === 'unclassified'){
         $('#emptyIco').textContent = '🎉';
-        $('#emptyTitle').textContent = '모든 얼굴에 이름이 붙었어요';
+        $('#emptyTitle').textContent = pName ? (pName + '에는 미분류 사진이 없어요') : '모든 얼굴에 이름이 붙었어요';
         $('#emptyDesc').textContent = '빠뜨린 아이가 없는지 아이별 탭에서 한 번 더 확인해 주세요.';
       } else {
         $('#emptyIco').textContent = '📷';
@@ -1432,6 +1782,15 @@ input[type=file]::file-selector-button{
     });
     meta.appendChild(nm); meta.appendChild(saveBtn);
     card.appendChild(meta);
+
+    if (photo.takenAt){
+      var dtEl = document.createElement('p'); dtEl.className = 'pdate';
+      dtEl.textContent = '📅 ' + formatDate(photo.takenAt) + (photo.dateSource === 'exif' ? ' 촬영' : ' (파일 날짜)');
+      dtEl.title = photo.dateSource === 'exif'
+        ? '사진에 기록된 촬영일(EXIF)'
+        : '사진에 촬영일 정보(EXIF)가 없어 파일 날짜를 기준으로 했어요.';
+      card.appendChild(dtEl);
+    }
 
     var st = document.createElement('p'); st.className = 'pstatus';
     var faces = photo.faces || [];
@@ -1579,6 +1938,7 @@ input[type=file]::file-selector-button{
     renderTabs(); renderToolbar(); renderGrid();
   }
   function refreshResults(){
+    renderPeriodRow();
     renderTabs(); renderToolbar(); renderGrid();
   }
   function scheduleResultRender(){
@@ -1637,6 +1997,8 @@ input[type=file]::file-selector-button{
       var isChild = info.kind === 'child';
       var cid = isChild ? info.child.id : null;
       var mask = isChild && !!state.maskOn[cid];
+      var nameById = {};
+      state.children.forEach(function(c){ nameById[c.id] = c.name; });
       for (var i = 0; i < list.length; i++){
         var photo = list[i];
         if (btn){
@@ -1644,30 +2006,44 @@ input[type=file]::file-selector-button{
           btn.disabled = true;
         }
         await new Promise(function(r){ setTimeout(r, 0); });
-        var base, ext, blob;
-        if (isChild){
-          blob = await renderExportBlob(photo, mask ? { childId: cid, mode: state.maskMode, sticker: state.sticker } : null);
-          base = sanitizeName(info.child.name) + '_' + stripExt(photo.fileName);
-          ext = 'jpg';
-        } else {
-          blob = photo.originalFile;
-          base = stripExt(photo.fileName);
-          ext = getExt(photo.fileName);
+        var belongsIds = [];
+        photoChildren(photo).forEach(function(id){ belongsIds.push(id); });
+        var plan = zipPlanFor(photo, {
+          kind: info.kind,
+          childId: cid,
+          childName: isChild ? info.child.name : '',
+          groupBy: state.groupBy,
+          belongsIds: belongsIds,
+          childNameById: nameById
+        });
+        for (var j = 0; j < plan.length; j++){
+          var item = plan[j];
+          var blob;
+          if (item.masked){
+            blob = await renderExportBlob(photo, mask ? { childId: cid, mode: state.maskMode, sticker: state.sticker } : null);
+          } else {
+            blob = photo.originalFile || photo.blob;
+          }
+          if (!blob) continue;
+          zip.file(uniqueZipPath(item.path, used), blob);
         }
-        var finalName = base + '.' + ext;
-        var k = 1;
-        while (used[finalName.toLowerCase()]){ k++; finalName = base + ' (' + k + ').' + ext; }
-        used[finalName.toLowerCase()] = true;
-        zip.file(finalName, blob);
       }
       var zipBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' }, function(meta){
         if (btn) btn.textContent = 'ZIP 만드는 중… (' + Math.round(meta.percent) + '%)';
       });
-      var zipName = isChild
-        ? sanitizeName(info.child.name) + '_사진_' + todayStr() + '.zip'
-        : (info.kind === 'unclassified' ? '미분류_사진_' + todayStr() + '.zip' : '전체_사진_' + todayStr() + '.zip');
+      var parts;
+      if (isChild) parts = [sanitizeName(info.child.name)];
+      else if (info.kind === 'unclassified') parts = ['미분류'];
+      else parts = ['전체'];
+      var tag = periodTag();
+      if (tag) parts.push(tag);
+      parts.push('사진_' + todayStr());
+      var zipName = parts.join('_') + '.zip';
       downloadBlob(zipBlob, zipName);
-      toast(mask ? ('다른 얼굴을 가려서 ' + list.length + '장을 ZIP으로 담았어요.') : (list.length + '장을 ZIP으로 담았어요.'));
+      var msg = mask ? ('다른 얼굴을 가려서 ' + list.length + '장을 ZIP으로 담았어요.') : (list.length + '장을 ZIP으로 담았어요.');
+      if (basisActive()) msg += ' (' + basisName() + ' 폴더' + (state.periodKey ? ' · ' + periodDisplayName() : '') + ' 정리)';
+      else if (!isChild && info.kind === 'all') msg += ' · 아이 이름 폴더로 정리했어요.';
+      toast(msg);
     } catch(err){
       console.warn(err);
       toast('ZIP을 만들지 못했어요. 사진 수를 줄여 다시 시도해 주세요.');
@@ -1687,6 +2063,7 @@ input[type=file]::file-selector-button{
       b.setAttribute('aria-pressed', b.dataset.mode === state.detMode ? 'true' : 'false');
     });
     updateDetHint();
+    applyBasisUi();
   }
   function updateDetHint(){
     var hint = $('#detHint');
@@ -1749,6 +2126,10 @@ input[type=file]::file-selector-button{
         applySettingsToUi();
         if (state.photos.length) toast('인식 방식을 바꿨어요. “모두 다시 분석”을 누르면 새 방식으로 다시 찾아요.');
       });
+    });
+
+    Array.prototype.forEach.call($('#basisSeg').querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){ setGroupBy(b.dataset.basis); });
     });
 
     var reBtn = $('#reanalyze');
