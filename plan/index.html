@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF5EA">
+<meta name="color-scheme" content="light dark">
+<title>루나 연령별 계획안 작성 도우미 · 루나놀이터</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8259622858905511" crossorigin="anonymous"></script>
+<meta name="description" content="어린이집·유치원 선생님을 위한 루나 연령별 계획안 작성 도우미. 만 0세~만 5세 연령과 1~12월 시기·주제를 고르면 제4차 표준보육과정·2019 개정 누리과정에 맞춘 월간·주간·일일 놀이계획안이 바로 완성돼요. 복사·인쇄·CSV 저장까지 무료.">
+<meta property="og:title" content="루나 연령별 계획안 작성 도우미">
+<meta property="og:description" content="연령과 시기만 고르면 월간·주간·일일 놀이계획안이 뚝딱! 표준보육과정·누리과정 영역에 맞춘 현장용 계획안을 복사·인쇄·CSV로 저장하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lllunaplay.github.io/lllunaplay.github.bundang/plan/">
+<link rel="preload" href="../OwnglyphMeetme.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233E2D23'/%3E%3Crect x='13' y='10' width='38' height='46' rx='6' fill='%23FBF4E8'/%3E%3Crect x='22' y='7' width='20' height='8' rx='3' fill='%239A5639'/%3E%3Cpath d='M21 23h22M21 31h22M21 39h13' stroke='%239A5639' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{
+  font-family:'OwnglyphMeetme';
+  src:url('../OwnglyphMeetme.woff2') format('woff2'),
+      url('../OwnglyphMeetme.woff') format('woff');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+:root{
+  --paper:#FBF5EA; --paper-deep:#F1E4D2;
+  --ink:#37281F; --ink-2:#5C483A; --quiet:#756250;
+  --line:rgba(91,66,45,.16); --line-strong:rgba(91,66,45,.3);
+  --accent:#9A5639; --accent-soft:#F2E2D5;
+  --live:#2F6245; --live-bg:#E4EFE4;
+  --warn:#9C3F28; --warn-bg:#F6E2DB;
+  --chip-bg:rgba(255,252,247,.85);
+  --panel-bg:rgba(255,252,247,.72);
+  --input-bg:#FFFDF9;
+  --card-bg:linear-gradient(160deg,rgba(255,253,249,.97),rgba(252,247,238,.92));
+  --active-bg:#3E2D23; --active-ink:#FBF4E8;
+  --font-title:'OwnglyphMeetme','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 12px 28px -22px rgba(72,49,31,.5);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#191410; --paper-deep:#211A14;
+    --ink:#F4EBDD; --ink-2:#D2C2B0; --quiet:#B5A390;
+    --line:rgba(240,220,195,.15); --line-strong:rgba(240,220,195,.3);
+    --accent:#E9AC8A; --accent-soft:#33261D;
+    --live:#93D0AA; --live-bg:#1E3125;
+    --warn:#F0A691; --warn-bg:#3A241D;
+    --chip-bg:rgba(255,255,255,.05);
+    --panel-bg:rgba(255,255,255,.045);
+    --input-bg:#241E17;
+    --card-bg:linear-gradient(160deg,rgba(40,33,25,.96),rgba(32,26,20,.9));
+    --active-bg:#EFD9C2; --active-ink:#2A1D14;
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 28px -22px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100dvh;color:var(--ink);
+  font-family:var(--font-body);font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
+  background:
+    radial-gradient(520px 330px at 8% -8%, rgba(226,190,144,.42), transparent 68%),
+    radial-gradient(440px 300px at 100% 4%, rgba(208,174,146,.32), transparent 70%),
+    radial-gradient(520px 330px at 48% 108%, rgba(221,190,152,.26), transparent 72%),
+    linear-gradient(180deg,#FDF9F1 0%, #F8F0E2 52%, #F2E7D6 100%);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme: dark){
+  body{background:
+    radial-gradient(520px 330px at 8% -8%, rgba(122,84,52,.35), transparent 68%),
+    radial-gradient(440px 300px at 100% 4%, rgba(96,66,42,.28), transparent 70%),
+    linear-gradient(180deg,#1E1812 0%, #191410 52%, #120E0A 100%);}
+}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.page{width:100%;max-width:1140px;margin:0 auto;padding:22px 16px calc(34px + env(safe-area-inset-bottom))}
+
+/* hero */
+.hero{text-align:center;padding:2px 0 6px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent)}
+.hero h1{font-family:var(--font-title);font-weight:400;font-size:clamp(31px,8.2vw,50px);line-height:1.1;letter-spacing:-.025em;margin-top:4px;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.hero .tagline{margin-top:10px;font-size:clamp(14px,3.7vw,16.5px);font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink-2)}
+.hero .tagline b{font-weight:800;color:var(--accent)}
+.hero .sub{margin-top:4px;font-size:clamp(12px,3.1vw,13.5px);font-weight:500;line-height:1.5;letter-spacing:-.015em;color:var(--quiet)}
+.privacy{
+  display:flex;align-items:flex-start;gap:10px;text-align:left;margin:14px auto 0;max-width:760px;
+  padding:12px 14px;border-radius:16px;border:1px solid rgba(47,98,69,.28);background:var(--live-bg);color:var(--live);
+  font-size:13px;line-height:1.5;font-weight:600;
+}
+.privacy .lock{font-size:17px;line-height:1.25;flex:0 0 auto}
+.privacy b{font-weight:800}
+.privacy small{display:block;margin-top:2px;font-size:11.5px;font-weight:500;opacity:.92}
+
+.steps-nav{display:flex;gap:5px;overflow-x:auto;min-width:0;padding:12px 2px 4px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+@media (min-width:600px){.steps-nav{justify-content:center}}
+.steps-nav::-webkit-scrollbar{display:none}
+.steps-nav a{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel-bg);font-size:12px;font-weight:800;color:var(--ink-2);white-space:nowrap;
+  transition:transform .15s ease,background .15s ease;
+}
+.steps-nav a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11px}
+.steps-nav a:active{transform:scale(.97)}
+
+/* layout */
+.layout{display:grid;gap:0;min-width:0}
+.col-input,.col-result{min-width:0}
+@media (min-width:960px){
+  .layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:16px;align-items:start}
+}
+
+/* cards / steps */
+.card{
+  margin-top:14px;padding:18px 16px 18px;border-radius:22px;border:1px solid var(--line);
+  background:var(--card-bg);box-shadow:var(--shadow);scroll-margin-top:12px;min-width:0;
+}
+.step-head{display:flex;align-items:flex-start;gap:11px}
+.step-num{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--active-bg);color:var(--active-ink);font-family:var(--font-title);font-size:20px;line-height:1}
+.step-head h2{font-family:var(--font-title);font-weight:400;font-size:clamp(23px,5.8vw,28px);line-height:1.15;letter-spacing:-.02em}
+.step-head .desc{margin-top:3px;font-size:13px;font-weight:600;color:var(--quiet);line-height:1.45}
+.step-body{margin-top:14px}
+.mini{font-size:12px;line-height:1.5;color:var(--quiet);font-weight:500}
+.mini.warn{color:var(--warn)}
+.mini.ok{color:var(--live)}
+
+/* form bits */
+.field{display:grid;gap:5px;min-width:0}
+.field>span{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.field>span em{font-style:normal;font-weight:700;color:var(--quiet);margin-left:4px}
+input[type=text],select,textarea{
+  min-height:48px;width:100%;padding:0 13px;border-radius:14px;border:1px solid var(--line-strong);background:var(--input-bg);
+  font:inherit;font-size:15px;color:var(--ink);box-shadow:inset 0 1px 2px rgba(72,49,31,.05);
+}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--quiet) 50%),linear-gradient(135deg,var(--quiet) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+textarea{padding:11px 13px;line-height:1.55;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--quiet);opacity:.72}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:14px;
+  border:1px solid var(--line-strong);background:var(--chip-bg);font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);
+  transition:transform .15s ease,background .15s ease,opacity .15s ease;white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.primary{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-ink);box-shadow:0 10px 20px -14px rgba(42,29,21,.8)}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:12.5px;border-radius:12px}
+.btn.wide{width:100%;margin-top:14px;min-height:52px;font-size:15px}
+.btn.armed{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+.form-row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));min-width:0}
+.stack-gap{display:grid;gap:12px;min-width:0}
+
+/* age / type */
+.age-block{padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel-bg);display:grid;gap:8px}
+.seg-label{font-size:12.5px;font-weight:800;color:var(--ink-2);display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.seg-label .mini{font-weight:600}
+.seg-label em{font-style:normal;font-weight:600;color:var(--quiet);margin-left:5px}
+.age-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+@media (min-width:560px){.age-seg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.age-seg button{
+  min-height:46px;padding:2px 4px;border-radius:12px;border:1px solid var(--line);background:var(--chip-bg);
+  font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);transition:background .15s ease,color .15s ease,transform .15s ease;
+}
+.age-seg button:active{transform:scale(.97)}
+.age-seg button[aria-pressed="true"]{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-ink)}
+.age-note{font-size:11.5px;line-height:1.5;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:7px 10px;border-radius:10px}
+.type-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
+.type-seg button{
+  display:grid;gap:1px;justify-items:center;min-height:58px;padding:7px 4px;border-radius:14px;border:1px solid var(--line);
+  background:var(--chip-bg);color:var(--ink-2);transition:background .15s ease,color .15s ease,transform .15s ease;
+}
+.type-seg button:active{transform:scale(.97)}
+.type-seg b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.type-seg small{font-size:10.5px;font-weight:600;line-height:1.3;opacity:.82}
+.type-seg button[aria-pressed="true"]{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-ink)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--chip-bg);font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);white-space:nowrap;
+  transition:background .15s ease,color .15s ease,transform .15s ease,border-color .15s ease;
+}
+.chip[aria-pressed="true"]{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-ink)}
+.chip:active{transform:scale(.97)}
+
+/* toggles */
+.switches{display:grid;gap:2px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.switch{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 2px;font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:999px;background:var(--line-strong);position:relative;transition:background .15s ease;cursor:pointer;margin:0;min-height:0;padding:0;box-shadow:none;border:0}
+.switch input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s ease;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(18px)}
+.switch input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* recommendation */
+.reco{margin-top:12px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel-bg);display:grid;gap:6px;min-width:0}
+.reco-head{font-size:12.5px;font-weight:800;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.reco-theme{font-family:var(--font-title);font-size:21px;line-height:1.25;color:var(--ink)}
+.reco-subs{font-size:12px;line-height:1.6;color:var(--ink-2);font-weight:600}
+.reco-subs b{font-weight:800;color:var(--accent)}
+.reco-goals{display:grid;gap:2px;font-size:12px;line-height:1.55;color:var(--quiet);font-weight:600}
+.reco-goals li{display:flex;gap:5px}
+.reco-goals i{font-style:normal;font-weight:800;color:var(--accent);flex:none}
+
+/* result */
+.result-card{scroll-margin-top:12px}
+.plan-sheet{
+  background:var(--input-bg);border:1px solid var(--line-strong);border-radius:16px;
+  padding:18px 15px;min-width:0;overflow-wrap:break-word;
+}
+.plan-doc{display:grid;gap:15px;min-width:0}
+.plan-head{text-align:center;padding-bottom:11px;border-bottom:2px solid var(--active-bg)}
+.plan-meta{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.01em}
+.plan-title{font-family:var(--font-title);font-weight:400;font-size:clamp(27px,6.4vw,34px);line-height:1.12;letter-spacing:-.02em;margin-top:1px}
+.plan-class{margin-top:3px;font-size:12.5px;font-weight:700;color:var(--quiet)}
+.plan-class span{display:inline-block;min-width:96px;border-bottom:1px solid var(--line-strong);text-align:center}
+.ps{display:grid;gap:6px;min-width:0}
+.ps > h4{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.ps > h4 .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;flex:none}
+.ps-theme{font-family:var(--font-title);font-size:clamp(21px,5.2vw,25px);line-height:1.25;color:var(--ink);padding:8px 12px;border-radius:12px;background:var(--accent-soft)}
+.ps-subs{display:grid;gap:4px;font-size:13px;line-height:1.5}
+.ps-subs li{display:flex;gap:8px}
+.ps-subs b{flex:none;min-width:40px;font-weight:800;color:var(--accent)}
+.ps p, .ps li{font-size:13.2px;line-height:1.62}
+.ps-goals{display:grid;gap:3px}
+.ps-goals li{display:flex;gap:6px}
+.ps-goals i{font-style:normal;font-weight:800;color:var(--accent);flex:none}
+.ps-list{display:grid;gap:4px}
+.ps-list li{position:relative;padding-left:12px}
+.ps-list li::before{content:'';position:absolute;left:2px;top:.66em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.ps-kv{display:grid;gap:7px}
+.ps-kv b{font-weight:800;color:var(--accent);margin-right:5px}
+.ps-note{padding:9px 12px;border-radius:12px;background:var(--panel-bg);border:1px dashed var(--line-strong);font-size:13px;line-height:1.6;white-space:pre-wrap}
+
+.tbl-wrap{width:100%;min-width:0}
+.plan-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:1.5}
+.plan-table th,.plan-table td{border:1px solid var(--line-strong);padding:6px 7px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:break-word}
+.plan-table thead th{background:var(--accent-soft);font-weight:800;text-align:center;font-size:12px;padding:6px 5px}
+.plan-table thead th small{display:block;font-weight:700;font-size:10.5px;color:var(--ink-2);margin-top:1px}
+.plan-table tbody th{background:var(--panel-bg);font-weight:800;font-size:12px}
+.month-table tbody th{width:84px}
+.week-table tbody th{width:44px;text-align:center;vertical-align:middle;font-size:13px}
+.day-table tbody th{width:76px}
+.week-table col.c1{width:44px}
+.area-tag{display:inline-block;margin-bottom:3px;padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:800;line-height:1.45}
+.q-text{font-weight:600;color:var(--ink-2)}
+.q-mark{color:var(--accent);font-weight:800}
+
+/* history */
+.hist-list{display:grid;gap:8px;margin-top:2px}
+.hist-item{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--panel-bg);display:grid;gap:6px}
+.hist-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hist-name{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.hist-time{font-size:11px;font-weight:600;color:var(--quiet);font-variant-numeric:tabular-nums}
+.hist-text{font-size:12.5px;line-height:1.5;color:var(--quiet);white-space:pre-wrap;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hist-actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:18px 12px;text-align:center;display:grid;justify-items:center;gap:4px;color:var(--quiet)}
+.empty h3{font-size:13.5px;font-weight:800;color:var(--ink-2)}
+.empty p{font-size:12.5px;font-weight:600}
+
+/* footer */
+.site-foot{margin-top:22px;padding:10px 8px 4px;text-align:center;font-size:11.5px;color:var(--quiet);font-weight:600;display:grid;gap:5px}
+.site-foot .maker b{font-weight:800;color:var(--ink-2)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  max-width:min(92vw,440px);padding:11px 16px;border-radius:14px;background:#3E2D23;color:#FBF4E8;
+  font-size:13px;font-weight:700;line-height:1.4;box-shadow:0 14px 30px -12px rgba(20,12,6,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){.toast{background:#EFD9C2;color:#2A1D14}}
+
+/* stacked tables on narrow screens */
+@media (max-width:720px){
+  .plan-table.stack{display:block;table-layout:auto;font-size:13px}
+  .plan-table.stack col{display:none}
+  .plan-table.stack thead{display:none}
+  .plan-table.stack tbody{display:grid;gap:8px}
+  .plan-table.stack tr{display:block;border:1px solid var(--line-strong);border-radius:12px;padding:8px 10px;background:var(--chip-bg)}
+  .plan-table.stack th,.plan-table.stack td{display:block;border:0;padding:0;width:auto!important;background:none}
+  .plan-table.stack tbody th{font-size:13px;margin-bottom:4px;color:var(--ink)}
+  .plan-table.stack td{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
+  .plan-table.stack td::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:800;color:var(--accent);margin-bottom:1px;letter-spacing:.01em}
+  .plan-table.stack td:empty{display:none}
+  .plan-table.stack .area-tag{margin-bottom:2px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* print */
+@page{size:A4 portrait;margin:12mm 10mm}
+@media print{
+  :root{
+    --ink:#000; --ink-2:#111; --quiet:#333; --accent:#000; --accent-soft:#F1EFEC;
+    --line:#000; --line-strong:#444; --input-bg:#fff; --panel-bg:#FAFAFA; --chip-bg:#fff;
+  }
+  html,body{background:#fff!important;color:#000!important;font-size:10pt}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero,.steps-nav,.col-input,.site-foot,.no-print,.toast,#histCard{display:none!important}
+  .page{max-width:none;padding:0;margin:0}
+  .layout{display:block}
+  .card{border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important;margin:0!important;border-radius:0!important}
+  .col-result .card:not(.result-card){display:none!important}
+  .step-head{display:none!important}
+  .step-body{margin:0!important}
+  .plan-sheet{border:0!important;border-radius:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .plan-doc{gap:10px}
+  .plan-head{border-bottom:2px solid #000;padding-bottom:8px}
+  .plan-title{font-size:22pt}
+  .ps{break-inside:avoid}
+  .ps > h4{font-size:11pt}
+  .ps > h4 .n{background:#E9E5E0;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ps p,.ps li{font-size:9.6pt;line-height:1.55}
+  .ps-theme{font-size:15pt;background:#F3EFEA;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .plan-table{font-size:8.8pt;table-layout:fixed}
+  .plan-table th,.plan-table td{border:1px solid #555;padding:4px 5px}
+  .plan-table thead th{background:#EDE9E3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#000}
+  .plan-table tbody th{background:#F7F5F2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .area-tag{background:#EDE9E3!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .month-table{break-inside:auto}
+  .week-table tr,.day-table tr{break-inside:avoid}
+  .ps-note{background:#fff;border:1px dashed #666}
+  .reco,.chip{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <p class="eyebrow">lllunaplay</p>
+    <h1><svg class="tg-flag" xmlns="http://www.w3.org/2000/svg" width="20" height="13" viewBox="-72 -48 144 96" role="img" aria-label="대한민국 국기" style="display:inline-block;flex:none;vertical-align:middle;box-sizing:border-box;border:1px solid rgba(0,0,0,0.12);border-radius:2px;overflow:hidden;margin-right:8px"><path fill="#fff" d="M-72-48v96H72v-96z"/><g stroke="#000" stroke-width="4"><path transform="rotate(33.69006752598)" d="M-50-12v24m6 0v-24m6 0v24m76 0V1m0-2v-11m6 0v11m0 2v11m6 0V1m0-2v-11"/><path transform="rotate(-33.69006752598)" d="M-50-12v24m6 0V1m0-2v-11m6 0v24m76 0V1m0-2v-11m6 0v24m6 0V1m0-2v-11"/></g><g transform="rotate(33.69006752598)"><path fill="#cd2e3a" d="M12 0a18 18 0 11-36 0 24 24 0 1148 0"/><path fill="#0047a0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/></g></svg>루나 연령별 계획안 작성 도우미</h1>
+    <p class="tagline">연령과 시기만 고르면 <b>월간·주간·일일</b> 놀이계획안이 <b>뚝딱</b> 완성돼요.</p>
+    <p class="sub">어린이집·유치원 선생님을 위한 무료 도구 · 만 0세~만 5세 · 제4차 표준보육과정·2019 개정 누리과정</p>
+    <div class="privacy" role="note">
+      <span class="lock" aria-hidden="true">🔒</span>
+      <div>
+        <b>입력한 내용과 만든 계획안은 이 기기에만 저장돼요.</b> 서버로 보내지 않아요.
+        <small>API 키 없이 브라우저 안에서 바로 만들고, 복사·인쇄·CSV 저장까지 무료로 써요.</small>
+      </div>
+    </div>
+  </header>
+
+  <nav class="steps-nav" aria-label="진행 단계">
+    <a href="#sec1"><b>1</b> 연령·유형</a>
+    <a href="#sec2"><b>2</b> 시기·주제</a>
+    <a href="#sec3"><b>3</b> 놀이 옵션</a>
+    <a href="#sec4"><b>4</b> 계획안 완성</a>
+    <a href="#histCard"><b>🕘</b> 보관함</a>
+  </nav>
+
+  <div class="layout">
+    <div class="col-input">
+
+      <!-- STEP 1 -->
+      <section class="card" id="sec1" aria-labelledby="sec1Title">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h2 id="sec1Title">연령과 계획안 유형</h2>
+            <p class="desc">만 0~2세는 표준보육과정 6개 영역, 만 3~5세는 누리과정 5개 영역으로 맞춰 만들어요.</p>
+          </div>
+        </div>
+        <div class="step-body stack-gap">
+          <div class="age-block">
+            <div class="seg-label">
+              <span>연령 선택</span>
+              <span class="mini" id="ageOwner">반 아이들의 연령에 맞춰 주세요</span>
+            </div>
+            <div class="age-seg" id="ageSeg" role="group" aria-label="연령 선택"></div>
+            <p class="age-note" id="ageNote"></p>
+          </div>
+
+          <div>
+            <div class="seg-label"><span>계획안 유형</span><span class="mini" id="typeNote"></span></div>
+            <div class="type-seg" id="typeSeg" role="group" aria-label="계획안 유형">
+              <button type="button" data-type="month" aria-pressed="true"><b>월간 계획안</b><small>한 달 4주 계획</small></button>
+              <button type="button" data-type="week" aria-pressed="false"><b>주간 계획안</b><small>월~금 흐름</small></button>
+              <button type="button" data-type="day" aria-pressed="false"><b>일일 계획안</b><small>하루 시간대별</small></button>
+            </div>
+          </div>
+
+          <label class="field" for="classInput">
+            <span>반 이름 <em>선택 · 비워 두면 ○○반</em></span>
+            <input id="classInput" type="text" maxlength="14" placeholder="예: 사랑반" enterkeyhint="next" autocomplete="off">
+          </label>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="card" id="sec2" aria-labelledby="sec2Title">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h2 id="sec2Title">시기와 주제</h2>
+            <p class="desc">월을 고르면 계절에 맞는 놀이주제·소주제·목표를 자동으로 추천해요. 직접 적어도 돼요.</p>
+          </div>
+        </div>
+        <div class="step-body stack-gap">
+          <div class="form-row">
+            <label class="field" for="monthSel">
+              <span>월 <em>1~12월</em></span>
+              <select id="monthSel"></select>
+            </label>
+            <label class="field" for="weekSel" id="weekField">
+              <span>주차 <em>주간·일일</em></span>
+              <select id="weekSel">
+                <option value="1">1주</option>
+                <option value="2">2주</option>
+                <option value="3">3주</option>
+                <option value="4">4주</option>
+              </select>
+            </label>
+            <label class="field" for="daySel" id="dayField" hidden>
+              <span>요일 <em>일일</em></span>
+              <select id="daySel">
+                <option value="0">월요일</option>
+                <option value="1">화요일</option>
+                <option value="2">수요일</option>
+                <option value="3">목요일</option>
+                <option value="4">금요일</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field" for="themeInput">
+            <span>놀이주제 <em>비우면 추천 주제가 들어가요</em></span>
+            <input id="themeInput" type="text" maxlength="44" placeholder="" autocomplete="off">
+          </label>
+
+          <div id="subWeekBox">
+            <div class="seg-label" style="margin-bottom:5px"><span>주차별 소주제 <em>비우면 추천 소주제가 들어가요</em></span></div>
+            <div class="stack-gap" id="subWeekInputs" style="gap:8px"></div>
+          </div>
+          <div id="subOneBox" hidden>
+            <label class="field" for="subInput">
+              <span>소주제 <em>비우면 추천 소주제가 들어가요</em></span>
+              <input id="subInput" type="text" maxlength="44" placeholder="" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="reco" id="recoBox" aria-live="polite">
+            <div class="reco-head"><span>이 시기의 추천</span><span class="mini" id="recoMonth"></span></div>
+            <p class="reco-theme" id="recoTheme"></p>
+            <p class="reco-subs" id="recoSubs"></p>
+            <ul class="reco-goals" id="recoGoals"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="card" id="sec3" aria-labelledby="sec3Title">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h2 id="sec3Title">놀이·활동 옵션</h2>
+            <p class="desc">이달에 특히 담고 싶은 놀이를 골라 주세요. 여러 개 고를 수 있어요.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="seg-label">
+            <span>강조할 놀이 키워드 <em>선택 · 여러 개 가능</em></span>
+            <span class="mini" id="chipCount">0개 선택</span>
+          </div>
+          <div class="chips" id="chipBox" role="group" aria-label="강조할 놀이 키워드"></div>
+
+          <div class="switches">
+            <label class="switch"><input type="checkbox" id="optRoutine" checked><span>기본생활 습관 · 안전교육 포함</span></label>
+            <label class="switch"><input type="checkbox" id="optHome" checked><span>가정연계 포함</span></label>
+          </div>
+
+          <label class="field" for="memoInput" style="margin-top:10px">
+            <span>학급 특이사항 · 추가 메모 <em>선택</em></span>
+            <textarea id="memoInput" rows="2" maxlength="200" placeholder="예: 목요일 현장학습 / OO 낮잠 시간 조정 / 새로 온 친구 적응 지원"></textarea>
+          </label>
+
+          <button type="button" class="btn primary wide" id="makeBtn">계획안 만들기 ↻</button>
+          <p class="mini" style="margin-top:6px;text-align:center">옵션을 바꾸면 계획안이 바로 새로 만들어져요.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-result">
+      <!-- STEP 4 -->
+      <section class="card result-card" id="sec4" aria-labelledby="sec4Title">
+        <div class="step-head no-print">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <h2 id="sec4Title">완성된 계획안</h2>
+            <p class="desc" id="outSub">복사해서 한글·키즈노트에 붙여넣거나, 인쇄·PDF·CSV로 저장하세요.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="plan-sheet" id="planSheet" aria-live="polite"></div>
+          <div class="out-actions no-print" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <button type="button" class="btn primary" id="copyBtn" style="flex:1 1 160px">📋 전체 복사하기</button>
+            <button type="button" class="btn sm" id="rewriteBtn">✨ 다른 표현으로 다시 쓰기</button>
+            <button type="button" class="btn sm" id="printBtn">🖨️ 인쇄 / PDF 저장</button>
+            <button type="button" class="btn sm" id="csvBtn">📊 CSV 다운로드</button>
+            <button type="button" class="btn sm" id="saveBtn">💾 보관함에 저장</button>
+          </div>
+          <p class="mini no-print" style="margin-top:8px">복사한 뒤 한글·키즈노트·하이클래스에 그대로 붙여넣으세요. 인쇄는 계획안만 깔끔하게 나와요.</p>
+        </div>
+      </section>
+
+      <!-- 보관함 -->
+      <section class="card hist-card no-print" id="histCard" aria-labelledby="histTitle">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">🕘</span>
+          <div>
+            <h2 id="histTitle">최근 작성 보관함</h2>
+            <p class="desc">저장하거나 복사·인쇄한 계획안이 이 기기에 차곡차곡 남아요.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="hist-list" id="histList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <p class="maker">@lllunaplay <b>루나놀이터</b></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  /* ───────────────────────── 유틸 ───────────────────────── */
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function hasBatchim(word){
+    if (!word) return false;
+    var t = String(word).trim();
+    if (!t) return false;
+    var last = t.charCodeAt(t.length - 1);
+    if (last < 0xAC00 || last > 0xD7A3) return false;
+    return ((last - 0xAC00) % 28) > 0;
+  }
+  function josaFor(word, pair){
+    var p = pair.split('/');
+    var t = String(word || '').trim();
+    var last = t ? t.charCodeAt(t.length - 1) : 0;
+    if (pair === '으로/로'){
+      if (!hasBatchim(t) || (last - 0xAC00) % 28 === 8) return p[1];
+      return p[0];
+    }
+    return hasBatchim(t) ? p[0] : p[1];
+  }
+  function renderTpl(tpl, vars){
+    return String(tpl)
+      .replace(/\{(\w+)\|([^}]+)\}/g, function(m, k, pair){ return String(vars[k] == null ? '' : vars[k]) + josaFor(vars[k], pair); })
+      .replace(/\{(\w+)\}/g, function(m, k){ return String(vars[k] == null ? '' : vars[k]); });
+  }
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ───────────────────────── 기본 정보 ───────────────────────── */
+  var GROUPS = {
+    infant: {
+      label: '영아',
+      curriculum: '제4차 표준보육과정',
+      areas: ['기본생활', '신체운동', '의사소통', '사회관계', '예술경험', '자연탐구'],
+      word: '영아'
+    },
+    child: {
+      label: '유아',
+      curriculum: '2019 개정 누리과정',
+      areas: ['신체운동·건강', '의사소통', '사회관계', '예술경험', '자연탐구'],
+      word: '유아'
+    }
+  };
+
+  var AGES = {
+    0: { label: '만 0세', group: 'infant', note: '몸을 뒤집고 기어 다니며 오감으로 세상을 만나는 시기예요. 짧고 반복되는 감각·애착 놀이 중심으로 만 0세 눈높이에 맞춰 구성했어요.' },
+    1: { label: '만 1세', group: 'infant', note: '걷기 시작하며 탐색이 활발해지는 시기예요. 잡고·옮기고·만지는 감각 놀이와 안전한 탐색 중심으로 구성했어요.' },
+    2: { label: '만 2세', group: 'infant', note: '말이 늘고 ‘내 것’이 생기는 시기예요. 모방·소근육·또래 관심 놀이와 스스로 해 보는 기본생활 중심으로 구성했어요.' },
+    3: { label: '만 3세', group: 'child', note: '새 학기 적응과 또래 관계가 시작되는 시기예요. 스스로 해 보는 경험과 짧은 질문·대화 중심으로 구성했어요.' },
+    4: { label: '만 4세', group: 'child', note: '협동 놀이가 깊어지는 시기예요. 놀이를 계획하고 친구와 함께 확장하는 경험 중심으로 구성했어요.' },
+    5: { label: '만 5세', group: 'child', note: '초등 전환을 준비하는 시기예요. 놀이를 스스로 계획·실행·평가하고 궁금증을 탐구로 잇는 경험 중심으로 구성했어요.' }
+  };
+
+  var TYPE_LABEL = { month: '월간', week: '주간', day: '일일' };
+  var TYPE_NOTE = {
+    month: '놀이주제·1~4주 소주제·영역별 놀이를 한 장에',
+    week: '월~금 오전·오후 흐름과 영역별 지원을 한 장에',
+    day: '등원부터 귀가까지 시간대별 활동·발문을 한 장에'
+  };
+  var DAYS = ['월', '화', '수', '목', '금'];
+  var DAYS_FULL = ['월요일', '화요일', '수요일', '목요일', '금요일'];
+  var SEASON = { 12: '겨울', 1: '겨울', 2: '겨울', 3: '봄', 4: '봄', 5: '봄', 6: '여름', 7: '여름', 8: '여름', 9: '가을', 10: '가을', 11: '가을' };
+
+  /* ───────────────────────── 12개월 주제 데이터 ─────────────────────────
+     nature: 자연물(관찰·탐색용) / prop: 들고 노는 소품(신체·표현용) */
+  var MONTHS = [
+    {
+      m: 1, title: '겨울아, 놀자! 새해야, 반가워!',
+      subs: ['겨울이 왔어요', '눈과 얼음으로 놀아요', '설날이 다가와요', '새해의 약속을 해요'],
+      nature: ['눈', '얼음', '눈송이', '고드름'],
+      prop: ['장갑', '목도리', '솜눈', '눈사람 모형'],
+      role: '설날 음식 만들기 놀이',
+      events: ['신정', '설날'],
+      reason: '새해를 맞아 추워진 날씨와 눈·얼음 같은 겨울 자연을 오감으로 경험하고, 설날이라는 우리 명절을 가족과 함께 보내며 새해의 기쁨과 나눔을 느낄 수 있도록 이 주제를 선정하였다.',
+      goals: [
+        '겨울 날씨의 변화를 몸으로 느끼고 눈·얼음의 촉감과 성질을 탐색한다.',
+        '따뜻한 겨울 옷을 스스로 챙겨 입으며 건강하게 겨울을 나는 습관을 기른다.',
+        '설날 놀이와 새해 인사를 통해 가족과 나누는 기쁨을 경험한다.'
+      ]
+    },
+    {
+      m: 2, title: '한 살 더 자라요, 수료를 축하해요',
+      subs: ['함께한 날들을 돌아봐요', '수료식을 준비해요', '새 반이 궁금해요', '봄을 기다려요'],
+      nature: ['새싹', '녹은 얼음', '꽃봉오리', '개나리'],
+      prop: ['상장', '리본', '풍선', '종이꽃'],
+      role: '수료식 축하회 놀이',
+      events: ['수료식', '졸업식'],
+      reason: '한 해 동안 자란 나를 돌아보고 수료와 새 반을 앞두고 설레는 마음을 나누며, 겨울 끝에서 봄을 기다리는 기대를 품도록 이 주제를 선정하였다.',
+      goals: [
+        '한 해 동안 자란 나의 변화를 찾아보고 스스로를 칭찬한다.',
+        '수료와 졸업을 축하하며 친구·선생님과 고마운 마음을 나눈다.',
+        '새 반과 봄에 대한 기대를 말과 놀이로 표현한다.'
+      ]
+    },
+    {
+      m: 3, title: '새 학기, 우리 반이 좋아요',
+      subs: ['선생님과 친구를 만나요', '교실과 놀이터를 알아봐요', '하루 일과를 익혀요', '봄이 왔어요'],
+      nature: ['봄꽃', '새싹', '꽃봉오리', '흙'],
+      prop: ['이름표', '물뿌리개', '씨앗 주머니', '나비 모형'],
+      role: '우리 반 소개 놀이',
+      events: ['입학', '새 학기'],
+      reason: '새 학기를 맞아 낯선 교실과 선생님, 친구에게 친근감을 갖고 하루 일과에 편안하게 적응하며, 함께 어울리는 봄의 시작을 느끼도록 이 주제를 선정하였다.',
+      goals: [
+        '선생님과 친구의 이름을 알고 함께 어울리는 즐거움을 느낀다.',
+        '교실과 놀이터의 자리와 안전한 사용법을 익혀 하루 일과에 적응한다.',
+        '봄의 변화를 찾아보며 새로운 시작에 대한 기대를 표현한다.'
+      ]
+    },
+    {
+      m: 4, title: '봄바람 솔솔, 봄과 놀아요',
+      subs: ['봄꽃이 피었어요', '봄비와 봄바람을 만나요', '봄 곤충과 동물을 찾아요', '봄나들이를 가요'],
+      nature: ['봄꽃', '민들레', '풀잎', '꽃잎'],
+      prop: ['물뿌리개', '나비 모형', '꽃 바구니', '장화'],
+      role: '봄 꽃가게 놀이',
+      events: ['식목일', '봄 소풍'],
+      reason: '꽃이 피고 새싹이 돋는 봄의 변화를 가까이에서 관찰하고, 봄비·봄바람·곤충을 만지고 느끼며 생명의 소중함을 경험하도록 이 주제를 선정하였다.',
+      goals: [
+        '봄꽃과 새싹 등 봄의 변화를 관찰하고 이름을 알아본다.',
+        '봄비·봄바람·봄 곤충을 오감으로 느끼며 생명을 소중히 여긴다.',
+        '봄나들이에서 지켜야 할 약속을 알고 안전하게 즐긴다.'
+      ]
+    },
+    {
+      m: 5, title: '우리 가족이 좋아요',
+      subs: ['우리 가족을 소개해요', '고마운 어른께 감사해요', '함께 놀아요, 우리 가족', '가족 사진을 꾸며요'],
+      nature: ['장미', '초록 잎', '새싹', '클로버'],
+      prop: ['가족 사진', '카네이션', '편지', '풍선'],
+      role: '가족 역할 놀이',
+      events: ['어린이날', '어버이날'],
+      reason: '가족과 함께 보낸 경험을 이야기하며 가족의 소중함과 고마움을 느끼고, 어린이날·어버이날을 맞아 감사와 사랑의 마음을 여러 가지 방법으로 표현하도록 이 주제를 선정하였다.',
+      goals: [
+        '우리 가족의 구성원과 하는 일을 알고 소중함을 느낀다.',
+        '고마운 어른께 감사하는 마음을 말·꽃·편지로 표현한다.',
+        '가족과 함께 놀이를 즐기며 서로 사랑하는 마음을 나눈다.'
+      ]
+    },
+    {
+      m: 6, title: '우리 동네 한 바퀴',
+      subs: ['우리 동네를 둘러봐요', '동네에는 어떤 곳이 있을까요', '동네에서 일하시는 분들', '깨끗한 동네를 만들어요'],
+      nature: ['가로수', '길가의 풀', '나뭇잎', '민들레 씨앗'],
+      prop: ['간판', '버스 모형', '장바구니', '분리수거통'],
+      role: '우리 동네 가게 놀이',
+      events: ['현충일', '환경의 날'],
+      reason: '매일 지나다니는 우리 동네의 여러 장소와 사람들을 알아보고, 동네의 시설을 바르게 이용하며 환경을 지키는 태도를 기르도록 이 주제를 선정하였다.',
+      goals: [
+        '우리 동네의 여러 장소와 시설의 이름과 기능을 알아본다.',
+        '동네에서 일하시는 사람들의 일을 알고 감사하는 마음을 갖는다.',
+        '분리수거와 깨끗한 동네를 만드는 방법을 알고 실천한다.'
+      ]
+    },
+    {
+      m: 7, title: '여름이 왔어요, 물과 놀아요',
+      subs: ['여름이 왔어요', '비가 쏟아져요', '물로 신나게 놀아요', '건강하게 여름나기'],
+      nature: ['빗방울', '연꽃', '수국', '나뭇잎'],
+      prop: ['우산', '부채', '물총', '물 조리개'],
+      role: '시원한 여름 가게 놀이',
+      events: ['초복', '여름 방학'],
+      reason: '무덥고 비가 많은 여름 날씨의 특징을 느끼고, 물·얼음·부채 등 시원한 것을 이용한 놀이를 통해 더위를 이기는 지혜와 건강한 여름나기를 경험하도록 이 주제를 선정하였다.',
+      goals: [
+        '여름 날씨와 사람들의 생활 모습을 알아본다.',
+        '물·얼음을 이용한 놀이를 안전하게 즐긴다.',
+        '건강하고 시원하게 여름을 나는 방법을 알고 실천한다.'
+      ]
+    },
+    {
+      m: 8, title: '초록 여름, 뜨거워도 신나요',
+      subs: ['뜨거운 여름날', '바다와 계곡으로 떠나요', '여름 곤충과 동물', '시원한 여름 놀이'],
+      nature: ['해바라기', '조개껍데기', '모래', '들풀'],
+      prop: ['모래 삽', '양동이', '튜브', '아이스크림 모형'],
+      role: '바다 여행 놀이',
+      events: ['광복절', '여름 방학'],
+      reason: '여름방학을 앞두고 바다·계곡 같은 휴가지를 경험하거나 떠올리며 여름 곤충과 동물을 탐색하고, 더위를 시원하게 날리는 놀이를 즐기도록 이 주제를 선정하였다.',
+      goals: [
+        '여름철 물놀이 장소와 안전 수칙을 알고 지킨다.',
+        '여름 곤충과 동물을 관찰하고 생김새를 비교한다.',
+        '바다·계곡에서의 경험을 놀이로 표현한다.'
+      ]
+    },
+    {
+      m: 9, title: '가을이 오면, 친구와 함께',
+      subs: ['추석 명절을 보내요', '가을 풍경을 만나요', '친구와 사이좋게 지내요', '가을 열매를 모아요'],
+      nature: ['가을잎', '감', '도토리', '벼 이삭'],
+      prop: ['송편 모형', '바구니', '허수아비 모형', '보름달 소품'],
+      role: '추석 음식 만들기 놀이',
+      events: ['추석', '가을 소풍'],
+      reason: '아침저녁으로 시원해진 가을 날씨와 추석 명절을 경험하며, 한 해의 수확에 감사하고 친구와 사이좋게 지내는 태도를 기르도록 이 주제를 선정하였다.',
+      goals: [
+        '추석 명절의 풍습과 음식을 알아보고 즐긴다.',
+        '가을의 변화를 느끼며 곡식과 열매의 소중함을 안다.',
+        '친구와 사이좋게 지내는 방법을 알고 실천한다.'
+      ]
+    },
+    {
+      m: 10, title: '알록달록 가을, 나와 우리',
+      subs: ['변하는 가을 숲', '가을 열매와 씨앗', '나의 몸과 마음', '나를 표현해요'],
+      nature: ['단풍잎', '밤', '도토리', '솔방울'],
+      prop: ['물감', '거울', '바구니', '낙엽 봉투'],
+      role: '가을 숲 캠핑 놀이',
+      events: ['개천절', '한글날'],
+      reason: '알록달록 물든 가을 숲과 열매를 탐색하며 계절의 변화를 즐기고, 나의 몸과 마음을 알아보며 나를 다양한 방법으로 표현하도록 이 주제를 선정하였다.',
+      goals: [
+        '가을 숲의 색과 열매·씨앗의 종류를 관찰하고 비교한다.',
+        '나의 몸과 마음이 변하는 것을 알고 건강하게 돌본다.',
+        '나를 여러 가지 방법으로 표현하며 자신감을 기른다.'
+      ]
+    },
+    {
+      m: 11, title: '함께 만드는 세상, 고마워요',
+      subs: ['가을의 끝, 겨울의 문', '이웃과 함께해요', '고마운 사람들에게', '우리 것을 이어가요'],
+      nature: ['배추', '무', '낙엽', '콩'],
+      prop: ['김장 항아리', '앞치마', '감사 카드', '털모자'],
+      role: '김장 담그기 놀이',
+      events: ['김장철', '겨울맞이'],
+      reason: '초겨울로 넘어가는 날씨 변화를 느끼며 이웃과 함께 김장을 하고 도움을 주고받는 경험을 통해 서로 고마운 마음을 나누도록 이 주제를 선정하였다.',
+      goals: [
+        '가을에서 겨울로 넘어가는 날씨와 생활 변화를 안다.',
+        '이웃과 함께하는 일을 알아보고 고마운 마음을 표현한다.',
+        '우리나라 전통 음식과 문화를 경험한다.'
+      ]
+    },
+    {
+      m: 12, title: '따뜻한 겨울, 반짝이는 크리스마스',
+      subs: ['겨울이 깊어져요', '크리스마스를 기다려요', '따뜻하게 나누어요', '한 해를 마무리해요'],
+      nature: ['눈', '얼음', '상록수 잎', '고드름'],
+      prop: ['트리 장식', '양초', '종', '산타 모자'],
+      role: '크리스마스 선물 가게 놀이',
+      events: ['크리스마스', '한 해 마무리'],
+      reason: '겨울이 깊어지며 불빛과 축제의 분위기를 느끼고, 친구·가족과 따뜻한 마음을 나누며 한 해를 마무리하는 경험을 하도록 이 주제를 선정하였다.',
+      goals: [
+        '겨울의 특징과 사람들의 생활 모습을 알아본다.',
+        '크리스마스의 분위기를 즐기며 이웃과 나누는 기쁨을 느낀다.',
+        '한 해 동안 자란 나를 돌아보고 감사하는 마음을 갖는다.'
+      ]
+    }
+  ];
+
+  /* ───────────────────────── 연령별 놀이 풀 ───────────────────────── */
+  var PLAY = {
+    0: {
+      '기본생활': [
+        '수유·간식·낮잠 시간을 일정하게 지켜 주면 안정감을 느끼고 편안히 쉬어요.',
+        '기저귀를 간 뒤 따뜻한 물로 손을 닦으며 선생님과 눈을 맞추고 웃어요.',
+        '‘깨끗해졌어요’라는 말을 들으며 손수건으로 얼굴을 닦는 기분을 느껴요.',
+        '잠자리에 들기 전 좋아하는 인형을 안고 낮잠 음악을 들으며 쉬어요.'
+      ],
+      '신체운동': [
+        '{p1|을/를} 손을 뻗어 잡고 흔들며 팔과 손을 움직여요.',
+        '엎드린 자세에서 {p1|을/를} 바라보며 고개를 들고 기어가요.',
+        '{p1|을/를} 쥐여 주면 손으로 흔들고 두드리며 놀아요.',
+        '잡고 일어서기와 무릎 대고 기기를 반복하며 큰 근육을 발달시켜요.'
+      ],
+      '의사소통': [
+        '선생님이 ‘{n1}’ 낱말을 말해 주면 옹알이로 대답해요.',
+        '그림책 속 {n1} 그림을 손가락으로 짚고 소리 내어 웃어요.',
+        '이름을 불러 주면 소리가 나는 쪽으로 고개를 돌리고 눈을 맞춰요.',
+        '‘까꿍!’ 말놀이에 까르르 웃으며 옹알이를 따라 해요.'
+      ],
+      '사회관계': [
+        '선생님과 눈을 맞추고 미소 짓는 놀이를 반복하며 애착을 키워요.',
+        '또래 옆에 나란히 앉아 같은 {p1} 놀잇감을 만지며 함께 있어요.',
+        '거울에 비친 내 얼굴을 보며 웃고 손을 흔들어요.',
+        '또래가 울면 소리가 나는 쪽을 바라보고 선생님의 토닥임을 경험해요.'
+      ],
+      '예술경험': [
+        '{n1} 그림을 보며 리듬 있는 노래를 불러 주면 몸을 들썩여요.',
+        '손바닥·발바닥으로 촉감 매트와 물감을 만지며 감각을 즐겨요.',
+        '천·모빌·악기 등 흔들리는 놀잇감을 쳐다보며 손을 뻗어요.',
+        '선생님의 노랫소리에 맞춰 몸을 흔들고 손뼉 놀이를 해요.'
+      ],
+      '자연탐구': [
+        '{n1}의 색과 촉감, 소리를 손으로 만지고 귀를 기울여 탐색해요.',
+        '산책길에서 바람과 햇살을 느끼며 {n1|을/를} 찾아 손을 뻗어요.',
+        '물·모래를 손가락과 발가락으로 만지며 감각을 깨워요.',
+        '여러 촉감의 공과 천을 만지고 굴리고 쳐다보며 탐색해요.'
+      ]
+    },
+    1: {
+      '기본생활': [
+        '손 씻기 노래를 부르며 비누 거품으로 손을 스스로 씻어요.',
+        '간식 접시와 컵을 스스로 들고 먹은 뒤 정리 바구니에 담아요.',
+        '벗기 쉬운 옷을 스스로 벗어 바구니에 넣고 낮잠 자리에 들어가요.',
+        '식사 후 휴지로 입을 닦고 ‘깨끗!’이라고 말해요.'
+      ],
+      '신체운동': [
+        '{p1|을/를} 들고 걸어가 바구니에 담으며 균형을 잡아요.',
+        '바닥에 놓인 {p1|을/를} 피해 걷고 뛰며 몸을 조절해요.',
+        '공을 굴리고 잡으며 손과 눈을 함께 움직여요.',
+        '미끄럼틀과 터널을 기고 올라가며 큰 근육을 움직여요.'
+      ],
+      '의사소통': [
+        '{n1} 그림책을 넘기며 ‘이게 뭐야?’ 질문에 손가락으로 짚어요.',
+        '어른이 말한 낱말을 ‘아!’, ‘우와’ 하고 소리로 따라 해요.',
+        '‘{p1}’의 이름을 불러 주면 돌아보고 그 물건을 가리켜요.',
+        '동요를 들으며 좋아하는 한 소절을 따라 흥얼거려요.'
+      ],
+      '사회관계': [
+        '{p1|을/를} 친구에게 건네며 ‘줘’와 ‘고마워’를 따라 해요.',
+        '선생님과 까꿍·숨바꼭질 놀이를 하며 상호작용을 즐겨요.',
+        '친구가 울면 곁으로 다가가 토닥여 주는 마음을 경험해요.',
+        '또래와 같은 자리에서 같은 놀이를 하며 함께 노는 즐거움을 느껴요.'
+      ],
+      '예술경험': [
+        '{p1|을/를} 크레파스로 문지르고 두드리며 자유롭게 끼적여요.',
+        '노래를 들으며 손뼉 치기와 고개 끄덕임으로 리듬을 느껴요.',
+        '물감과 점토를 손으로 만지고 두드리며 느낌을 즐겨요.',
+        '큰 종이에 {p1|을/를} 올려놓고 붓으로 색을 칠해요.'
+      ],
+      '자연탐구': [
+        '산책하며 {n1|을/를} 만지고 냄새를 맡아 보아요.',
+        '물·모래를 컵에 퍼 담고 옮기며 양과 촉감을 느껴요.',
+        '손전등으로 {p1|을/를} 비추면 벽에 그림자가 생겨요.',
+        '{n1|을/를} 통에 담고 덜어 내며 여러 번 반복해 탐색해요.'
+      ]
+    },
+    2: {
+      '기본생활': [
+        '칫솔을 스스로 꺼내 이 닦기 노래에 맞춰 이를 닦아요.',
+        '숟가락과 포크를 사용해 골고루 먹어 보고 식기를 정리해요.',
+        '화장실에 스스로 가 보며 바지 올리고 내리기를 연습해요.',
+        '정리 노래를 부르며 {p1} 놀잇감을 제자리 바구니에 담아요.'
+      ],
+      '신체운동': [
+        '{p1|을/를} 이고 걸어가며 몸의 균형을 잡아요.',
+        '큰 공을 발로 차고 굴리며 다리 힘을 길러요.',
+        '바닥에 붙인 선을 따라 한 발씩 걸으며 균형을 잡아요.',
+        '동작 노래에 맞춰 뛰고 멈추며 몸을 조절해요.'
+      ],
+      '의사소통': [
+        '‘{n1}’ 낱말 카드를 보고 이름을 또박또박 말해요.',
+        '{n1} 그림책을 보고 ‘무슨 일이 일어났어?’ 질문에 두세 낱말로 대답해요.',
+        '손유희와 동요를 따라 하며 짧은 문장으로 말해요.',
+        '친구에게 {p1|을/를} 보여 주며 ‘이거 봐’ 하고 말을 걸어요.'
+      ],
+      '사회관계': [
+        '같은 {p1} 놀잇감을 번갈아 가지고 놀며 차례를 경험해요.',
+        '‘내 거야’ 하는 마음을 인정받고 친구에게 ‘같이 놀자’라고 말해요.',
+        '역할 놀이에서 엄마·아빠·선생님 역할을 흉내 내요.',
+        '친구가 도와주면 ‘고마워’라고 말하고 안아 줘요.'
+      ],
+      '예술경험': [
+        '{p1|을/를} 붙이고 꾸미며 자유롭게 표현해요.',
+        '노래에 맞춰 몸을 움직이며 율동을 즐겨요.',
+        '클레이와 밀가루 반죽을 주무르고 모양을 만들어요.',
+        '{n1|을/를} 보고 떠오르는 색으로 큰 종이를 칠해요.'
+      ],
+      '자연탐구': [
+        '{n1|을/를} 물이나 모래에 담아 보며 변화를 관찰해요.',
+        '화단에서 {n1|을/를} 찾아 색과 크기를 구분해요.',
+        '돋보기로 {n1|을/를} 들여다보며 작은 무늬를 탐색해요.',
+        '{n1|을/를} 주워 모아 크기순으로 줄지어 놓아요.'
+      ]
+    },
+    3: {
+      '신체운동·건강': [
+        '{p1|을/를} 들고 장애물을 넘으며 균형을 잡아요.',
+        '{p1|을/를} 바구니에 옮겨 담으며 몸을 움직여요.',
+        '체조와 율동을 따라 하며 몸의 명칭과 움직임을 알아요.',
+        '주변을 살피며 안전하게 뛰어놀고 차례를 지켜요.'
+      ],
+      '의사소통': [
+        '{n1} 그림책을 듣고 기억에 남는 장면을 이야기해요.',
+        '「{sub}」에 대해 궁금한 점을 선생님께 질문하고 답을 들어요.',
+        '친구와 {n1}에 대한 생각을 주고받으며 대화를 이어요.',
+        '{p1|을/를} 보며 떠오르는 낱말을 말하고 친구의 낱말을 이어 말해요.'
+      ],
+      '사회관계': [
+        '{p1} 놀잇감을 친구와 나누어 놀며 차례를 지켜요.',
+        '「{role}」에서 친구와 역할을 나누어 놀아요.',
+        '친구가 {p1} 놀이를 멋지게 했을 때 ‘최고야!’라고 칭찬해 줘요.',
+        '선생님과 친구에게 ‘고마워’, ‘미안해’를 상황에 맞게 말해요.'
+      ],
+      '예술경험': [
+        '{n1}의 모양을 보고 자유롭게 그리거나 꾸며요.',
+        '{n1|을/를} 표현하는 노래를 부르고 악기로 리듬을 맞춰요.',
+        '{n1}의 느낌을 몸과 얼굴 표정으로 표현해요.',
+        '{p1|을/를} 재료로 자유롭게 만들고 작품을 전시해요.'
+      ],
+      '자연탐구': [
+        '{n1|을/를} 관찰하고 색·크기·촉감을 비교해요.',
+        '산책에서 찾은 {n1|을/를} 모아 이름과 생김새를 알아봐요.',
+        '{n1|을/를} 분류 통에 나누어 담고 개수를 세어요.',
+        '돋보기로 {n1|을/를} 들여다보며 무늬와 특징을 찾아요.'
+      ]
+    },
+    4: {
+      '신체운동·건강': [
+        '장애물 코스를 뛰고 넘으며 민첩하게 몸을 움직여요.',
+        '{p1|을/를} 옮기는 릴레이 놀이로 힘과 속도를 조절해요.',
+        '줄넘기와 공놀이로 몸을 신나게 움직이고 규칙을 지켜요.',
+        '손 씻기와 바른 자세를 스스로 실천하며 건강한 몸을 만들어요.'
+      ],
+      '의사소통': [
+        '{n1}에 관한 그림책을 듣고 내 생각을 말로 표현해요.',
+        '「{role}」에 필요한 물건을 친구와 함께 정하고 말로 소개해요.',
+        '친구의 이야기를 끝까지 듣고 질문하며 대화를 이어요.',
+        '{n1|을/를} 보고 떠오르는 낱말을 모아 말놀이를 해요.'
+      ],
+      '사회관계': [
+        '「{role}」에서 친구와 역할을 나누고 규칙을 함께 정해요.',
+        '친구와 갈등이 생기면 말로 내 마음을 표현하고 함께 해결해요.',
+        '어른께 감사하는 마음을 말과 행동으로 표현해요.',
+        '친구의 의견을 존중하며 함께 놀이를 꾸며요.'
+      ],
+      '예술경험': [
+        '{n1}의 모양과 색을 살펴보고 다양한 재료로 표현해요.',
+        '{n1|을/를} 나타내는 악기 소리를 찾아 연주해요.',
+        '{p1|을/를} 소재로 만드는 과정에서 생각을 말하고 작품을 완성해요.',
+        '친구의 작품을 감상하고 좋은 점을 말해 줘요.'
+      ],
+      '자연탐구': [
+        '{n1}의 생김새와 특징을 관찰하고 관찰 그림을 그려요.',
+        '{n1|을/를} 여러 가지 기준으로 분류하고 결과를 말해요.',
+        '산책하며 {n1}의 변화를 관찰하고 기록해요.',
+        '{n1|과/와} 관련된 궁금증을 실험이나 탐색으로 풀어요.'
+      ]
+    },
+    5: {
+      '신체운동·건강': [
+        '{p1|을/를} 옮기는 팀 릴레이에서 친구와 협동하며 힘과 속도를 조절해요.',
+        '줄넘기·제기차기·공놀이로 균형과 협응을 기르고 규칙을 지켜요.',
+        '놀이 계획을 세워 장애물 코스를 만들고 안전하게 도전해요.',
+        '바른 식습관과 몸 씻기를 스스로 실천하며 건강을 관리해요.'
+      ],
+      '의사소통': [
+        '{n1}에 관한 그림책을 읽고 느낀 점과 생각을 조리 있게 말해요.',
+        '「{role}」에 필요한 것과 규칙을 친구와 이야기로 정리해요.',
+        '친구의 의견에 동의하거나 다른 생각을 정중하게 말해요.',
+        '{n1}에 대한 경험을 이야기로 지어 발표해요.'
+      ],
+      '사회관계': [
+        '「{role}」의 규칙을 친구와 함께 정하고 약속을 지켜요.',
+        '갈등이 생기면 서로의 마음을 듣고 해결 방법을 함께 찾아요.',
+        '나와 다른 친구를 존중하고 도움이 필요할 때 말로 부탁해요.',
+        '고마운 마음을 편지·그림·말로 표현하고 함께 나눠요.'
+      ],
+      '예술경험': [
+        '{n1}에서 느낀 점을 다양한 재료와 기법으로 표현해요.',
+        '{n1|을/를} 주제로 노래를 지어 부르거나 악기로 연주해요.',
+        '{p1|을/를} 재료로 계획을 세워 작품을 만들고 친구에게 소개해요.',
+        '친구의 작품을 감상하고 새롭게 알게 된 점을 말해요.'
+      ],
+      '자연탐구': [
+        '{n1}의 생김새와 변화를 관찰하고 관찰 기록장에 남겨요.',
+        '{n1|을/를} 분류·측정·비교하며 기준의 이유를 말해요.',
+        '산책에서 모은 {n1|을/를} 이용해 실험을 설계하고 결과를 예측해요.',
+        '자연물의 변화를 예측하고 비교하며 원인을 이야기해요.'
+      ]
+    }
+  };
+
+  /* 영역별 놀이 지원 */
+  var SUPPORT = {
+    infant: {
+      '기본생활': [
+        '기저귀·수유·낮잠 시간에 개별 리듬을 존중하고, 손 씻기와 정리 바구니를 영아 눈높이에 두어요.',
+        '식사·배변 신호를 미리 읽어 주고, ‘깨끗해졌어요’ 같은 말로 경험을 언어로 이어 주어요.',
+        '스스로 벗고 담을 수 있도록 쉬운 옷과 낮은 바구니를 준비해요.'
+      ],
+      '신체운동': [
+        '안전한 매트와 넓은 공간을 확보하고, {p1|을/를} 잡고 당기고 넘을 수 있게 배치해요.',
+        '{p1}·공·터널 등 움직임을 이끄는 놀잇감을 영아 손이 닿는 곳에 두어요.',
+        '기고 잡고 일어서는 움직임을 충분히 하도록 기다려 주고 곁에서 지켜봐요.'
+      ],
+      '의사소통': [
+        '옹알이와 몸짓에도 말로 반응해 주고, {n1} 그림책과 낱말 카드를 자주 보여 주어요.',
+        '영아의 소리·표정을 따라 말해 주며 차례 주고받기 놀이를 이어요.',
+        '친숙한 사물의 이름을 반복해 들려주고, 영아가 가리키면 이름을 말해 줘요.'
+      ],
+      '사회관계': [
+        '영아의 표정·몸짓 신호를 민감하게 읽고, 같은 놀잇감을 함께 만지는 기회를 만들어요.',
+        '선생님과의 애착 놀이를 충분히 하고, 또래 옆에서 함께 노는 경험을 늘려요.',
+        '거울·사진으로 자기 얼굴을 자주 보여 주며 이름을 불러 주어요.'
+      ],
+      '예술경험': [
+        '촉감 매트·악기·노래를 반복 제공하고, 영아의 반응에 맞춰 리듬과 말을 주고받아요.',
+        '안전한 물감과 촉감 재료를 매일 조금씩 바꿔 제공해요.',
+        '좋아하는 노래를 반복해 들려주고 몸 전체로 리듬을 느끼게 해요.'
+      ],
+      '자연탐구': [
+        '산책과 촉감 탐색을 매일 제공하고, {n1}의 촉감·소리를 말로 풀어 주어요.',
+        '물·모래·천 등 반복해 탐색할 수 있는 재료를 영역에 두어요.',
+        '손전등·거울 등 영아가 반응하는 탐색 도구를 함께 보여 주어요.'
+      ]
+    },
+    child: {
+      '신체운동·건강': [
+        '대근육·소근육 놀이 공간을 넓게 마련하고, {p1} 등 소재로 도전감 있는 놀이를 제안해요.',
+        '실내·바깥 놀이를 균형 있게 운영하고, 안전 수칙을 놀이 전에 함께 정해요.',
+        '놀이 후 스스로 몸을 씻고 쉬는 습관을 지원해요.'
+      ],
+      '의사소통': [
+        '{n1} 관련 그림책·낱말 카드를 영역에 두고, 유아의 말을 되풀이하고 확장해 주어요.',
+        '유아의 질문을 놀이와 탐색으로 이어 주고, 생각을 말로 정리할 시간을 주어요.',
+        '친구의 이야기를 끝까지 듣는 대화 규칙을 함께 지켜요.'
+      ],
+      '사회관계': [
+        '「{role}」 역할 놀이 자료를 풍부하게 제공하고, 갈등 시 스스로 해결하도록 기다려 주어요.',
+        '친구와 협동하는 놀이를 격려하고, 고마운 마음을 말로 표현하게 해요.',
+        '유아의 의견을 놀이 규칙에 반영해 주도성을 길러 줘요.'
+      ],
+      '예술경험': [
+        '{n1} 소재와 다양한 표현 재료를 제공하고, 유아의 표현을 구체적으로 칭찬해요.',
+        '작품을 전시하고 친구의 표현을 감상하는 시간을 마련해요.',
+        '노래·악기·율동을 놀이와 자연스럽게 연결해 주어요.'
+      ],
+      '자연탐구': [
+        '돋보기·관찰 도구를 배치하고, 유아의 질문을 실험과 추가 탐색으로 이어 주어요.',
+        '산책과 바깥놀이를 정기적으로 운영하며 {n1}의 변화를 함께 관찰해요.',
+        '유아가 모은 자연물을 분류하고 기록할 수 있는 자리를 마련해요.'
+      ]
+    }
+  };
+
+  /* 기본생활 지도 */
+  var ROUTINE = {
+    infant: [
+      '손 씻기·기저귀 갈이·수유·낮잠 시간을 일정하게 지켜 안정감을 주어요.',
+      '식사 후 입 주변을 닦고 손을 깨끗이 씻어요.',
+      '장난감을 제자리 바구니에 담는 정리 습관을 길러요.',
+      '등원·귀가 때 선생님·부모님과 눈인사와 인사를 나눠요.'
+    ],
+    child: [
+      '등원 후 스스로 소지품을 정리하고 출석을 확인해요.',
+      '손 씻기·이 닦기·식사 예절을 스스로 지켜요.',
+      '놀이 후 정리 정돈 시간에 자료를 제자리에 정리해요.',
+      '친구와 고운 말로 인사하고 차례와 규칙을 지켜요.'
+    ]
+  };
+
+  /* 안전교육 */
+  var SAFETY_SEASON = {
+    '봄': ['황사·미세먼지가 심한 날은 실내에서 놀아요.', '길가의 꽃과 열매를 함부로 먹거나 꺾지 않아요.', '바깥활동 시 선생님 주변에서 벗어나지 않아요.'],
+    '여름': ['물놀이는 어른과 함께하고 준비운동을 해요.', '뜨거운 햇볕 아래 오래 있지 않고 물을 자주 마셔요.', '상한 음식과 차가운 음식을 조심해요.'],
+    '가을': ['낙엽·도토리·열매를 입에 넣지 않아요.', '일교차가 큰 날은 겉옷을 챙겨 입어요.', '가을 산책 시 약속한 길을 벗어나지 않아요.'],
+    '겨울': ['따뜻한 옷과 장갑을 챙겨 입어요.', '빙판길에서는 뛰지 않고 천천히 걸어요.', '핫팩과 난방 기구를 직접 만지지 않아요.']
+  };
+  var SAFETY_COMMON = [
+    '등하원 길 차량과 자전거를 조심하고 어른 손을 잡아요.',
+    '가위·풀 등 도구의 바른 사용법을 알고 지켜요.',
+    '낯선 사람을 따라가지 않아요.',
+    '비상 대피 훈련에 참여해 대피 방법을 알아요.',
+    '놀이 기구에서 차례를 지키고 밀치지 않아요.'
+  ];
+
+  /* 가정연계 */
+  var HOME = {
+    infant: [
+      '가정에서도 {n1} 그림책을 함께 보며 오늘 놀이를 떠올려 주세요.',
+      '주말에 가족과 {n1|을/를} 찾아 본 사진을 보내 주세요.',
+      '등원 시 {season}에 맞는 여분 옷과 겉옷을 챙겨 주세요.',
+      '가정의 수면·식사 리듬을 알려 주시면 어린이집에서도 맞춰요.',
+      '아이의 새 낱말과 몸짓에 가정에서도 크게 반응해 주세요.'
+    ],
+    child: [
+      '가정에서도 {n1}에 관한 대화를 나눠 주세요.',
+      '주말에 가족과 {n1|을/를} 관찰한 사진이나 그림을 보내 주세요.',
+      '등원 시 {season} 날씨에 맞는 겉옷을 챙겨 주세요.',
+      '가정에서의 안전 약속(도구·바깥놀이)을 함께 지도해 주세요.',
+      '아이가 만든 작품과 놀이 이야기에 관심을 갖고 칭찬해 주세요.'
+    ]
+  };
+
+  /* 교사 지원 */
+  var TEACHER = {
+    infant: [
+      '영아의 몸짓·표정·옹알이를 민감하게 살피고 즉각 반응해 안정감을 주어요.',
+      '놀이 환경을 자주 바꾸어 주고, 좋아하는 놀이를 반복할 수 있게 기다려 주어요.',
+      '개별 리듬에 맞춰 수유·낮잠 시간을 조절하고 가정과 매일 소통해요.'
+    ],
+    child: [
+      '유아의 놀이를 관찰·기록하고, 질문과 제안으로 놀이를 확장해 주어요.',
+      '영역 간 자료를 재구성하고 유아가 스스로 계획·평가하도록 도와주어요.',
+      '또래 갈등 시 기다리며 스스로 해결할 수 있도록 지원해요.'
+    ]
+  };
+
+  /* 평가 중점 */
+  var EVAL = {
+    infant: [
+      '영아의 탐색·상호작용·기본생활 변화를 일화 기록과 사진으로 남기고 다음 달 놀이 계획에 반영한다.',
+      '놀이 중 새로 보인 관심과 좋아하는 놀이를 메모해 환경 구성에 반영한다.'
+    ],
+    child: [
+      '영역별 놀이에서 나타나는 유아의 경험과 배움을 관찰 기록하고, 놀이 지원의 적절성을 돌아보아 다음 달 계획에 반영한다.',
+      '유아의 질문과 시도 과정을 사진·메모로 남겨 다음 주 환경과 자료를 조정한다.'
+    ]
+  };
+
+  /* 다음 날 지원(일일) */
+  var NEXTDAY = {
+    infant: [
+      '좋아한 놀이를 내일도 이어서 제공하고, 싫어한 영아에게는 다른 감각 놀잇감을 준비한다.',
+      '오늘의 수유·낮잠 시간과 기분을 기록해 가정 알림장에 적는다.',
+      '새로 관심을 보인 {p1|을/를} 내일 놀이터에 더 준비한다.'
+    ],
+    child: [
+      '오늘 놀이에서 해결하지 못한 궁금증을 내일 탐색 자료와 활동으로 이어 준다.',
+      '놀이 참여 방식을 기록해 내일 모둠과 자료를 구성한다.',
+      '유아가 제안한 {p1} 자료를 반영해 내일 영역을 재구성한다.'
+    ]
+  };
+
+  /* 바깥놀이 */
+  var OUTDOOR = {
+    infant: [
+      '산책하며 {n1|을/를} 찾아 손으로 만져요.',
+      '바깥 놀이터에서 {n1|을/를} 바라보고 냄새를 맡아요.',
+      '모래밭·풀밭을 맨발로 걸으며 발바닥 감각을 느껴요.',
+      '그네·미끄럼틀에서 몸을 움직이고 바람을 느껴요.',
+      '햇살과 바람을 얼굴에 느끼며 천천히 산책해요.'
+    ],
+    child: [
+      '산책하며 {n1|을/를} 관찰하고 찾은 것을 이야기해요.',
+      '바깥놀이터에서 줄넘기·공놀이로 몸을 신나게 움직여요.',
+      '바깥에서 {n1|을/를} 찾아 모으고 분류해요.',
+      '그림자 밟기·숨바꼭질 놀이로 몸을 움직여요.',
+      '텃밭·화단의 {n1|을/를} 살펴보고 물을 주어요.'
+    ]
+  };
+
+  /* 월 행사 연계 특별활동 */
+  var EVENT_ACT = {
+    infant: [
+      '‘{e}’에 대한 선생님 이야기를 듣고 함께 놀이해요.',
+      '‘{e}’ 그림을 보며 이야기를 나누고 손유희를 해요.'
+    ],
+    child: [
+      '‘{e}’의 의미를 이야기 나누고 관련 놀이(게임·만들기)를 해요.',
+      '‘{e}’에 대해 알아보고 가정에서의 경험을 나눠요.'
+    ]
+  };
+
+  /* 강조 키워드 칩 */
+  var CHIPS = [
+    { id: 'free', label: '실내 자유놀이',
+      infant: ['영역을 열어 두고 좋아하는 놀잇감을 스스로 골라 반복 놀이할 수 있게 해요.', '영아가 머문 자리에서 안전하게 놀이하도록 곁에서 상호작용을 주고받아요.'],
+      child: ['놀이 계획을 스스로 정하고 영역을 자유롭게 오가며 놀이를 확장해요.', '유아의 놀이를 끝까지 지켜보고 필요한 자료를 제안해요.'] },
+    { id: 'out', label: '바깥놀이',
+      infant: ['매일 바깥에서 햇살·바람을 느끼고 {n1|을/를} 만져요.', '산책길에서 만나는 사물에 대해 선생님이 말로 반응해 주어요.'],
+      child: ['바깥 놀이터에서 {n1|을/를} 찾아 관찰하고 몸을 신나게 움직여요.', '산책하며 안전 약속을 지키고 계절의 변화를 느껴요.'] },
+    { id: 'sense', label: '감각·탐색',
+      infant: ['{n1}의 촉감·소리·색을 오감으로 탐색해요.', '물·모래·천 등 촉감 재료를 손과 발로 만져요.'],
+      child: ['돋보기로 {n1|을/를} 관찰하고 촉감·냄새를 비교해요.', '물·모래·흙을 이용해 쏟고 옮기며 탐색해요.'] },
+    { id: 'art', label: '미술·표현',
+      infant: ['물감·끼적이기·촉감 미술로 자유롭게 표현해요.', '큰 종이와 굵은 크레파스로 마음껏 끼적여요.'],
+      child: ['{n1}에서 느낀 점을 다양한 재료와 기법으로 표현해요.', '작품을 완성한 뒤 친구 앞에서 소개하고 감상해요.'] },
+    { id: 'book', label: '그림책·언어',
+      infant: ['{n1} 그림책을 보며 손가락으로 짚고 옹알이로 이야기해요.', '그림책에 나오는 낱말을 반복해 들려주어요.'],
+      child: ['{n1} 관련 그림책을 읽고 생각을 말하며 이야기를 지어요.', '낱말 카드와 동시로 놀이와 말놀이를 이어요.'] },
+    { id: 'body', label: '신체·음률',
+      infant: ['기고, 잡고 일어서고, 공을 굴리는 신체 놀이를 충분히 해요.', '노래에 맞춰 몸을 흔들고 손뼉을 쳐요.'],
+      child: ['대근육·소근육 놀이를 골고루 하며 신체 조절력을 길러요.', '친구와 함께하는 운동과 음률 놀이로 협응력을 길러요.'] },
+    { id: 'friend', label: '친구와 협력',
+      infant: ['또래 옆에서 같은 놀잇감을 함께 만지며 함께 노는 즐거움을 느껴요.', '친구의 표정과 목소리에 함께 반응해요.'],
+      child: ['「{role}」에서 역할을 나누고 함께 계획·실행해요.', '친구의 의견을 듣고 함께 놀이를 만들어 가요.'] },
+    { id: 'routine', label: '일상 루틴',
+      infant: ['수유·간식·낮잠을 일정하게 지키며 손 씻기와 정리를 경험해요.', '손 씻기와 옷 갈아입기를 놀이처럼 반복해요.'],
+      child: ['스스로 손 씻기·정리·식사 예절을 실천해요.', '하루 일과를 알아보고 시간과 소지품을 스스로 관리해요.'] }
+  ];
+
+  /* 일일 계획안: 시간대별 교사 발문 */
+  var D_QUESTION = {
+    infant: {
+      arrive: ['OO야, 안녕? 오늘 기분이 어때?', '어제는 뭐 하고 놀았어?'],
+      play: ['이게 뭐야? 만져 볼까?', '{n1|이/가} 어디 있을까?', '우와, {p1|을/를} 잡았구나!'],
+      snack: ['냠냠, 무슨 맛일까?', '컵은 어디에 놓을까?'],
+      out: ['바깥에 누가 있을까?', '{n1|이/가} 보이니?'],
+      lunch: ['냠냠, 골고루 먹어 볼까?', '숟가락은 어떻게 잡았니?'],
+      nap: ['편안하게 누워 볼까?', '인형이랑 같이 자 볼까?'],
+      bye: ['오늘 뭐가 제일 좋았어?', '내일 또 만나! 안녕!']
+    },
+    child: {
+      arrive: ['오늘 기분은 어때?', '어제 놀이를 이어서 해 볼까?'],
+      play: ['{n1|을/를} 보니 어떤 느낌이 들어?', '왜 그렇게 생각했어?', '다음에는 어떻게 해 보고 싶어?'],
+      snack: ['오늘 간식은 어떤 맛일까?', '골고루 먹으면 뭐가 좋을까?'],
+      out: ['바깥에서 {n1|을/를} 찾아볼까?', '안전하게 놀려면 어떤 약속이 필요할까?'],
+      lunch: ['골고루 먹으려면 어떻게 해야 할까?', '식사 예절 중에 지킬 것은 뭘까?'],
+      nap: ['편안하게 쉬어 볼까?', '눈을 감고 오늘을 떠올려 볼까?'],
+      bye: ['오늘 가장 기억에 남는 놀이는 뭐야?', '내일 해 보고 싶은 것은 뭐야?']
+    }
+  };
+
+  /* 일일 계획안: 시간대별 자료·준비물 */
+  var D_MATERIAL = {
+    infant: {
+      arrive: '출석판, 이름표(사진), 좋아하는 놀잇감',
+      play: '‘{area}’ 영역 놀잇감, {p1}·{p2}, 촉감 매트',
+      snack: '간식 접시, 컵, 젖은 수건, 냅킨',
+      out: '모자, 물병, 산책 끈, 돋보기',
+      lunch: '식기, 턱받이, 배식 도구, 젖은 수건',
+      nap: '개인 침구, 수면 음악, 좋아하는 인형',
+      pm: '‘{area}’ 영역 놀잇감, {p1}, 큰 종이·크레파스',
+      bye: '알림장, 가방, 오늘 만든 작품'
+    },
+    child: {
+      arrive: '출석판, 오늘의 일과 판, 좋아하는 놀잇감',
+      play: '‘{area}’ 영역 놀잇감, {p1}·{p2}, 그림책·낱말 카드',
+      snack: '간식 접시, 컵, 냅킨, 정리 바구니',
+      out: '모자, 물병, 돋보기, {n1} 관찰 바구니',
+      lunch: '식기, 배식 도구, 이 닦이 도구, 양치컵',
+      nap: '개인 침구, 수면 음악, 조용한 책·퍼즐',
+      pm: '‘{area}’ 영역 놀잇감, {p2} 만들기 재료, 풀·가위, 전시판',
+      bye: '알림장, 작품 봉투, 가방 정리'
+    }
+  };
+
+  /* 일일 계획안: 루틴 시간대 활동 */
+  var D_TEXT = {
+    infant: {
+      arrive: ['부모님 품에서 선생님께 안기며 눈인사를 해요. 좋아하는 놀잇감을 손에 쥐고 자유롭게 탐색해요.', '선생님과 눈을 맞추며 ‘안녕!’ 인사를 나누고, 기저귀를 갈고 편안히 놀이를 시작해요.'],
+      snack: ['오전 간식(과일·우유)을 먹고 냅킨으로 입을 닦아요.', '손을 씻고 간식 접시를 들고 먹어요. 다 먹은 컵은 바구니에 담아요.'],
+      lunch: ['점심을 먹고 입을 닦은 뒤 따뜻한 물로 손을 씻어요.', '이유식·점심을 먹고 낮잠 준비를 해요.'],
+      nap: ['개별 리듬에 맞춰 낮잠을 자고, 먼저 깬 영아는 조용한 놀잇감으로 쉬어요.', '좋아하는 인형을 안고 수면 음악을 들으며 편안히 쉬어요.'],
+      bye: ['알림장을 챙겨 부모님께 안기며 오늘 하루를 나눠요.', '선생님과 손을 흔들며 ‘안녕!’ 인사를 해요. 오늘 좋아했던 놀이를 부모님께 알려요.']
+    },
+    child: {
+      arrive: ['선생님과 인사하고 스스로 소지품을 정리한 뒤 좋아하는 영역에서 자유놀이를 시작해요.', '출석을 확인하고 오늘의 날씨와 일과를 살펴본 뒤 자유놀이를 해요.'],
+      snack: ['손을 씻고 오전 간식을 스스로 챙겨 먹은 뒤 접시를 정리해요.', '오늘의 간식을 알아보고 감사하며 먹어요.'],
+      lunch: ['골고루 먹으며 식사 예절을 지키고 이·입을 닦아요.', '점심을 먹은 뒤 정리하고 낮잠 준비를 해요.'],
+      nap: ['낮잠을 자거나 조용한 책·퍼즐로 몸을 쉬게 해요.', '조용한 음악을 들으며 낮잠·휴식 시간을 가져요.'],
+      bye: ['알림장과 작품을 챙겨 부모님께 오늘 놀이를 이야기해요.', '오늘 가장 기억에 남는 놀이를 이야기하고 내일 할 일을 기대하며 귀가해요.']
+    }
+  };
+
+  /* 일일 평가 */
+  var EVAL_DAY = {
+    infant: [
+      '오늘 영아의 탐색·상호작용 모습을 일화 기록과 사진으로 남긴다.',
+      '놀이 중 새로 보인 관심과 기분 변화를 메모해 내일 지원에 반영한다.'
+    ],
+    child: [
+      '오늘 놀이에서 나타난 유아의 경험과 배움을 관찰 기록으로 남긴다.',
+      '놀이 지원이 유아의 흥미를 이어 갔는지 돌아보며 메모한다.'
+    ]
+  };
+
+  /* ───────────────────────── 상태 ───────────────────────── */
+  var SETTINGS_KEY = 'luna_plan_settings_v1';
+  var HISTORY_KEY = 'luna_plan_history_v1';
+  var CURRENT_YEAR = new Date().getFullYear();
+
+  var state = {
+    age: 3, type: 'month', month: new Date().getMonth() + 1, week: 1, day: 0,
+    className: '', theme: '', subOne: '', subs: ['', '', '', ''],
+    chips: [], routine: true, home: true, memo: '', seed: 1
+  };
+
+  function loadSettings(){
+    try{
+      var raw = localStorage.getItem(SETTINGS_KEY);
+      if(!raw) return;
+      var s = JSON.parse(raw);
+      if(!s || typeof s !== 'object') return;
+      if(typeof s.age === 'number' && AGES[s.age]) state.age = s.age;
+      if(s.type === 'month' || s.type === 'week' || s.type === 'day') state.type = s.type;
+      if(typeof s.month === 'number' && s.month >= 1 && s.month <= 12) state.month = s.month;
+      if(typeof s.week === 'number' && s.week >= 1 && s.week <= 4) state.week = s.week;
+      if(typeof s.day === 'number' && s.day >= 0 && s.day <= 4) state.day = s.day;
+      if(typeof s.className === 'string') state.className = s.className;
+      if(typeof s.theme === 'string') state.theme = s.theme;
+      if(typeof s.subOne === 'string') state.subOne = s.subOne;
+      if(Array.isArray(s.subs)) state.subs = [0,1,2,3].map(function(i){ return typeof s.subs[i] === 'string' ? s.subs[i] : ''; });
+      if(Array.isArray(s.chips)) state.chips = s.chips.filter(function(id){ return CHIPS.some(function(c){ return c.id === id; }); });
+      if(typeof s.routine === 'boolean') state.routine = s.routine;
+      if(typeof s.home === 'boolean') state.home = s.home;
+      if(typeof s.memo === 'string') state.memo = s.memo;
+      if(typeof s.seed === 'number' && s.seed > 0) state.seed = s.seed;
+    }catch(e){}
+  }
+  function saveSettings(){
+    try{ localStorage.setItem(SETTINGS_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  /* ───────────────────────── 생성 엔진 ───────────────────────── */
+  function mkCtx(seed){
+    var age = state.age;
+    var group = AGES[age].group;
+    var md = MONTHS[state.month - 1];
+    var rng = mulberry32(seed);
+    var bags = {};
+    function pick(arr){ return arr[Math.floor(rng() * arr.length)]; }
+    function shuffle(arr){
+      var a = arr.slice();
+      for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function sample(arr, k){ return shuffle(arr).slice(0, k); }
+    function draw(key, arr){
+      var b = bags[key];
+      if(!b || !b.length){ b = bags[key] = shuffle(arr); }
+      return b.pop();
+    }
+    function pickOther(arr, prev){
+      if(arr.length < 2) return arr[0];
+      var v = pick(arr), g = 0;
+      while(v === prev && g++ < 8){ v = pick(arr); }
+      return v;
+    }
+    var lastVar = {};
+    function fresh(key, arr){
+      var pool = arr;
+      if(arr.length > 1 && lastVar[key] != null){ pool = arr.filter(function(v){ return v !== lastVar[key]; }); }
+      var v = pick(pool.length ? pool : arr);
+      lastVar[key] = v;
+      return v;
+    }
+    function varsFor(sub, area){
+      var nat = md.nature, pr = md.prop;
+      var n1 = fresh('n', nat), n2 = pickOther(nat, n1);
+      var p1 = fresh('p', pr), p2 = pickOther(pr, p1);
+      return {
+        n1: n1, n2: n2, p1: p1, p2: p2,
+        role: md.role, sub: sub || md.subs[0], season: SEASON[md.m],
+        e: pick(md.events), area: area || ''
+      };
+    }
+    function tpl(t, sub, area){ return renderTpl(t, varsFor(sub, area)); }
+    return { age: age, group: group, md: md, rng: rng, pick: pick, shuffle: shuffle, sample: sample, draw: draw, varsFor: varsFor, tpl: tpl };
+  }
+
+  function buildChips(ctx, sub){
+    var out = [];
+    CHIPS.forEach(function(c){
+      if(state.chips.indexOf(c.id) < 0) return;
+      var pool = c[ctx.group] || [];
+      if(!pool.length) return;
+      var idx = Math.floor(ctx.rng() * pool.length);
+      out.push({ label: c.label, text: ctx.tpl(pool[idx], sub) });
+    });
+    return out;
+  }
+
+  function safetyFor(ctx, seasonN, commonN){
+    var pool = SAFETY_SEASON[SEASON[ctx.md.m]] || [];
+    return ctx.sample(pool, seasonN).concat(ctx.sample(SAFETY_COMMON, commonN));
+  }
+
+  function weekSlots(ctx, areas){
+    var list = areas.slice();
+    var guard = 0;
+    while(list.length < 10 && guard++ < 50){ list.push(ctx.pick(areas)); }
+    list = ctx.shuffle(list.slice(0, 10));
+    for(var i = 0; i < 10; i += 2){
+      if(list[i] === list[i + 1]){
+        for(var j = i + 2; j < 10; j++){
+          if(list[j] !== list[i]){ var t = list[i + 1]; list[i + 1] = list[j]; list[j] = t; break; }
+        }
+      }
+    }
+    return list;
+  }
+
+  function baseMeta(ctx){
+    return {
+      seed: state.seed, year: CURRENT_YEAR, age: state.age, ageLabel: AGES[state.age].label,
+      group: ctx.group, curriculum: GROUPS[ctx.group].curriculum,
+      className: (state.className || '').trim(), month: state.month, season: SEASON[state.month]
+    };
+  }
+  function withMeta(doc, meta){ for(var k in meta){ doc[k] = meta[k]; } return doc; }
+
+  function buildMonth(){
+    var ctx = mkCtx(state.seed);
+    var areas = GROUPS[ctx.group].areas, md = ctx.md;
+    var theme = (state.theme || '').trim() || md.title;
+    var subs = [0, 1, 2, 3].map(function(i){ return (state.subs[i] || '').trim() || md.subs[i]; });
+    var table = areas.map(function(a){
+      var pool = PLAY[state.age][a];
+      var cells = subs.map(function(s){ return ctx.tpl(ctx.draw('m:' + a, pool), s, a); });
+      return { area: a, cells: cells };
+    });
+    var doc = {
+      kind: 'month', theme: theme, subs: subs, reason: md.reason, goals: md.goals.slice(), table: table,
+      routine: state.routine ? ctx.sample(ROUTINE[ctx.group], 2) : null,
+      safety: state.routine ? safetyFor(ctx, 2, 1) : null,
+      home: state.home ? ctx.sample(HOME[ctx.group], 2).map(function(t){ return ctx.tpl(t, subs[0]); }) : null,
+      teacher: ctx.sample(TEACHER[ctx.group], 2),
+      eval: ctx.sample(EVAL[ctx.group], 1)[0],
+      chips: buildChips(ctx, subs[0]),
+      memo: (state.memo || '').trim()
+    };
+    return withMeta(doc, baseMeta(ctx));
+  }
+
+  function buildWeek(){
+    var ctx = mkCtx(state.seed);
+    var areas = GROUPS[ctx.group].areas, md = ctx.md;
+    var week = state.week;
+    var theme = (state.theme || '').trim() || md.title;
+    var sub = (state.subOne || '').trim() || md.subs[week - 1];
+    var slots = weekSlots(ctx, areas);
+    var days = DAYS.map(function(d, i){
+      var amArea = slots[i * 2], pmArea = slots[i * 2 + 1];
+      var am = { area: amArea, text: ctx.tpl(ctx.draw('w:' + amArea, PLAY[state.age][amArea]), sub, amArea) };
+      var pm = { area: pmArea, text: ctx.tpl(ctx.draw('w:' + pmArea, PLAY[state.age][pmArea]), sub, pmArea) };
+      var out;
+      if(i === 2){
+        out = { special: true, text: '특별활동 · ' + ctx.tpl(ctx.pick(EVENT_ACT[ctx.group]), sub) };
+      } else {
+        out = { special: false, text: ctx.tpl(ctx.draw('out', OUTDOOR[ctx.group]), sub) };
+      }
+      return { day: d, am: am, pm: pm, out: out };
+    });
+    var support = areas.map(function(a){
+      return { area: a, text: ctx.tpl(ctx.draw('s:' + a, SUPPORT[ctx.group][a]), sub, a) };
+    });
+    var doc = {
+      kind: 'week', week: week, theme: theme, sub: sub, days: days, support: support,
+      routine: state.routine ? ctx.sample(ROUTINE[ctx.group], 2) : null,
+      safety: state.routine ? safetyFor(ctx, 1, 1) : null,
+      home: state.home ? ctx.sample(HOME[ctx.group], 2).map(function(t){ return ctx.tpl(t, sub); }) : null,
+      chips: buildChips(ctx, sub),
+      memo: (state.memo || '').trim()
+    };
+    return withMeta(doc, baseMeta(ctx));
+  }
+
+  function buildDay(){
+    var ctx = mkCtx(state.seed);
+    var areas = GROUPS[ctx.group].areas, md = ctx.md;
+    var week = state.week;
+    var theme = (state.theme || '').trim() || md.title;
+    var sub = (state.subOne || '').trim() || md.subs[week - 1];
+    var order = ctx.shuffle(areas);
+    var amArea = order[0], pmArea = order[1];
+    var q = D_QUESTION[ctx.group], mat = D_MATERIAL[ctx.group], dt = D_TEXT[ctx.group];
+    var playQs = ctx.sample(q.play, 2);
+    function qt(t){ return ctx.tpl(t, sub); }
+    function mk(key, area){ return ctx.tpl(mat[key], sub, area); }
+    var rows = [
+      { key: 'arrive', slot: '등원', text: qt(ctx.pick(dt.arrive)), question: qt(ctx.pick(q.arrive)), material: mk('arrive') },
+      { key: 'am', slot: '오전 실내놀이', area: amArea, text: ctx.tpl(ctx.draw('d:' + amArea, PLAY[state.age][amArea]), sub, amArea), question: qt(playQs[0]), material: mk('play', amArea) },
+      { key: 'snack', slot: '오전 간식', text: qt(ctx.pick(dt.snack)), question: qt(ctx.pick(q.snack)), material: mk('snack') },
+      { key: 'out', slot: '바깥놀이', text: ctx.tpl(ctx.draw('out', OUTDOOR[ctx.group]), sub), question: qt(ctx.pick(q.out)), material: mk('out') },
+      { key: 'lunch', slot: '점심', text: qt(ctx.pick(dt.lunch)), question: qt(ctx.pick(q.lunch)), material: mk('lunch') },
+      { key: 'nap', slot: '낮잠·휴식', text: qt(ctx.pick(dt.nap)), question: qt(ctx.pick(q.nap)), material: mk('nap') },
+      { key: 'pm', slot: '오후 놀이', area: pmArea, text: ctx.tpl(ctx.draw('d:' + pmArea, PLAY[state.age][pmArea]), sub, pmArea), question: qt(playQs[1]), material: mk('pm', pmArea) },
+      { key: 'bye', slot: '귀가', text: qt(ctx.pick(dt.bye)), question: qt(ctx.pick(q.bye)), material: mk('bye') }
+    ];
+    var doc = {
+      kind: 'day', day: state.day, week: week, weekday: DAYS_FULL[state.day], weekdayShort: DAYS[state.day],
+      theme: theme, sub: sub, rows: rows,
+      routine: state.routine ? ctx.sample(ROUTINE[ctx.group], 2) : null,
+      safety: state.routine ? safetyFor(ctx, 1, 1) : null,
+      home: state.home ? ctx.sample(HOME[ctx.group], 1).map(function(t){ return ctx.tpl(t, sub); }) : null,
+      eval: ctx.tpl(ctx.sample(EVAL_DAY[ctx.group], 1)[0], sub),
+      next: ctx.sample(NEXTDAY[ctx.group], 2).map(function(t){ return ctx.tpl(t, sub); }),
+      chips: buildChips(ctx, sub),
+      memo: (state.memo || '').trim()
+    };
+    return withMeta(doc, baseMeta(ctx));
+  }
+
+  function buildDoc(){
+    if(state.type === 'week') return buildWeek();
+    if(state.type === 'day') return buildDay();
+    return buildMonth();
+  }
+
+  /* ───────────────────────── 화면 렌더 ───────────────────────── */
+  function secH(n, title){ return '<h4><span class="n">' + n + '</span>' + esc(title) + '</h4>'; }
+  function listUl(arr){
+    return '<ul class="ps-list">' + arr.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+  }
+  function chipsSec(doc, n, title){
+    if(!doc.chips || !doc.chips.length) return '';
+    return '<section class="ps">' + secH(n, title) + '<ul class="ps-list">' +
+      doc.chips.map(function(c){
+        return '<li><b style="font-weight:800;color:var(--accent)">' + esc(c.label) + '</b> · ' + esc(c.text) + '</li>';
+      }).join('') + '</ul></section>';
+  }
+  function headBlock(doc, title){
+    var h = '<header class="plan-head">';
+    h += '<p class="plan-meta">' + doc.year + '년 ' + doc.month + '월' + (doc.kind === 'week' ? ' ' + doc.week + '주' : doc.kind === 'day' ? ' ' + doc.week + '주 ' + esc(doc.weekday) : '') + ' · ' + esc(doc.ageLabel) + ' · ' + esc(doc.curriculum) + '</p>';
+    h += '<h3 class="plan-title">' + esc(title) + '</h3>';
+    h += '<p class="plan-class">반 <span>' + esc(doc.className || '○○반') + '</span></p>';
+    h += '</header>';
+    return h;
+  }
+  function topicSec(doc, n){
+    var s = '<section class="ps">' + secH(n, '놀이주제') + '<p class="ps-theme">' + esc(doc.theme) + '</p>';
+    if(doc.kind === 'month'){
+      s += '<ul class="ps-subs">' + doc.subs.map(function(x, i){ return '<li><b>' + (i + 1) + '주</b><span>' + esc(x) + '</span></li>'; }).join('') + '</ul>';
+    } else {
+      s += '<ul class="ps-subs"><li><b>소주제</b><span>' + esc(doc.sub) + '</span></li></ul>';
+    }
+    return s + '</section>';
+  }
+
+  function renderMonth(doc){
+    var h = [], n = 0;
+    h.push('<div class="plan-doc">');
+    h.push(headBlock(doc, '월간 놀이계획안'));
+    h.push(topicSec(doc, ++n));
+    h.push('<section class="ps">' + secH(++n, '놀이주제 선정 이유') + '<p>' + esc(doc.reason) + '</p></section>');
+    h.push('<section class="ps">' + secH(++n, '놀이목표') + '<ol class="ps-goals">' +
+      doc.goals.map(function(g, i){ return '<li><i>' + (i + 1) + ')</i><span>' + esc(g) + '</span></li>'; }).join('') + '</ol></section>');
+    var thead = '<thead><tr><th>영역</th>' + doc.subs.map(function(s, i){ return '<th>' + (i + 1) + '주<small>' + esc(s) + '</small></th>'; }).join('') + '</tr></thead>';
+    var tbody = '<tbody>' + doc.table.map(function(row){
+      return '<tr><th scope="row">' + esc(row.area) + '</th>' + row.cells.map(function(c, i){
+        return '<td data-label="' + (i + 1) + '주 · ' + esc(doc.subs[i]) + '">' + esc(c) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+    h.push('<section class="ps">' + secH(++n, '주차별 놀이 계획') + '<div class="tbl-wrap"><table class="plan-table month-table stack"><colgroup><col style="width:15%"><col><col><col><col></colgroup>' + thead + tbody + '</table></div></section>');
+    if(doc.routine) h.push('<section class="ps">' + secH(++n, '기본생활 습관') + listUl(doc.routine) + '</section>');
+    if(doc.safety) h.push('<section class="ps">' + secH(++n, '안전교육') + listUl(doc.safety) + '</section>');
+    if(doc.home) h.push('<section class="ps">' + secH(++n, '가정연계') + listUl(doc.home) + '</section>');
+    h.push('<section class="ps">' + secH(++n, '교사 지원 및 평가 중점') +
+      '<div class="ps-kv"><div><b>교사 지원</b>' + listUl(doc.teacher) + '</div><p><b>평가 중점</b> ' + esc(doc.eval) + '</p></div></section>');
+    if(doc.chips && doc.chips.length) h.push(chipsSec(doc, ++n, '이달의 강조 놀이'));
+    if(doc.memo) h.push('<section class="ps">' + secH(++n, '학급 특이사항') + '<p class="ps-note">' + esc(doc.memo) + '</p></section>');
+    h.push('</div>');
+    return h.join('');
+  }
+
+  function renderWeek(doc){
+    var h = [], n = 0;
+    h.push('<div class="plan-doc">');
+    h.push(headBlock(doc, '주간 놀이계획안'));
+    h.push(topicSec(doc, ++n));
+    var rows = doc.days.map(function(d){
+      var outTag = d.out.special ? '<span class="area-tag">특별</span><br>' : '';
+      return '<tr><th scope="row">' + esc(d.day) + '</th>' +
+        '<td data-label="오전 놀이"><span class="area-tag">' + esc(d.am.area) + '</span><br>' + esc(d.am.text) + '</td>' +
+        '<td data-label="오후 놀이"><span class="area-tag">' + esc(d.pm.area) + '</span><br>' + esc(d.pm.text) + '</td>' +
+        '<td data-label="바깥놀이 · 특별활동">' + outTag + esc(d.out.text) + '</td></tr>';
+    }).join('');
+    h.push('<section class="ps">' + secH(++n, '요일별 놀이 흐름') + '<div class="tbl-wrap"><table class="plan-table week-table stack"><colgroup><col style="width:8%"><col style="width:29%"><col style="width:29%"><col style="width:34%"></colgroup><thead><tr><th>요일</th><th>오전 놀이</th><th>오후 놀이</th><th>바깥놀이 · 특별활동</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>');
+    var sup = doc.support.map(function(s){
+      return '<tr><th scope="row">' + esc(s.area) + '</th><td data-label="놀이 지원">' + esc(s.text) + '</td></tr>';
+    }).join('');
+    h.push('<section class="ps">' + secH(++n, '영역별 놀이 지원') + '<div class="tbl-wrap"><table class="plan-table week-table stack"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tbody>' + sup + '</tbody></table></div></section>');
+    if(doc.routine) h.push('<section class="ps">' + secH(++n, '기본생활 습관') + listUl(doc.routine) + '</section>');
+    if(doc.safety) h.push('<section class="ps">' + secH(++n, '안전교육') + listUl(doc.safety) + '</section>');
+    if(doc.home) h.push('<section class="ps">' + secH(++n, '가정연계') + listUl(doc.home) + '</section>');
+    if(doc.chips && doc.chips.length) h.push(chipsSec(doc, ++n, '이번 주 강조 놀이'));
+    if(doc.memo) h.push('<section class="ps">' + secH(++n, '학급 특이사항') + '<p class="ps-note">' + esc(doc.memo) + '</p></section>');
+    h.push('</div>');
+    return h.join('');
+  }
+
+  function renderDay(doc){
+    var h = [], n = 0;
+    h.push('<div class="plan-doc">');
+    h.push(headBlock(doc, '일일 놀이계획안'));
+    h.push(topicSec(doc, ++n));
+    var rows = doc.rows.map(function(r){
+      var act = (r.area ? '<span class="area-tag">' + esc(r.area) + '</span><br>' : '') + esc(r.text);
+      return '<tr><th scope="row">' + esc(r.slot) + '</th>' +
+        '<td data-label="놀이 · 활동">' + act + '</td>' +
+        '<td data-label="교사 발문"><span class="q-mark">“</span><span class="q-text">' + esc(r.question) + '</span><span class="q-mark">”</span></td>' +
+        '<td data-label="자료 · 준비물">' + esc(r.material) + '</td></tr>';
+    }).join('');
+    h.push('<section class="ps">' + secH(++n, '시간대별 놀이 · 활동') + '<div class="tbl-wrap"><table class="plan-table day-table stack"><colgroup><col style="width:15%"><col style="width:37%"><col style="width:26%"><col style="width:22%"></colgroup><thead><tr><th>시간대</th><th>놀이 · 활동</th><th>교사 발문</th><th>자료 · 준비물</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>');
+    if(doc.routine) h.push('<section class="ps">' + secH(++n, '기본생활 지도') + listUl(doc.routine) + '</section>');
+    if(doc.safety) h.push('<section class="ps">' + secH(++n, '안전교육') + listUl(doc.safety) + '</section>');
+    h.push('<section class="ps">' + secH(++n, '평가 및 다음 날 지원') +
+      '<div class="ps-kv"><p><b>평가</b> ' + esc(doc.eval) + '</p><div><b>다음 날 지원</b>' + listUl(doc.next) + '</div></div></section>');
+    if(doc.home) h.push('<section class="ps">' + secH(++n, '가정연계') + listUl(doc.home) + '</section>');
+    if(doc.chips && doc.chips.length) h.push(chipsSec(doc, ++n, '오늘의 강조 놀이'));
+    if(doc.memo) h.push('<section class="ps">' + secH(++n, '학급 특이사항') + '<p class="ps-note">' + esc(doc.memo) + '</p></section>');
+    h.push('</div>');
+    return h.join('');
+  }
+
+  function renderPlan(doc){
+    if(doc.kind === 'week') return renderWeek(doc);
+    if(doc.kind === 'day') return renderDay(doc);
+    return renderMonth(doc);
+  }
+
+  /* ───────────────────────── 복사용 텍스트 ───────────────────────── */
+  function docToText(doc){
+    var L = [];
+    var meta = doc.ageLabel + ' · ' + doc.curriculum + ' · ' + (doc.className || '○○반');
+    if(doc.kind === 'month'){
+      L.push('[' + doc.year + '년 ' + doc.month + '월 월간 놀이계획안]', meta, '');
+      L.push('■ 놀이주제', doc.theme);
+      doc.subs.forEach(function(s, i){ L.push('  ' + (i + 1) + '주: ' + s); });
+      L.push('', '■ 놀이주제 선정 이유', doc.reason, '', '■ 놀이목표');
+      doc.goals.forEach(function(g, i){ L.push((i + 1) + ') ' + g); });
+      L.push('', '■ 주차별 놀이 계획');
+      doc.subs.forEach(function(s, i){
+        L.push('[' + (i + 1) + '주] ' + s);
+        doc.table.forEach(function(r){ L.push('  · ' + r.area + ': ' + r.cells[i]); });
+        L.push('');
+      });
+      if(doc.routine){ L.push('■ 기본생활 습관'); doc.routine.forEach(function(t){ L.push('  · ' + t); }); L.push(''); }
+      if(doc.safety){ L.push('■ 안전교육'); doc.safety.forEach(function(t){ L.push('  · ' + t); }); L.push(''); }
+      if(doc.home){ L.push('■ 가정연계'); doc.home.forEach(function(t){ L.push('  · ' + t); }); L.push(''); }
+      L.push('■ 교사 지원'); doc.teacher.forEach(function(t){ L.push('  · ' + t); }); L.push('');
+      L.push('■ 평가 중점', '  · ' + doc.eval);
+      if(doc.chips.length){ L.push('', '■ 이달의 강조 놀이'); doc.chips.forEach(function(c){ L.push('  · ' + c.label + ': ' + c.text); }); }
+      if(doc.memo){ L.push('', '■ 학급 특이사항', doc.memo); }
+      return L.join('\n');
+    }
+    if(doc.kind === 'week'){
+      L.push('[' + doc.year + '년 ' + doc.month + '월 ' + doc.week + '주 주간 놀이계획안]', meta, '');
+      L.push('■ 놀이주제', doc.theme, '■ 소주제', doc.sub, '');
+      L.push('■ 요일별 놀이 흐름');
+      doc.days.forEach(function(d){
+        L.push('[' + d.day + '요일]');
+        L.push('  · 오전(' + d.am.area + '): ' + d.am.text);
+        L.push('  · 오후(' + d.pm.area + '): ' + d.pm.text);
+        L.push('  · 바깥놀이·특별활동: ' + d.out.text);
+      });
+      L.push('', '■ 영역별 놀이 지원');
+      doc.support.forEach(function(s){ L.push('  · ' + s.area + ': ' + s.text); });
+      if(doc.routine){ L.push('', '■ 기본생활 습관'); doc.routine.forEach(function(t){ L.push('  · ' + t); }); }
+      if(doc.safety){ L.push('', '■ 안전교육'); doc.safety.forEach(function(t){ L.push('  · ' + t); }); }
+      if(doc.home){ L.push('', '■ 가정연계'); doc.home.forEach(function(t){ L.push('  · ' + t); }); }
+      if(doc.chips.length){ L.push('', '■ 이번 주 강조 놀이'); doc.chips.forEach(function(c){ L.push('  · ' + c.label + ': ' + c.text); }); }
+      if(doc.memo){ L.push('', '■ 학급 특이사항', doc.memo); }
+      return L.join('\n');
+    }
+    L.push('[' + doc.year + '년 ' + doc.month + '월 ' + doc.week + '주 ' + doc.weekday + ' 일일 놀이계획안]', meta, '');
+    L.push('■ 놀이주제', doc.theme, '■ 소주제', doc.sub, '');
+    L.push('■ 시간대별 놀이·활동');
+    doc.rows.forEach(function(r){
+      L.push('[' + r.slot + ']' + (r.area ? ' (' + r.area + ')' : ''));
+      L.push('  · 놀이·활동: ' + r.text);
+      L.push('  · 교사 발문: ' + r.question);
+      L.push('  · 자료·준비물: ' + r.material);
+    });
+    if(doc.routine){ L.push('', '■ 기본생활 지도'); doc.routine.forEach(function(t){ L.push('  · ' + t); }); }
+    if(doc.safety){ L.push('', '■ 안전교육'); doc.safety.forEach(function(t){ L.push('  · ' + t); }); }
+    L.push('', '■ 평가', '  · ' + doc.eval);
+    L.push('', '■ 다음 날 지원'); doc.next.forEach(function(t){ L.push('  · ' + t); });
+    if(doc.home){ L.push('', '■ 가정연계'); doc.home.forEach(function(t){ L.push('  · ' + t); }); }
+    if(doc.chips.length){ L.push('', '■ 오늘의 강조 놀이'); doc.chips.forEach(function(c){ L.push('  · ' + c.label + ': ' + c.text); }); }
+    if(doc.memo){ L.push('', '■ 학급 특이사항', doc.memo); }
+    return L.join('\n');
+  }
+
+  /* ───────────────────────── CSV ───────────────────────── */
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if(/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function docToCSV(doc){
+    var rows = [['구분', '항목', '내용1', '내용2', '내용3']];
+    rows.push(['기본', '연령·과정', doc.ageLabel, doc.curriculum, doc.className || '○○반']);
+    rows.push(['기본', '시기', doc.year + '년 ' + doc.month + '월' + (doc.kind !== 'month' ? ' ' + doc.week + '주' : ''), '', '']);
+    rows.push(['기본', '놀이주제', doc.theme, '', '']);
+    if(doc.kind === 'month'){
+      doc.subs.forEach(function(s, i){ rows.push(['기본', (i + 1) + '주 소주제', s, '', '']); });
+      rows.push(['기본', '선정 이유', doc.reason, '', '']);
+      doc.goals.forEach(function(g, i){ rows.push(['기본', '놀이목표 ' + (i + 1), g, '', '']); });
+      doc.subs.forEach(function(s, i){
+        doc.table.forEach(function(r){ rows.push(['주차별 놀이 계획', (i + 1) + '주 · ' + s, r.area, r.cells[i], '']); });
+      });
+      if(doc.routine) doc.routine.forEach(function(t){ rows.push(['기본생활 습관', '기본생활 습관', t, '', '']); });
+      if(doc.safety) doc.safety.forEach(function(t){ rows.push(['안전교육', '안전교육', t, '', '']); });
+      if(doc.home) doc.home.forEach(function(t){ rows.push(['가정연계', '가정연계', t, '', '']); });
+      doc.teacher.forEach(function(t){ rows.push(['교사 지원', '교사 지원', t, '', '']); });
+      rows.push(['평가 중점', '평가 중점', doc.eval, '', '']);
+      doc.chips.forEach(function(c){ rows.push(['강조 놀이', c.label, c.text, '', '']); });
+      if(doc.memo) rows.push(['특이사항', '학급 특이사항', doc.memo, '', '']);
+    } else if(doc.kind === 'week'){
+      rows.push(['기본', '소주제', doc.sub, '', '']);
+      doc.days.forEach(function(d){
+        rows.push(['요일별 놀이', d.day + '요일', '오전(' + d.am.area + '): ' + d.am.text, '오후(' + d.pm.area + '): ' + d.pm.text, '바깥놀이·특별: ' + d.out.text]);
+      });
+      doc.support.forEach(function(s){ rows.push(['영역별 놀이 지원', s.area, s.text, '', '']); });
+      if(doc.routine) doc.routine.forEach(function(t){ rows.push(['기본생활 습관', '기본생활 습관', t, '', '']); });
+      if(doc.safety) doc.safety.forEach(function(t){ rows.push(['안전교육', '안전교육', t, '', '']); });
+      if(doc.home) doc.home.forEach(function(t){ rows.push(['가정연계', '가정연계', t, '', '']); });
+      doc.chips.forEach(function(c){ rows.push(['강조 놀이', c.label, c.text, '', '']); });
+      if(doc.memo) rows.push(['특이사항', '학급 특이사항', doc.memo, '', '']);
+    } else {
+      rows.push(['기본', '요일', doc.weekday, '', '']);
+      rows.push(['기본', '소주제', doc.sub, '', '']);
+      doc.rows.forEach(function(r){
+        rows.push(['시간대', r.slot, (r.area ? '(' + r.area + ') ' : '') + r.text, '발문: ' + r.question, '준비물: ' + r.material]);
+      });
+      if(doc.routine) doc.routine.forEach(function(t){ rows.push(['기본생활', '기본생활 지도', t, '', '']); });
+      if(doc.safety) doc.safety.forEach(function(t){ rows.push(['안전교육', '안전교육', t, '', '']); });
+      rows.push(['평가', '평가', doc.eval, '', '']);
+      doc.next.forEach(function(t){ rows.push(['다음 날 지원', '다음 날 지원', t, '', '']); });
+      if(doc.home) doc.home.forEach(function(t){ rows.push(['가정연계', '가정연계', t, '', '']); });
+      doc.chips.forEach(function(c){ rows.push(['강조 놀이', c.label, c.text, '', '']); });
+      if(doc.memo) rows.push(['특이사항', '학급 특이사항', doc.memo, '', '']);
+    }
+    return rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+  }
+
+  function docLabel(doc){
+    var t = doc.month + '월 ' + TYPE_LABEL[doc.kind] + ' · ' + doc.ageLabel;
+    if(doc.kind === 'week') t += ' · ' + doc.week + '주';
+    if(doc.kind === 'day') t += ' · ' + doc.week + '주 ' + doc.weekdayShort;
+    return t + ' — ' + doc.theme;
+  }
+  function docPreview(doc){
+    if(doc.kind === 'month') return doc.subs.join(' / ');
+    return doc.sub;
+  }
+  function fileBase(doc){
+    var t = doc.year + '-' + String(doc.month).padStart(2, '0') + '_' + doc.ageLabel.replace(/\s/g, '') + '_' + TYPE_LABEL[doc.kind];
+    return '루나_계획안_' + t;
+  }
+
+  /* ───────────────────────── UI ───────────────────────── */
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  var doc = null;
+  var toastTimer = null;
+
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function formatTime(ts){
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function buildStaticUI(){
+    var ageSeg = $('#ageSeg');
+    for(var a = 0; a <= 5; a++){
+      var b = document.createElement('button');
+      b.type = 'button'; b.dataset.age = String(a); b.setAttribute('aria-pressed', 'false');
+      b.textContent = AGES[a].label;
+      ageSeg.appendChild(b);
+    }
+    var chipBox = $('#chipBox');
+    CHIPS.forEach(function(c){
+      var cb = document.createElement('button');
+      cb.type = 'button'; cb.className = 'chip'; cb.dataset.chip = c.id;
+      cb.setAttribute('aria-pressed', 'false'); cb.textContent = c.label;
+      chipBox.appendChild(cb);
+    });
+    var monthSel = $('#monthSel');
+    MONTHS.forEach(function(md){
+      var o = document.createElement('option');
+      o.value = String(md.m); o.textContent = md.m + '월 · ' + SEASON[md.m];
+      monthSel.appendChild(o);
+    });
+    var subBox = $('#subWeekInputs');
+    for(var i = 1; i <= 4; i++){
+      var lab = document.createElement('label'); lab.className = 'field';
+      var sp = document.createElement('span');
+      sp.textContent = i + '주 소주제';
+      var inp = document.createElement('input');
+      inp.type = 'text'; inp.maxLength = 44; inp.id = 'subAuto' + i; inp.dataset.subweek = String(i); inp.autocomplete = 'off';
+      lab.appendChild(sp); lab.appendChild(inp); subBox.appendChild(lab);
+    }
+  }
+
+  function syncControls(){
+    $$('#ageSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(Number(b.dataset.age) === state.age)); });
+    $$('#typeSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.type === state.type)); });
+    $('#monthSel').value = String(state.month);
+    $('#weekSel').value = String(state.week);
+    $('#daySel').value = String(state.day);
+    $('#classInput').value = state.className;
+    $('#themeInput').value = state.theme;
+    $('#subInput').value = state.subOne;
+    for(var i = 1; i <= 4; i++){
+      var el = document.getElementById('subAuto' + i);
+      if(el) el.value = state.subs[i - 1] || '';
+    }
+    $$('#chipBox .chip').forEach(function(b){ b.setAttribute('aria-pressed', String(state.chips.indexOf(b.dataset.chip) >= 0)); });
+    $('#optRoutine').checked = state.routine;
+    $('#optHome').checked = state.home;
+    $('#memoInput').value = state.memo;
+  }
+
+  function syncUI(){
+    var md = MONTHS[state.month - 1];
+    var age = AGES[state.age];
+    var g = GROUPS[age.group];
+    $('#ageNote').textContent = age.note;
+    $('#ageOwner').textContent = g.curriculum + ' · ' + g.areas.length + '개 영역';
+    $('#typeNote').textContent = TYPE_NOTE[state.type];
+    var isMonth = state.type === 'month';
+    $('#weekField').hidden = isMonth;
+    $('#dayField').hidden = state.type !== 'day';
+    $('#subWeekBox').hidden = !isMonth;
+    $('#subOneBox').hidden = isMonth;
+    $('#themeInput').placeholder = '추천: ' + md.title;
+    for(var i = 1; i <= 4; i++){
+      var el = document.getElementById('subAuto' + i);
+      if(el) el.placeholder = '추천: ' + md.subs[i - 1];
+    }
+    $('#subInput').placeholder = '추천: ' + md.subs[state.week - 1];
+    $('#recoMonth').textContent = md.m + '월 · ' + SEASON[md.m] + ' · ' + age.label;
+    $('#recoTheme').textContent = md.title;
+    $('#recoSubs').textContent = md.subs.map(function(s, j){ return (j + 1) + '주 ' + s; }).join(' · ');
+    $('#recoGoals').innerHTML = md.goals.map(function(goal, j){
+      return '<li><i>' + (j + 1) + ')</i><span>' + esc(goal) + '</span></li>';
+    }).join('');
+    $('#chipCount').textContent = state.chips.length ? state.chips.length + '개 선택' : '선택 안 함';
+  }
+
+  function refresh(newSeed){
+    if(newSeed || !state.seed) state.seed = Math.floor(Math.random() * 1e9) + 1;
+    doc = buildDoc();
+    $('#planSheet').innerHTML = renderPlan(doc);
+    saveSettings();
+  }
+
+  /* ── 보관함 ── */
+  function loadHistory(){
+    try{
+      var v = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    }catch(e){ return []; }
+  }
+  function storeHistory(list){
+    try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); }catch(e){}
+  }
+  function saveHistory(){
+    var list = loadHistory();
+    var sig = doc.kind + '|' + doc.age + '|' + doc.month + '|' + (doc.week || '') + '|' + (doc.day == null ? '' : doc.day) + '|' + doc.theme + '|' + docPreview(doc);
+    var rec = { id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now(), sig: sig, label: docLabel(doc), preview: docPreview(doc), doc: doc };
+    for(var i = list.length - 1; i >= 0; i--){
+      if(list[i] && list[i].sig === sig){ rec.id = list[i].id; list.splice(i, 1); }
+    }
+    list.unshift(rec);
+    if(list.length > 15) list = list.slice(0, 15);
+    storeHistory(list);
+    renderHistory();
+  }
+  function armButton(btn, label, onConfirm){
+    var armed = false, timer = null;
+    btn.addEventListener('click', function(){
+      if(!armed){
+        armed = true; btn.classList.add('armed'); btn.textContent = label;
+        clearTimeout(timer);
+        timer = setTimeout(function(){ armed = false; btn.classList.remove('armed'); btn.textContent = '삭제'; }, 2500);
+        return;
+      }
+      armed = false; onConfirm();
+    });
+  }
+  function renderHistory(){
+    var list = loadHistory();
+    var box = $('#histList');
+    box.innerHTML = '';
+    if(!list.length){
+      var em = document.createElement('div'); em.className = 'empty';
+      var h3 = document.createElement('h3'); h3.textContent = '아직 저장한 계획안이 없어요';
+      var p = document.createElement('p'); p.textContent = '복사·인쇄하거나 [보관함에 저장]을 누르면 여기에 남아요.';
+      em.appendChild(h3); em.appendChild(p); box.appendChild(em);
+      return;
+    }
+    list.forEach(function(rec){
+      var item = document.createElement('div'); item.className = 'hist-item';
+      var top = document.createElement('div'); top.className = 'hist-top';
+      var name = document.createElement('span'); name.className = 'hist-name'; name.textContent = rec.label;
+      var time = document.createElement('span'); time.className = 'hist-time'; time.textContent = formatTime(rec.ts);
+      top.appendChild(name); top.appendChild(time);
+      var prev = document.createElement('p'); prev.className = 'hist-text'; prev.textContent = rec.preview || '';
+      var acts = document.createElement('div'); acts.className = 'hist-actions';
+      var loadB = document.createElement('button'); loadB.type = 'button'; loadB.className = 'btn sm'; loadB.textContent = '불러오기';
+      loadB.addEventListener('click', function(){ loadRecord(rec); });
+      var delB = document.createElement('button'); delB.type = 'button'; delB.className = 'btn sm ghost'; delB.textContent = '삭제';
+      armButton(delB, '한 번 더 누르면 삭제', function(){
+        storeHistory(loadHistory().filter(function(r){ return r.id !== rec.id; }));
+        renderHistory();
+        toast('보관함에서 삭제했어요.');
+      });
+      acts.appendChild(loadB); acts.appendChild(delB);
+      item.appendChild(top); item.appendChild(prev); item.appendChild(acts);
+      box.appendChild(item);
+    });
+  }
+  function loadRecord(rec){
+    var d = rec && rec.doc;
+    if(!d || !d.kind) return;
+    state.age = d.age; state.type = d.kind; state.month = d.month;
+    if(d.week) state.week = d.week;
+    if(typeof d.day === 'number') state.day = d.day;
+    state.className = d.className || '';
+    var md = MONTHS[state.month - 1];
+    state.theme = (d.theme && d.theme !== md.title) ? d.theme : '';
+    if(d.kind === 'month'){
+      state.subs = [0, 1, 2, 3].map(function(i){ return (d.subs[i] && d.subs[i] !== md.subs[i]) ? d.subs[i] : ''; });
+    } else {
+      state.subOne = (d.sub && d.sub !== md.subs[state.week - 1]) ? d.sub : '';
+    }
+    syncControls(); syncUI();
+    doc = d;
+    $('#planSheet').innerHTML = renderPlan(doc);
+    saveSettings();
+    toast('보관함에서 불러왔어요.');
+    var sec = document.getElementById('sec4');
+    if(sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ── 복사 · 인쇄 · CSV ── */
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function downloadCSV(){
+    var csv = '\ufeff' + docToCSV(doc);
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = fileBase(doc) + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 600);
+  }
+
+  /* ── 이벤트 ── */
+  function bindEvents(){
+    $('#ageSeg').addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-age]') : null;
+      if(!b) return;
+      state.age = Number(b.dataset.age);
+      syncControls(); syncUI(); refresh(true);
+    });
+    $('#typeSeg').addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-type]') : null;
+      if(!b) return;
+      state.type = b.dataset.type;
+      syncControls(); syncUI(); refresh(true);
+    });
+    $('#monthSel').addEventListener('change', function(){ state.month = Number(this.value); syncUI(); refresh(true); });
+    $('#weekSel').addEventListener('change', function(){ state.week = Number(this.value); syncUI(); refresh(true); });
+    $('#daySel').addEventListener('change', function(){ state.day = Number(this.value); refresh(true); });
+
+    var classTimer = null;
+    $('#classInput').addEventListener('input', function(){
+      var v = this.value; clearTimeout(classTimer);
+      classTimer = setTimeout(function(){ state.className = v; refresh(false); }, 220);
+    });
+    var themeTimer = null;
+    $('#themeInput').addEventListener('input', function(){
+      var v = this.value; clearTimeout(themeTimer);
+      themeTimer = setTimeout(function(){ state.theme = v; refresh(false); }, 260);
+    });
+    $('#subWeekInputs').addEventListener('input', function(e){
+      var t = e.target;
+      if(!t || !t.dataset || !t.dataset.subweek) return;
+      var idx = Number(t.dataset.subweek) - 1;
+      state.subs[idx] = t.value;
+      clearTimeout(subTimer);
+      subTimer = setTimeout(function(){ refresh(false); }, 260);
+    });
+    var subTimer = null;
+    $('#subInput').addEventListener('input', function(){
+      var v = this.value; clearTimeout(subTimer);
+      subTimer = setTimeout(function(){ state.subOne = v; refresh(false); }, 260);
+    });
+    var memoWired = false;
+    $('#memoInput').addEventListener('input', function(){
+      var v = this.value; clearTimeout(memoTimer);
+      memoTimer = setTimeout(function(){ state.memo = v; refresh(false); }, 280);
+    });
+    var memoTimer = null;
+
+    $('#chipBox').addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-chip]') : null;
+      if(!b) return;
+      var id = b.dataset.chip;
+      var i = state.chips.indexOf(id);
+      if(i >= 0) state.chips.splice(i, 1); else state.chips.push(id);
+      syncControls(); syncUI(); refresh(true);
+    });
+    $('#optRoutine').addEventListener('change', function(){ state.routine = this.checked; refresh(true); });
+    $('#optHome').addEventListener('change', function(){ state.home = this.checked; refresh(true); });
+
+    $('#makeBtn').addEventListener('click', function(){
+      refresh(true);
+      toast('계획안을 새로 만들었어요!');
+      var sec = document.getElementById('sec4');
+      if(sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('#rewriteBtn').addEventListener('click', function(){
+      refresh(true);
+      toast('다른 표현으로 다시 썼어요!');
+    });
+    $('#copyBtn').addEventListener('click', function(){
+      copyText(docToText(doc)).then(function(ok){
+        if(ok){ toast('계획안을 복사했어요! 한글·키즈노트에 붙여넣으세요.'); saveHistory(); }
+        else toast('복사가 안 됐어요. 결과를 길게 눌러 선택해 주세요.');
+      });
+    });
+    $('#printBtn').addEventListener('click', function(){
+      saveHistory();
+      window.print();
+    });
+    $('#csvBtn').addEventListener('click', function(){
+      downloadCSV();
+      saveHistory();
+      toast('CSV 파일을 내려받았어요! 엑셀·한글에서 열어 보세요.');
+    });
+    $('#saveBtn').addEventListener('click', function(){
+      saveHistory();
+      toast('보관함에 저장했어요!');
+    });
+  }
+
+  function init(){
+    loadSettings();
+    buildStaticUI();
+    bindEvents();
+    syncControls();
+    syncUI();
+    refresh(false);
+    renderHistory();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
